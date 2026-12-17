@@ -33,3 +33,26 @@ For three sampled U-Net graphs at batch 32, [retune_conv.py](../../examples/retu
 ## Coverage
 
 Public index discovery returned 425 rows, including 157 without a matched stable wheel combination. Of 268 candidates, 250 passed the driver's minimum-version filter. These are planning counts. Only the two named cuDNN builds on the CUDA 12.6 track were trained here. See the [matrix instructions](../../README.md#compare-cuda-and-cudnn-environments) to measure other combinations locally.
+
+## Wheel inventory, 2026-12-17
+
+The [CSV](matrix.csv) records all discovery rows for Linux x86-64 and CPython 3.12. For unavailable rows, the Torch columns identify the reference track, if present. A matching minor ABI and driver floor only qualify a build for runtime checks. The [catalog](catalog.json) pins the 268 candidate version tuples. It does not freeze wheel contents or transitive dependencies.
+
+| CUDA | Trained | Candidate, unmeasured | Driver below minimum | No match |
+|---|---|---|---|---|
+| 11.8 | 0 | 16 | 0 | 12 |
+| 12.1 | 0 | 46 | 0 | 10 |
+| 12.4 | 0 | 46 | 0 | 10 |
+| 12.6 | 2 | 38 | 0 | 16 |
+| 12.8 | 0 | 37 | 0 | 19 |
+| 12.9 | 0 | 33 | 0 | 23 |
+| 13.0 | 0 | 22 | 6 | 1 |
+| 13.2 | 0 | 10 | 6 | 13 |
+| 13.4 | 0 | 0 | 6 | 23 |
+| 13.5 | 0 | 0 | 0 | 30 |
+
+Preview one CUDA track using the saved version selection. Use the catalog without a cuDNN override to preserve the per-build PyTorch choice.
+
+```bash
+optimize-cudnn matrix plan --catalog docs/benchmarks/catalog.json --cuda 12.6 --output runs/cu126.json
+```
