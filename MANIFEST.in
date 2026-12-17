@@ -1,0 +1,3 @@
+include WORKLOG.md
+recursive-include examples *.py
+recursive-include docs *.md *.json

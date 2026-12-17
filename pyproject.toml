@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "optimize-cudnn"
+version = "0.2.0"
+description = "Benchmark and apply measured PyTorch/cuDNN policies on NVIDIA GPUs"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["packaging>=24"]
+
+[project.urls]
+Repository = "https://github.com/cotton-ahn/optimize-cudnn"
+
+[project.optional-dependencies]
+bench = ["torch>=2.5", "torchvision>=0.20", "numpy>=1.26", "pillow>=10", "filelock>=3"]
+native-cu12 = ["nvidia-cuda-nvcc-cu12>=12.4,<13"]
+frontend = ["nvidia-cudnn-frontend>=1.33,<2"]
+
+[project.scripts]
+optimize-cudnn = "optimize_cudnn.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+optimize_cudnn = ["*.cpp"]
