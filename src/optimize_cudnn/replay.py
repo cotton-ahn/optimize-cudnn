@@ -104,6 +104,8 @@ class Replay:
         self.lib.oc_replay.argtypes = [ct.c_void_p]
         self.lib.oc_replay.restype = None
         self.lib.oc_replay_count.restype = ct.c_longlong
+        self.lib.oc_replay_active.argtypes = [ct.POINTER(ct.c_char_p), _I]
+        self.lib.oc_replay_counts.argtypes = [ct.POINTER(ct.c_char_p), _I, ct.POINTER(_I)]
         import torch
         self.torch = torch
         self.device = torch.device(device)
@@ -181,6 +183,40 @@ class Replay:
             if len(self.errors) < 8:
                 self.errors.append(str(exc))
             return 0
+
+    def set_active(self, signatures: set[str] | None) -> None:
+        """Choose which eligible replacements to dispatch in this process.
+
+        None enables all eligible entries. An empty set executes only the
+        original cuDNN plans. Verified replacements are still prepared and
+        their workspace reserved even when inactive. Calls already dispatched
+        keep their choice. Synchronize GPU work at timed comparison boundaries.
+        """
+        if signatures is not None:
+            if not isinstance(signatures, (set, frozenset)):
+                raise TypeError("Expected a set of full graph signatures or None")
+            signatures = frozenset(signatures)
+            if not signatures.issubset(self.records):
+                raise ValueError("Unknown or ineligible graph signature")
+        with _lock:
+            if _session is not self:
+                raise RuntimeError("Replay session is closed")
+            count = -1 if signatures is None else len(signatures)
+            names = (ct.c_char_p * count)(*(s.encode("ascii") for s in signatures)) if count > 0 else None
+            if self.lib.oc_replay_active(names, count):
+                raise RuntimeError("Could not update the replay selection")
+
+    def execution_counts(self) -> dict[str, int]:
+        """Return cumulative successful replacement calls per eligible signature."""
+        with _lock:
+            if _session is not self:
+                raise RuntimeError("Replay session is closed")
+            keys = tuple(self.records)
+            names = (ct.c_char_p * len(keys))(*(s.encode("ascii") for s in keys))
+            totals = (_I * len(keys))()
+            if self.lib.oc_replay_counts(names, len(keys), totals):
+                raise RuntimeError("Could not read replay counters")
+            return dict(zip(keys, totals))
 
     def stats(self):
         keys = ("executions", "prepared", "failures", "unmatched", "error_line", "error_code")

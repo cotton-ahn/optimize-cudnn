@@ -5,6 +5,7 @@
 #include <memory>
 #include <shared_mutex>
 #include <unordered_map>
+#include <unordered_set>
 
 namespace replay {
 using D = cudnnBackendDescriptor_t;
@@ -56,7 +57,14 @@ struct Descriptor {
         if (auto rc = finalize(ptr)) throw Failure{line, int(rc)};
     }
 };
+// Each signature shares its control and counters across descriptors, including
+// later preparations after PyTorch evicts and re-creates a cached plan.
+struct Control {
+    bool active = true;  // Guarded by Cache::mutex, sampled at dispatch.
+    std::atomic<long long> executions{0}, failures{0};
+};
 struct Entry {
+    std::shared_ptr<Control> control;
     Descriptor plan{CUDNN_BACKEND_EXECUTION_PLAN_DESCRIPTOR};
     // The deprecated plan attribute may be empty. Bind to the handle of
     // the actual first execution, not the descriptor used at build time.
@@ -72,16 +80,20 @@ struct Entry {
 struct Cache {
     std::mutex mutex;
     std::unordered_map<D, std::shared_ptr<Entry>> plans;
+    std::unordered_map<std::string, std::shared_ptr<Control>> controls;
+    std::unordered_set<std::string> selected;
+    bool all = true;
 };
 // PyTorch thread-local caches may destroy descriptors late during teardown.
 static Cache& cache() { static auto *state = new Cache; return *state; }
 static std::atomic<bool> populated{false};
-static std::shared_ptr<Entry> find(D key) {
+static std::shared_ptr<Entry> find(D key, bool executing = false) {
     if (!populated.load() || nested) return {};
     auto &c = cache();
     std::lock_guard<std::mutex> lock(c.mutex);
     auto it = c.plans.find(key);
-    return it == c.plans.end() ? nullptr : it->second;
+    if (it == c.plans.end() || (executing && !it->second->control->active)) return {};
+    return it->second;
 }
 static void remove(D key) {
     if (!populated.load()) return;
@@ -175,6 +187,15 @@ static void prepare(D original, int64_t& bytes, Lookup cb) {
     auto& c = cache();
     std::lock_guard<std::mutex> lock(c.mutex);
     if (lookup.load() != cb) return;
+    // Even disabled replacements need the full workspace from the first
+    // query. PyTorch may cache that size across all future comparisons.
+    auto control = c.controls.find(rule.signature);
+    if (control == c.controls.end()) {
+        auto state = std::make_shared<Control>();
+        state->active = c.all || c.selected.count(rule.signature);
+        control = c.controls.emplace(rule.signature, std::move(state)).first;
+    }
+    entry->control = control->second;
     auto it = c.plans.emplace(original, entry);
     bytes = std::max(bytes, it.first->second->workspace);
     populated = true;
@@ -194,18 +215,65 @@ extern "C" void oc_replay(replay::Lookup cb) {
         std::lock_guard<std::mutex> lock(c.mutex);
         populated = false;
         c.plans.swap(previous);
+        // Retain final aggregate statistics for callers reporting after close.
+        // In-flight calls hold their own Entry and cannot update a new session.
+        for (auto &item : c.controls) {
+            executions += item.second->executions.load();
+            failures += item.second->failures.load();
+        }
+        c.controls.clear();
+        c.selected.clear();
+        c.all = true;
         if (cb) {
             executions = failures = prepared = misses = error_line = error_code = 0;
             lookup = cb;
         }
     }
 }
+// n = -1 enables every entry. An empty selection forces original cuDNN.
+// The same lock orders selection updates, cold insertions and hot dispatch.
+extern "C" int oc_replay_active(const char *const *names, int64_t n) {
+    if (n < -1 || (n > 0 && !names)) return -1;
+    try {
+        std::unordered_set<std::string> next;
+        for (int64_t i = 0; i < n; ++i) next.emplace(names[i]);
+        auto &c = replay::cache();
+        std::lock_guard<std::mutex> lock(c.mutex);
+        if (!replay::lookup.load()) return -1;
+        c.selected.swap(next);
+        c.all = n == -1;
+        for (auto &item : c.controls)
+            item.second->active = c.all || c.selected.count(item.first);
+        return 0;
+    } catch (...) { return -1; }
+}
+extern "C" int oc_replay_counts(const char *const *names, int64_t n, int64_t *out) {
+    if (n < 0 || (n && (!names || !out))) return -1;
+    try {
+        auto &c = replay::cache();
+        std::lock_guard<std::mutex> lock(c.mutex);
+        if (!replay::lookup.load()) return -1;
+        for (int64_t i = 0; i < n; ++i) {
+            auto it = c.controls.find(names[i]);
+            out[i] = it == c.controls.end() ? 0 : it->second->executions.load();
+        }
+        return 0;
+    } catch (...) { return -1; }
+}
 extern "C" long long oc_replay_count(int which) {
     using namespace replay;
+    if (which == 0 || which == 2) {
+        auto &c = cache();
+        std::lock_guard<std::mutex> lock(c.mutex);
+        long long total = which == 0 ? executions.load() : failures.load();
+        for (auto &item : c.controls) {
+            auto &state = *item.second;
+            total += which == 0 ? state.executions.load() : state.failures.load();
+        }
+        return total;
+    }
     switch (which) {
-    case 0: return executions;
     case 1: return prepared;
-    case 2: return failures;
     case 3: return misses;
     case 4: return error_line;
     default: return error_code;

@@ -139,10 +139,28 @@ With `--exhaustive --pack-small`, multiple small ranges for the same graph share
 
 Inspect `summary.cartesian.visited`, `total`, `graphs_with_domains` and `complete`. Visited positions include duplicates and failed attempts. Completion covers the recorded ranges only. Check `summary.statuses` for outcomes. To export all selected graphs after a pilot, rerun the historical command with the same state and no signature filter.
 
+## Validate an engine set in training
+
+Treat the JSON from `survey-tune` or `engine-tune` as provisional. Starting with version 0.5.0, each GPU interval covers a graph of at least eight consecutive calls. Three intervals are timed per candidate. The repeat count is a minimum. Candidates must pass numerical checks before and after capture. Unsupported captures are excluded from ranking. Older measurements use a different cache key and must be timed again. The historical proposal DB remains usable.
+
+```bash
+optimize-cudnn engine-validate --candidates "$r/winners.json" \
+    --model mobilenet_v3_small --shape 32x32 --batch-size 128 --precision fp16 \
+    --data-dir data --download --workspace-mib 64 --output-dir "$r/mobile-check"
+```
+
+Use a fresh directory per workload. Both classification and segmentation tasks are supported. Only the local target runtime is needed. Set the same workspace allowance as for tuning. The command performs these checks.
+
+1. Measure eager PyTorch operations in alternating ABBA and BAAB blocks. The controls use the original plan with enough reserved workspace for either arm. Verify execution counts, layouts and numerical results. By default at least four of six rounds must favor the candidate on both clocks. Both median speed ratios must reach 1.05.
+2. Restore model parameters, buffers, optimizer state and random seeds before each profile of the same training minibatch. Separate candidates that affect the same layer and phase. Require consistent speedups in the actual layers with matching native plan traces and no regression in any affected layer's median. Unmapped operations cannot pass.
+3. In separate processes run three full epochs per arm and seed. Four seeds are the default. The first arm for each seed is baseline, candidate, candidate, baseline. Every seed must run faster in total with clean replay evidence and at most 0.01 absolute loss in test accuracy or mean IoU. These bounds are configurable. Look at individual runs before extrapolating to a new model.
+
+Inspect `operators.json`, `layers.json`, the intermediate `screened.json`, the benchmark records and `validated.json`. When `summary.status` is `keep_default`, the validated list is empty. Keep your normal training command. Only use the following command when the result is `accepted`.
+
 ## Check actual replay
 
 ```bash
-optimize-cudnn engine-run --engine-db "$r/winners.json" \
+optimize-cudnn engine-run --engine-db "$r/mobile-check/validated.json" \
     --stats "$r/replay.json" -- train.py
 ```
 

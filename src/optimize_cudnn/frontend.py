@@ -11,6 +11,33 @@ from dataclasses import asdict, dataclass
 from .runtime import get_stack, stack_key
 
 _FRONTEND_PACKAGE = "nvidia-cudnn-frontend"
+TIMING_METHOD = "cuda_graph_batch_v1"
+
+
+def _graph_times(torch, stream, execute, repeats, events):
+    """Time repeated graph launches without a Python callback between kernels."""
+    # A minimum of three independent intervals, with at least eight executions
+    # per launch, keeps event and host launch latency small on tiny convolutions.
+    batch = max(8, math.ceil(repeats / len(events)))
+    captured = torch.cuda.CUDAGraph()
+    # No allocations or Python tensor operations belong inside the capture.
+    # Use one stream, the same cuDNN handle, output buffers and workspace.
+    captured.capture_begin()
+    try:
+        for _ in range(batch):
+            execute()
+    finally:
+        captured.capture_end()
+    captured.replay()
+    for start, end in events:
+        start.record(stream)
+        captured.replay()
+        end.record(stream)
+    events[-1][1].synchronize()
+    samples = [start.elapsed_time(end) / batch for start, end in events]
+    if not all(math.isfinite(t) and t > 0 for t in samples):
+        raise ValueError("Invalid CUDA Graph timing")
+    return samples, batch
 
 
 @dataclass(frozen=True)
@@ -111,8 +138,8 @@ def autotune_plan(
     """Compare cuDNN engine configs on one graph with caller-provided reference output tensors.
 
     Build the graph descriptors and mark the output tensors before calling.
-    Use fresh scratch output tensors in the variant pack. Timing uses CUDA
-    events, and only plans that reproduce every reference can be selected.
+    Use fresh scratch output tensors in the variant pack. Timing measures
+    grouped CUDA Graph replays. The repeat count is a minimum.
     """
     if not signature or min(explore_limit, warmup, max_workspace_bytes, rtol, atol) < 0 or min(repeats, max_candidates) < 1:
         raise ValueError("Invalid signature, workspace cap, timing count, or tolerance")
@@ -133,9 +160,14 @@ def autotune_plan(
     unsupported = (RuntimeError, ValueError, NotImplementedError, cudnn.cudnnGraphNotSupportedError)
     candidates = []
     best = None
-    with torch.cuda.device(device), torch.no_grad():
+    with torch.cuda.device(device):
+        if torch.cuda.is_current_stream_capturing():
+            raise RuntimeError("Offline tuning cannot run during graph capture")
+    caller = torch.cuda.current_stream(device)
+    stream = torch.cuda.Stream(device=device)
+    stream.wait_stream(caller)
+    with torch.cuda.device(device), torch.no_grad(), torch.cuda.stream(stream):
         handle = cudnn.create_handle()
-        stream = torch.cuda.current_stream(device)
         try:
             cudnn.set_stream(handle, stream.cuda_stream)
             graph.validate()
@@ -147,7 +179,7 @@ def autotune_plan(
                     candidates.append({"status": "heuristics_unavailable", "detail": str(exc)})
             runtime = stack_key(get_stack(str(device)))
             frontend = importlib.metadata.version(_FRONTEND_PACKAGE)
-            events = [(torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)) for _ in range(repeats)]
+            events = [(torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)) for _ in range(3)]
             suggested_count = 0 if explicit_only else graph.get_execution_plan_count()
             explicit_indexes = []
             sources = {}
@@ -196,13 +228,29 @@ def autotune_plan(
                         torch.testing.assert_close(variant_pack[key], reference, rtol=rtol, atol=atol)
                     for _ in range(warmup):
                         graph.execute_plan_at_index(variant_pack, workspace, index, handle)
-                    for start, end in events:
-                        start.record(stream)
+                    def execute():
                         graph.execute_plan_at_index(variant_pack, workspace, index, handle)
-                        end.record(stream)
-                    events[-1][1].synchronize()
-                    elapsed = statistics.median(start.elapsed_time(end) for start, end in events)
-                    entry.update(status="ok", median_ms=elapsed)
+                    for key in references:
+                        output = variant_pack[key]
+                        output.fill_(float("nan") if output.is_floating_point() else 0)
+                    try:
+                        samples, batch = _graph_times(torch, stream, execute, repeats, events)
+                    except RuntimeError as exc:
+                        # Some engines launch work that is illegal inside a CUDA
+                        # graph. Never substitute a different timer for them.
+                        if not any(code in str(exc) for code in (
+                                "cudaErrorStreamCaptureInvalidated", "cudaErrorStreamCaptureUnsupported",
+                                "operation failed due to a previous error during capture",
+                                "operation not permitted when stream is capturing")):
+                            raise
+                        stream.synchronize()
+                        entry.update(status="capture_unsupported", detail=str(exc))
+                        continue
+                    for key, reference in references.items():
+                        torch.testing.assert_close(variant_pack[key], reference, rtol=rtol, atol=atol)
+                    elapsed = statistics.median(samples)
+                    entry.update(status="ok", median_ms=elapsed, timing_method=TIMING_METHOD,
+                                 samples_ms=samples, batch=batch)
                     if best is None or elapsed < best.median_ms:
                         best = PlanRecipe(signature, runtime, frontend, engine, knobs, entry["name"], needed, elapsed)
                 except cudnn.cudnnGraphNotSupportedError as exc:

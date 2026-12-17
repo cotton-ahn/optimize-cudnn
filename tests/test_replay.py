@@ -141,3 +141,61 @@ class ReplayTests(TestCase):
             self.assertEqual(raised.exception.code, 17)
             self.assertEqual(json.loads(stats.read_text())["executions"], 5)
             start.return_value.close.assert_called_once()
+
+
+class ReplaySelectionTests(TestCase):
+    def setUp(self):
+        self.a, self.b = "a" * 64, "b" * 64
+        self.obj = replay.Replay.__new__(replay.Replay)
+        self.obj.records = {self.a: {}, self.b: {}}
+        self.selections = []
+
+        def active(names, count):
+            self.selections.append(None if count == -1 else {names[i].decode() for i in range(count)})
+            return 0
+
+        def counts(names, count, out):
+            for index in range(count):
+                out[index] = 3 if names[index].decode() == self.b else 0
+            return 0
+
+        self.obj.lib = SimpleNamespace(oc_replay_active=active, oc_replay_counts=counts,
+                                       oc_replay=lambda callback: None)
+        session = patch.object(replay, "_session", self.obj)
+        session.start()
+        self.addCleanup(session.stop)
+
+    def test_empty_mask_subset_and_restore_are_distinct(self):
+        subset = {self.b}
+        self.obj.set_active(set())
+        self.obj.set_active(subset)
+        subset.clear()
+        self.obj.set_active(None)
+        self.assertEqual(self.selections, [set(), {self.b}, None])
+        self.assertEqual(self.obj.execution_counts(), {self.a: 0, self.b: 3})
+
+    def test_matching_is_exact_and_rejects_unknown_entries_atomically(self):
+        self.obj.set_active({self.a})
+        for unsupported in ({self.b, self.a[:8]}, {"c" * 64}):
+            with self.assertRaisesRegex(ValueError, "ineligible"):
+                self.obj.set_active(unsupported)
+        with self.assertRaises(TypeError):
+            self.obj.set_active(self.a)
+        self.assertEqual(self.selections, [{self.a}])
+
+    def test_closed_session_cannot_control_its_successor(self):
+        self.obj.close()
+        with patch.object(replay, "_session", object()):
+            with self.assertRaisesRegex(RuntimeError, "closed"):
+                self.obj.set_active(None)
+            with self.assertRaisesRegex(RuntimeError, "closed"):
+                self.obj.execution_counts()
+        self.assertEqual(self.selections, [])
+
+    def test_native_errors_are_reported(self):
+        self.obj.lib.oc_replay_active = lambda *args: -1
+        self.obj.lib.oc_replay_counts = lambda *args: -1
+        with self.assertRaisesRegex(RuntimeError, "selection"):
+            self.obj.set_active({self.a})
+        with self.assertRaisesRegex(RuntimeError, "counters"):
+            self.obj.execution_counts()

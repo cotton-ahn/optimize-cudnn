@@ -266,6 +266,8 @@ def main(argv=None) -> int:
     _bench_parser(bench)
     _engine_options(bench)
     from . import engine_capture, engine_report, engine_suite, survey_capture, survey_db, survey_report, survey_tune
+    from . import engine_validation
+    engine_validation.register(commands)
     engine_capture.register(commands)
     engine_report.register(commands)
     engine_suite.register(commands)

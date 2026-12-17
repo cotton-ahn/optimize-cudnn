@@ -6,6 +6,8 @@ Measure and apply PyTorch training policies on the GPU you actually use. The fir
 
 ## Per-operation engine replay
 
+Version 0.5.0 times repeated GPU operations with CUDA Graphs. Run [`engine-validate`](docs/survey.md#validate-an-engine-set-in-training) to screen provisional results through paired PyTorch calls, layer profiles and held-out training comparisons. The command keeps the default if any paired run fails its speed, quality or replay checks. See the [9.29.0.40 measurements](docs/benchmarks/validation/README.md).
+
 The [46-build survey](docs/benchmarks/history/README.md) includes a downloadable SQLite index with 14,895 distinct candidate settings across 142 convolution graphs on an RTX 2080 Ti. You can [retest the suggestions on your own GPU](docs/survey.md), resume a search across knob ranges and inspect the origin of each winner.
 
 [Capture, tune and replay actual cuDNN engines](docs/engines.md) in stock PyTorch convolution training on Linux. Collect proposals across builds, measure them offline on the target GPU, then run a fresh process with a local database. The script can use any model with a matching operation. See the [two-build measurements](docs/benchmarks/replay/README.md).

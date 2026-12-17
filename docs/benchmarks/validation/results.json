@@ -1,0 +1,380 @@
+{
+  "mobile": {
+    "stack": {
+      "arch": "x86_64",
+      "cuda": "12.6",
+      "cudnn": 92900,
+      "cudnn_build": "9.29.0.40",
+      "cudnn_compile": [
+        9,
+        10,
+        2
+      ],
+      "cudnn_runtime": [
+        9,
+        29,
+        0
+      ],
+      "device_type": "cuda",
+      "driver": "580.196.07",
+      "driver_api": 13000,
+      "gpu": {
+        "capability": [
+          7,
+          5
+        ],
+        "memory_bytes": 11346575360,
+        "name": "NVIDIA GeForce RTX 2080 Ti"
+      },
+      "platform": "linux",
+      "settings": {
+        "cudnn_allow_tf32": true,
+        "cudnn_benchmark": false,
+        "cudnn_benchmark_limit": 10,
+        "cudnn_depthwise_kernel": "auto",
+        "cudnn_deterministic": false,
+        "cudnn_enabled": true,
+        "cudnn_fp32_precision": "none",
+        "cudnn_v8_disabled": "",
+        "cudnn_v8_lru_limit": "",
+        "cudnn_workspace_limit": "",
+        "deterministic_algorithms": false,
+        "float32_matmul_precision": "highest",
+        "sdpa_cudnn": true,
+        "sdpa_efficient": true,
+        "sdpa_flash": true,
+        "sdpa_math": true
+      },
+      "torch": "2.14.1+cu126"
+    },
+    "timing_method": "cuda_graph_batch_v1",
+    "tuning": {
+      "cartesian": {
+        "chunks": 98,
+        "complete": false,
+        "domains": 2661,
+        "graphs_with_domains": 98,
+        "new": 2851,
+        "total": 23060808627865,
+        "visited": 4545
+      },
+      "graphs": 98,
+      "history": {
+        "graphs_with_proposals": 98,
+        "new_including_baseline": 10209,
+        "proposals": 10209
+      },
+      "min_speedup": 1.0,
+      "probe": {
+        "domains": 2661,
+        "graphs": 98,
+        "new": 2110
+      },
+      "run_seconds": 160.4855904208962,
+      "selected": 79,
+      "statuses": {
+        "capture_unsupported": 1429,
+        "ok": 10751,
+        "quality_failed": 12,
+        "unsupported": 2978
+      }
+    },
+    "completed_domains": 1040,
+    "screening": {
+      "layers": {
+        "accepted": 12,
+        "insufficient_speedup": 3
+      },
+      "operators": {
+        "accepted": 15,
+        "inconsistent_pairs": 48,
+        "insufficient_speedup": 16
+      },
+      "screened": 12,
+      "training": [
+        {
+          "seed": 1729,
+          "baseline_epochs": [
+            16.34744245512411,
+            14.75941432104446,
+            14.964755411027
+          ],
+          "candidate_epochs": [
+            14.785927766002715,
+            9.965077484957874,
+            15.737564929993823
+          ],
+          "speedup": 1.1378918045583983,
+          "metric": "accuracy",
+          "baseline_metric": 0.2638,
+          "candidate_metric": 0.2663,
+          "executions": 22873,
+          "failures": 0,
+          "reasons": [],
+          "first_arm": "baseline",
+          "setup_seconds": 3.932950854068622
+        },
+        {
+          "seed": 1730,
+          "baseline_epochs": [
+            16.628008235944435,
+            15.61974111595191,
+            15.819186836015433
+          ],
+          "candidate_epochs": [
+            17.288953424897045,
+            9.771739624906331,
+            14.325657675974071
+          ],
+          "speedup": 1.1614200175898413,
+          "metric": "accuracy",
+          "baseline_metric": 0.2729,
+          "candidate_metric": 0.2758,
+          "executions": 22873,
+          "failures": 0,
+          "reasons": [],
+          "first_arm": "candidate",
+          "setup_seconds": 4.4242843391839415
+        },
+        {
+          "seed": 1731,
+          "baseline_epochs": [
+            16.88960689306259,
+            15.950415001017973,
+            16.04336934396997
+          ],
+          "candidate_epochs": [
+            17.44946128502488,
+            15.881597814848647,
+            15.260225663892925
+          ],
+          "speedup": 1.0060114992987776,
+          "metric": "accuracy",
+          "baseline_metric": 0.2638,
+          "candidate_metric": 0.271,
+          "executions": 22873,
+          "failures": 0,
+          "reasons": [],
+          "first_arm": "candidate",
+          "setup_seconds": 4.475932599045336
+        },
+        {
+          "seed": 1732,
+          "baseline_epochs": [
+            14.195816025836393,
+            14.729675429873168,
+            16.13922213902697
+          ],
+          "candidate_epochs": [
+            17.827878047013655,
+            15.8728222171776,
+            16.055617183912545
+          ],
+          "speedup": 0.9057083784735346,
+          "metric": "accuracy",
+          "baseline_metric": 0.2676,
+          "candidate_metric": 0.2652,
+          "executions": 22873,
+          "failures": 0,
+          "reasons": [
+            "training_speed"
+          ],
+          "first_arm": "baseline",
+          "setup_seconds": 3.8555101910606027
+        }
+      ],
+      "selected": 0,
+      "status": "keep_default"
+    }
+  },
+  "unet": {
+    "stack": {
+      "arch": "x86_64",
+      "cuda": "12.6",
+      "cudnn": 92900,
+      "cudnn_build": "9.29.0.40",
+      "cudnn_compile": [
+        9,
+        10,
+        2
+      ],
+      "cudnn_runtime": [
+        9,
+        29,
+        0
+      ],
+      "device_type": "cuda",
+      "driver": "580.196.07",
+      "driver_api": 13000,
+      "gpu": {
+        "capability": [
+          7,
+          5
+        ],
+        "memory_bytes": 11346575360,
+        "name": "NVIDIA GeForce RTX 2080 Ti"
+      },
+      "platform": "linux",
+      "settings": {
+        "cudnn_allow_tf32": true,
+        "cudnn_benchmark": false,
+        "cudnn_benchmark_limit": 10,
+        "cudnn_depthwise_kernel": "auto",
+        "cudnn_deterministic": false,
+        "cudnn_enabled": true,
+        "cudnn_fp32_precision": "none",
+        "cudnn_v8_disabled": "",
+        "cudnn_v8_lru_limit": "",
+        "cudnn_workspace_limit": "",
+        "deterministic_algorithms": false,
+        "float32_matmul_precision": "highest",
+        "sdpa_cudnn": true,
+        "sdpa_efficient": true,
+        "sdpa_flash": true,
+        "sdpa_math": true
+      },
+      "torch": "2.14.1+cu126"
+    },
+    "timing_method": "cuda_graph_batch_v1",
+    "tuning": {
+      "cartesian": {
+        "chunks": 44,
+        "complete": false,
+        "domains": 1215,
+        "graphs_with_domains": 44,
+        "new": 1268,
+        "total": 10527789935971,
+        "visited": 2043
+      },
+      "graphs": 44,
+      "history": {
+        "graphs_with_proposals": 44,
+        "new_including_baseline": 4686,
+        "proposals": 4686
+      },
+      "min_speedup": 1.0,
+      "probe": {
+        "domains": 1215,
+        "graphs": 44,
+        "new": 988
+      },
+      "run_seconds": 231.85935013298877,
+      "selected": 35,
+      "statuses": {
+        "capture_unsupported": 621,
+        "ok": 4776,
+        "quality_failed": 64,
+        "unsupported": 1481
+      }
+    },
+    "completed_domains": 464,
+    "screening": {
+      "layers": {
+        "accepted": 23,
+        "insufficient_speedup": 5
+      },
+      "operators": {
+        "accepted": 28,
+        "inconsistent_pairs": 3,
+        "insufficient_speedup": 4
+      },
+      "screened": 23,
+      "training": [
+        {
+          "seed": 1729,
+          "baseline_epochs": [
+            4.046102855121717,
+            3.4593746929895133,
+            3.41988393291831
+          ],
+          "candidate_epochs": [
+            4.3079877169802785,
+            3.379921526880935,
+            3.253197188023478
+          ],
+          "speedup": 0.998560936139944,
+          "metric": "mean_iou",
+          "baseline_metric": 0.7275880575180054,
+          "candidate_metric": 0.7404162883758545,
+          "executions": 10828,
+          "failures": 0,
+          "reasons": [
+            "training_speed"
+          ],
+          "first_arm": "baseline",
+          "setup_seconds": 3.8859160179272294
+        },
+        {
+          "seed": 1730,
+          "baseline_epochs": [
+            3.947187737096101,
+            3.3809472878929228,
+            3.3503770420793444
+          ],
+          "candidate_epochs": [
+            4.1140698520466685,
+            3.2312968170735985,
+            3.299830056959763
+          ],
+          "speedup": 1.0031296125234321,
+          "metric": "mean_iou",
+          "baseline_metric": 0.7073912620544434,
+          "candidate_metric": 0.7069213390350342,
+          "executions": 10828,
+          "failures": 0,
+          "reasons": [],
+          "first_arm": "candidate",
+          "setup_seconds": 3.8125474019907415
+        },
+        {
+          "seed": 1731,
+          "baseline_epochs": [
+            4.035825566854328,
+            3.426091413013637,
+            3.4414317009504884
+          ],
+          "candidate_epochs": [
+            4.239043399924412,
+            3.3192963099572808,
+            3.3075840671081096
+          ],
+          "speedup": 1.0034442450174281,
+          "metric": "mean_iou",
+          "baseline_metric": 0.760299563407898,
+          "candidate_metric": 0.7536121010780334,
+          "executions": 10828,
+          "failures": 0,
+          "reasons": [],
+          "first_arm": "candidate",
+          "setup_seconds": 3.694812027970329
+        },
+        {
+          "seed": 1732,
+          "baseline_epochs": [
+            3.9670551929157227,
+            3.1504449520725757,
+            3.3093068739399314
+          ],
+          "candidate_epochs": [
+            4.183297733077779,
+            3.2337488001212478,
+            3.294016944942996
+          ],
+          "speedup": 0.9734614158721145,
+          "metric": "mean_iou",
+          "baseline_metric": 0.7349442839622498,
+          "candidate_metric": 0.7451381683349609,
+          "executions": 10828,
+          "failures": 0,
+          "reasons": [
+            "training_speed"
+          ],
+          "first_arm": "baseline",
+          "setup_seconds": 4.513043483020738
+        }
+      ],
+      "selected": 0,
+      "status": "keep_default"
+    }
+  }
+}

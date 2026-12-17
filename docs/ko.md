@@ -29,10 +29,21 @@ optimize-cudnn survey-tune --baseline runs/local.json --database runs/published.
     --state runs/local-timings.sqlite3 --output runs/winners.json --probe-engines
 optimize-cudnn survey-report --database runs/published.sqlite3 \
     --winners runs/winners.json --output runs/origins.json
-optimize-cudnn engine-run --engine-db runs/winners.json --stats runs/used.json -- train.py
+optimize-cudnn engine-validate --candidates runs/winners.json --model mobilenet_v3_small \
+    --shape 32x32 --batch-size 128 --precision fp16 --output-dir runs/mobile-check
+optimize-cudnn engine-run --engine-db runs/mobile-check/validated.json --stats runs/used.json -- train.py
 ```
 
-마지막 명령의 `train.py`에 실제 학습 파일을 지정합니다. 커스텀 모델도 해당 연산의 크기, 메모리 배치, 정밀도, 연산 방향, 합성곱 속성과 실행 환경 등이 맞으면 재사용할 수 있습니다. 일치하지 않는 연산은 PyTorch 기본 경로로 진행합니다. `used.json`의 `executions`와 `failures`로 실제 교체 횟수와 실패 횟수를 확인하세요.
+마지막 명령의 `train.py`에 실제 학습 파일을 지정합니다. 커스텀 모델도 해당 연산의 크기, 메모리 배치, 정밀도, 연산 방향, 합성곱 속성과 실행 환경 등이 맞으면 재사용할 수 있습니다. 일치하지 않는 연산은 PyTorch 기본 경로로 진행합니다. `used.json`의 `executions`와 `failures`로 실제 교체 횟수와 실패 횟수를 확인하세요. `validated.json`의 `summary.status`가 `keep_default`라면 교체할 설정이 없으므로 기존 학습 명령을 사용하세요.
+
+### 0.5.0의 엔진 선별 기준
+
+1. `survey-tune`과 `engine-tune`은 같은 연산을 CUDA Graph에 여러 번 기록해 GPU에서 연속 실행합니다. 세 묶음의 호출당 시간 중앙값을 비교하고 일반 실행과 그래프 재실행 모두 수치를 검사합니다. 그래프 캡처를 지원하지 않는 설정은 `capture_unsupported`로 기록합니다. 이전 버전의 측정 캐시는 GPU 시간에 호출 대기가 섞일 수 있어 재사용하지 않습니다. 과거 버전의 추천 DB는 계속 쓸 수 있습니다.
+2. `engine-validate`는 실제 PyTorch 호출에서 기존 설정 A와 교체 설정 B를 ABBA와 BAAB 순서로 번갈아 측정합니다. 기본 6라운드 중 4회 이상 두 타이머에서 모두 빨라야 하고, GPU 이벤트 시간과 동기화된 실제 경과 시간 각각의 속도비 중앙값이 1.05 이상이어야 합니다.
+3. 모델의 같은 배치, 가중치와 난수 상태로 4쌍을 프로파일링합니다. 같은 레이어의 같은 단계에서 입력과 필터 기울기 등을 한꺼번에 바꾸지 않습니다. 실제 커널 시간으로 4쌍 중 3쌍 이상 빨라지고 중앙값 기준 속도비 1.05 이상인 후보를 남깁니다. 같은 연산을 공유하는 레이어 중 중앙값이 느려진 곳이 있으면 제외합니다.
+4. 새 프로세스에서 시드 4개로 각각 기본 설정과 교체 설정을 3에폭씩 학습합니다. 각 시드에서 먼저 실행하는 쪽은 기본·교체·교체·기본 순입니다. 모든 시드에서 학습 시간 합계가 더 짧고 테스트 정확도 또는 평균 IoU 하락이 1%p 이내여야 합니다. 교체 오류나 실행 증거 누락도 탈락 사유입니다. `--trials`, `--epochs`, `--min-speedup`, `--min-training-speedup`, `--quality-tolerance`로 조건을 바꿀 수 있습니다.
+
+검증은 모델·입력 크기·배치별로 새 디렉터리에 실행합니다. `operators.json`과 `layers.json`에는 각 연산의 통과 여부가 있고, `screened.json`은 학습 비교용 후보이며, `validated.json`은 최종 판정입니다. 여러 모델이 같은 그래프를 쓰더라도 전체 학습 효과는 모델마다 다시 확인하세요. [RTX 2080 Ti와 cuDNN 9.29 실험](benchmarks/validation/README.md)
 
 먼저 `survey-tune`은 과거 기록에 있는 일치 후보 전부를 현재 GPU에서 시험합니다. `--probe-engines`는 대상 버전의 각 엔진에서 첫 설정값도 시험합니다. `--exhaustive`를 추가하면 기록된 설정 범위를 조합 수가 적은 순으로 계속 탐색합니다. 이 두 옵션은 DB에 대상 빌드의 설정 범위가 있어야 합니다. 다른 버전에서는 두 옵션 없이도 과거 후보를 재시험할 수 있습니다.
 

@@ -4,4 +4,4 @@ from .profiles import adaptive, choose_policy
 from .replay import enable
 
 __all__ = ["enable", "adaptive", "choose_policy"]
-__version__ = "0.4.0"
+__version__ = "0.5.0"

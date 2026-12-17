@@ -9,6 +9,7 @@ import sys
 from time import perf_counter
 
 from .engine_tuning import tune_graph
+from .frontend import TIMING_METHOD
 from .profiles import write_json
 from .runtime import get_stack, stack_key
 
@@ -92,6 +93,7 @@ def _run(args):
                     explore_limit=args.explore_limit, repeats=args.repeats,
                     max_workspace_bytes=args.workspace_mib * 2**20)
     identity = dict(schema_version=1, stack=stack, jobs_sha256=_digest(jobs), settings=settings,
+                    timing_method=TIMING_METHOD,
                     max_vram_fraction=args.max_vram_fraction)
     report = dict(identity, results=[], tuning_seconds=0.)
     if args.resume:

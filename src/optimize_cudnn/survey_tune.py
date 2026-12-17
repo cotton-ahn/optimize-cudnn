@@ -14,6 +14,7 @@ from time import perf_counter
 
 from .engine_suite import _capture
 from .engine_tuning import _config, _describe, tune_graph
+from .frontend import TIMING_METHOD
 from .profiles import write_json
 from .runtime import get_stack, stack_key
 
@@ -301,6 +302,7 @@ def _run_survey(args, stack, frontend):
         raise ValueError("Capture, survey, state and output paths must be distinct")
     state.parent.mkdir(parents=True, exist_ok=True)
     identity = dict(schema_version=1, stack=stack, frontend=frontend, repeats=args.repeats,
+                    timing_method=TIMING_METHOD,
                     workspace_mib=args.workspace_mib, max_vram_fraction=args.max_vram_fraction)
     start = perf_counter()
     with (closing(sqlite3.connect(args.database.resolve().as_uri() + "?mode=ro", uri=True)) as survey,

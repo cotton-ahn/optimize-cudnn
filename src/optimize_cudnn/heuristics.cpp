@@ -112,14 +112,14 @@ extern "C" cudnnStatus_t cudnnBackendExecute(
     static auto execute = reinterpret_cast<decltype(&cudnnBackendExecute)>(
         resolve("cudnnBackendExecute"));
     if (!execute) return CUDNN_STATUS_NOT_INITIALIZED;
-    auto entry = replay::find(plan);
+    auto entry = replay::find(plan, true);
     auto actual = plan;
     if (entry && entry->accepts(handle) && entry->usable) actual = entry->plan.ptr;
     auto status = execute(handle, actual, pack);
     if (actual != plan) {
-        if (status == CUDNN_STATUS_SUCCESS) ++replay::executions;
+        if (status == CUDNN_STATUS_SUCCESS) entry->control->executions.fetch_add(1, std::memory_order_relaxed);
         else {
-            ++replay::failures;
+            entry->control->failures.fetch_add(1, std::memory_order_relaxed);
             entry->usable = false;
             // A device fault may already have written data. Only retry an
             // explicitly unsupported plan, never mask execution failures.
