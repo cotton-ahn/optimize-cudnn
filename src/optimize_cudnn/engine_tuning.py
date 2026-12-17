@@ -127,7 +127,7 @@ def _assess(report, baseline, recipe, min_speedup):
 
 def tune_graph(
     row: dict, proposals: list[dict], device: str, *, max_workspace_bytes=64 * 1024**2,
-    max_candidates=32, repeats=16, min_speedup=1.0, explore_limit=0,
+    max_candidates=32, repeats=16, min_speedup=1.0, explore_limit=0, explicit_only=False,
 ) -> dict:
     """Time a captured default against observed and local alternatives.
 
@@ -160,7 +160,7 @@ def tune_graph(
             recipe, report["candidates"] = autotune_plan(
                 *_build(torch, cudnn, spec, device, generator), signature=signature,
                 max_workspace_bytes=max_workspace_bytes, engine_configs=configs, max_candidates=max_candidates,
-                repeats=repeats, explore_limit=explore_limit, **tol,
+                repeats=repeats, explore_limit=explore_limit, explicit_only=explicit_only, **tol,
             )
             reason = _assess(report, configs[0], recipe, min_speedup)
             if reason:

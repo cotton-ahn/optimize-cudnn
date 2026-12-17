@@ -7,6 +7,7 @@
 #include <string>
 #include <vector>
 static_assert(CUDNN_MAJOR == 9);
+#include "legacy_trace.h"
 
 namespace {
 std::atomic<int> selected{-1};
@@ -30,7 +31,13 @@ void record_plan(cudnnBackendDescriptor_t plan) {
     constexpr auto key = CUDNN_ATTR_EXECUTION_PLAN_JSON_REPRESENTATION;
     int64_t size = 0;
     if (get(plan, key, CUDNN_TYPE_CHAR, 0, &size, nullptr) != CUDNN_STATUS_SUCCESS ||
-        size <= 0 || size > (1 << 20)) return;
+        size <= 0 || size > (1 << 20)) {
+        if (legacy::enabled) {
+            auto text = legacy::snapshot(plan);
+            if (!text.empty()) plans.emplace_back(std::move(text));
+        }
+        return;
+    }
     std::string text(size, '\0');
     if (get(plan, key, CUDNN_TYPE_CHAR, size, &size, text.data()) == CUDNN_STATUS_SUCCESS)
         plans.emplace_back(std::move(text));
@@ -38,6 +45,18 @@ void record_plan(cudnnBackendDescriptor_t plan) {
 }
 
 #include "replay.h"
+
+extern "C" int oc_legacy_capture(int flag) {
+    auto &t = legacy::trace();
+    std::scoped_lock lock(guard, t.mutex);
+    if (flag && (legacy::enabled || tracing)) return -1;
+    legacy::enabled = flag != 0;
+    if (!flag) {
+        decltype(t.fields){}.swap(t.fields);
+        decltype(plans){}.swap(plans);
+    }
+    return 0;
+}
 
 extern "C" int oc_mode(int request) {
     int mode = -1;
@@ -80,7 +99,12 @@ extern "C" cudnnStatus_t cudnnBackendSetAttribute(
             }
         }
     }
-    return set(descriptor, name, type, count, data);
+    auto status = set(descriptor, name, type, count, data);
+    if (legacy::enabled && status == CUDNN_STATUS_SUCCESS) {
+        try { legacy::save(descriptor, name, type, count, data); }
+        catch (...) {}
+    }
+    return status;
 }
 
 extern "C" cudnnStatus_t cudnnBackendExecute(
@@ -109,4 +133,43 @@ extern "C" cudnnStatus_t cudnnBackendExecute(
         catch (...) { /* Optional diagnostics must never break training. */ }
     }
     return status;
+}
+
+static std::string legacy::snapshot(D plan) {
+    using namespace replay;
+    auto &t = trace();
+    std::string attrs;
+    {
+        std::lock_guard<std::mutex> lock(t.mutex);
+        auto hit = t.fields.find(plan);
+        if (hit == t.fields.end()) return {};
+        attrs = hit->second;
+    }
+    Descriptor cfg(CUDNN_BACKEND_ENGINECFG_DESCRIPTOR), engine(CUDNN_BACKEND_ENGINE_DESCRIPTOR);
+    cfg.read(plan, CUDNN_ATTR_EXECUTION_PLAN_ENGINE_CONFIG);
+    engine.read(cfg.ptr, CUDNN_ATTR_ENGINECFG_ENGINE);
+    auto get = real_get();
+    int64_t id = -1, n = 0;
+    if (get(engine.ptr,CUDNN_ATTR_ENGINE_GLOBAL_INDEX,CUDNN_TYPE_INT64,1,&n,&id) || n!=1) return {};
+    std::string text = "{\"legacy\":{" + attrs + "},\"engineId\":" + std::to_string(id) + ",\"knobs\":[";
+    // Early 9.x reports zero choices on a count-only query. Request a
+    // preallocated array of descriptors just as cuDNN Frontend does.
+    std::vector<std::unique_ptr<Descriptor>> holders;
+    std::vector<D> choices;
+    for (int i=0; i<CUDNN_KNOB_TYPE_COUNTS; ++i) {
+        holders.emplace_back(std::make_unique<Descriptor>(CUDNN_BACKEND_KNOB_CHOICE_DESCRIPTOR));
+        choices.push_back(holders.back()->ptr);
+    }
+    int64_t count = 0;
+    if (get(cfg.ptr, CUDNN_ATTR_ENGINECFG_KNOB_CHOICES, CUDNN_TYPE_BACKEND_DESCRIPTOR,
+            choices.size(), &count, choices.data()) || count < 0 || count > CUDNN_KNOB_TYPE_COUNTS) return {};
+    for (int i=0; i<count; ++i) {
+        int64_t value;
+        cudnnBackendKnobType_t type;
+        if (get(choices[i],CUDNN_ATTR_KNOB_CHOICE_KNOB_TYPE,CUDNN_TYPE_KNOB_TYPE,1,&n,&type) || n!=1 ||
+            get(choices[i],CUDNN_ATTR_KNOB_CHOICE_KNOB_VALUE,CUDNN_TYPE_INT64,1,&n,&value) || n!=1) return {};
+        if (i) text += ",";
+        text += "[" + std::to_string(type) + "," + std::to_string(value) + "]";
+    }
+    return text + "]}";
 }

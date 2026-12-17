@@ -1,0 +1,882 @@
+{
+  "9.10.2.21": {
+    "outcomes_by_source": {
+      "baseline": {
+        "ok": 142
+      },
+      "history": {
+        "ok": 12271,
+        "quality_failed": 11,
+        "unsupported": 2471
+      },
+      "probe": {
+        "ok": 886,
+        "quality_failed": 4,
+        "unsupported": 2630
+      }
+    },
+    "provenance": {
+      "builds": [
+        "9.1.0.70",
+        "9.1.1.17",
+        "9.2.0.82",
+        "9.2.1.18",
+        "9.3.0.75",
+        "9.4.0.58",
+        "9.5.0.50",
+        "9.5.1.17",
+        "9.6.0.74",
+        "9.7.0.66",
+        "9.7.1.26",
+        "9.8.0.87",
+        "9.9.0.52",
+        "9.10.0.56",
+        "9.10.1.4",
+        "9.10.2.21",
+        "9.11.0.98",
+        "9.11.1.4",
+        "9.12.0.46",
+        "9.13.0.50",
+        "9.13.1.26",
+        "9.14.0.64",
+        "9.15.0.57",
+        "9.15.1.9",
+        "9.16.0.29",
+        "9.17.0.29",
+        "9.17.1.4",
+        "9.18.0.77",
+        "9.18.1.3",
+        "9.19.0.56",
+        "9.20.0.48",
+        "9.21.0.82",
+        "9.21.1.3",
+        "9.22.0.52",
+        "9.23.0.39",
+        "9.23.1.3",
+        "9.23.2.1",
+        "9.24.0.43",
+        "9.24.1.1",
+        "9.25.1.1",
+        "9.26.0.51",
+        "9.26.1.1",
+        "9.27.0.42",
+        "9.28.0.42",
+        "9.28.1.4",
+        "9.29.0.40"
+      ],
+      "candidates": 14895,
+      "first_changed": {
+        "A": 131,
+        "B": 131,
+        "FALLBACK": 1
+      },
+      "membership_changed": {
+        "A": 142,
+        "B": 142,
+        "FALLBACK": 137
+      },
+      "operations": 142,
+      "target": "9.10.2.21",
+      "winners": 130,
+      "winners_outside_target_lists": 50
+    },
+    "training": {
+      "mobilenet_v3_small": {
+        "base": {
+          "cudnn_kernels": [
+            {
+              "calls": 4,
+              "device_us": 351.2269999999917,
+              "name": "sm75_xmma_wgrad_implicit_gemm_indexed_wo_smem_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize32x16x64_stage1_warpsize2x1x1_g1_tensor16x8x8_aligna2_alignc4_execute_kernel__5x_cudnn"
+            },
+            {
+              "calls": 16,
+              "device_us": 336.029000000005,
+              "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_32x1_nn"
+            },
+            {
+              "calls": 30,
+              "device_us": 266.52200000000175,
+              "name": "void cudnn::bn_fw_tr_1C11_singleread_spec<__half2, 512, 1, 2, 0>(cudnn::bn_fw_tr_1C11_args<__half2>)"
+            },
+            {
+              "calls": 31,
+              "device_us": 265.7560000000449,
+              "name": "void cudnn::engines_precompiled::nchwToNhwcKernel<__half, __half, float, false, true, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, __half const*, __half*)"
+            },
+            {
+              "calls": 24,
+              "device_us": 260.4129999999859,
+              "name": "void cudnn::bn_bw_1C11_singleread_spec<__half2, 512, 1, 2, 0>(cudnn::bn_bw_1C11_args<__half2>)"
+            }
+          ],
+          "epochs": [
+            17.928275536047295,
+            12.817322911927477,
+            14.851072658086196
+          ],
+          "metrics": {
+            "accuracy": 0.2711,
+            "labeled_elements": 10000,
+            "loss": 2.910377084350586,
+            "samples": 10000
+          },
+          "replay": {},
+          "status": "ok",
+          "timing": {
+            "cuda_step_timing": true,
+            "includes_evaluation_or_profiling": false,
+            "includes_loader_and_transfer": true,
+            "preprocessing_scope": "built-in resizing and tokenization occur before training",
+            "scope": "synchronized end-to-end training epoch",
+            "warmup_batches": 0
+          },
+          "top_kernels": [
+            {
+              "calls": 10,
+              "device_us": 2389.885000000002,
+              "name": "void at::native::(anonymous namespace)::conv_depthwise2d_grad_weight_kernel<c10::Half, unsigned int>(torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, c10::Half const, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, c10::Half const, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, c10::Half const, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, c10::Half const, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, c10::Half, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, c10::Half, 4ul, torch::headeronly::DefaultPtrTraits, int>, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int)"
+            },
+            {
+              "calls": 17,
+              "device_us": 356.92400000000634,
+              "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_32x1_nt"
+            },
+            {
+              "calls": 4,
+              "device_us": 351.2269999999917,
+              "name": "sm75_xmma_wgrad_implicit_gemm_indexed_wo_smem_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize32x16x64_stage1_warpsize2x1x1_g1_tensor16x8x8_aligna2_alignc4_execute_kernel__5x_cudnn"
+            },
+            {
+              "calls": 17,
+              "device_us": 347.83700000000226,
+              "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_32x1_nn"
+            },
+            {
+              "calls": 30,
+              "device_us": 266.52200000000175,
+              "name": "void cudnn::bn_fw_tr_1C11_singleread_spec<__half2, 512, 1, 2, 0>(cudnn::bn_fw_tr_1C11_args<__half2>)"
+            }
+          ],
+          "total_seconds": 45.59667110606097
+        },
+        "replay": {
+          "cudnn_kernels": [
+            {
+              "calls": 24,
+              "device_us": 265.43700000000536,
+              "name": "void cudnn::bn_bw_1C11_singleread_spec<__half2, 512, 1, 2, 0>(cudnn::bn_bw_1C11_args<__half2>)"
+            },
+            {
+              "calls": 30,
+              "device_us": 264.5089999999982,
+              "name": "void cudnn::bn_fw_tr_1C11_singleread_spec<__half2, 512, 1, 2, 0>(cudnn::bn_fw_tr_1C11_args<__half2>)"
+            },
+            {
+              "calls": 14,
+              "device_us": 230.10899999999947,
+              "name": "void implicit_convolve_sgemm<__half, __half, 1024, 5, 5, 3, 3, 3, 1, false, false, true>(int, int, int, __half const*, int, __half*, __half const*, kernel_conv_params, unsigned long long, int, float, float, int, __half const*, __half const*, bool, bool, int, int)"
+            },
+            {
+              "calls": 22,
+              "device_us": 225.88200000000506,
+              "name": "void cudnn::engines_precompiled::nchwToNhwcKernel<__half, __half, float, false, true, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, __half const*, __half*)"
+            },
+            {
+              "calls": 1,
+              "device_us": 195.48500000000058,
+              "name": "void cudnn::bn_bw_1C11_kernel_new<__half, float, float2, 128, true, 1>(float, float, float, float, cudnnTensorStruct, __half const*, cudnnTensorStruct, __half const*, cudnnTensorStruct, __half*, float const*, float*, float*, float const*, float const*, float)"
+            }
+          ],
+          "epochs": [
+            17.7436660209205,
+            14.516050606034696,
+            15.798328555887565
+          ],
+          "metrics": {
+            "accuracy": 0.2721,
+            "labeled_elements": 10000,
+            "loss": 2.9470756072998046,
+            "samples": 10000
+          },
+          "replay": {
+            "entries": 97,
+            "errors": [],
+            "executions": 109759,
+            "failures": 4,
+            "prepared": 73,
+            "setup_seconds": 4.4440645661670715,
+            "unmatched": 152
+          },
+          "status": "ok",
+          "timing": {
+            "cuda_step_timing": true,
+            "includes_evaluation_or_profiling": false,
+            "includes_loader_and_transfer": true,
+            "preprocessing_scope": "built-in resizing and tokenization occur before training",
+            "scope": "synchronized end-to-end training epoch",
+            "warmup_batches": 0
+          },
+          "top_kernels": [
+            {
+              "calls": 10,
+              "device_us": 2439.068999999996,
+              "name": "void at::native::(anonymous namespace)::conv_depthwise2d_grad_weight_kernel<c10::Half, unsigned int>(torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, c10::Half const, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, c10::Half const, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, c10::Half const, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, c10::Half const, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, c10::Half, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, c10::Half, 4ul, torch::headeronly::DefaultPtrTraits, int>, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int)"
+            },
+            {
+              "calls": 15,
+              "device_us": 274.20400000001246,
+              "name": "turing_s1688gemm_fp16_128x128_ldg8_stages_32x1_tn"
+            },
+            {
+              "calls": 24,
+              "device_us": 265.43700000000536,
+              "name": "void cudnn::bn_bw_1C11_singleread_spec<__half2, 512, 1, 2, 0>(cudnn::bn_bw_1C11_args<__half2>)"
+            },
+            {
+              "calls": 30,
+              "device_us": 264.5089999999982,
+              "name": "void cudnn::bn_fw_tr_1C11_singleread_spec<__half2, 512, 1, 2, 0>(cudnn::bn_fw_tr_1C11_args<__half2>)"
+            },
+            {
+              "calls": 76,
+              "device_us": 258.8119999999908,
+              "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)"
+            }
+          ],
+          "total_seconds": 48.05804518284276
+        }
+      },
+      "unet": {
+        "base": {
+          "cudnn_kernels": [
+            {
+              "calls": 93,
+              "device_us": 2673.81699999999,
+              "name": "void cudnn::engines_precompiled::nchwToNhwcKernel<__half, __half, float, false, true, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, __half const*, __half*)"
+            },
+            {
+              "calls": 2,
+              "device_us": 1662.0879999999925,
+              "name": "sm75_xmma_wgrad_implicit_gemm_indexed_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize64x32x64_stage1_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn"
+            },
+            {
+              "calls": 42,
+              "device_us": 874.3840000000164,
+              "name": "void cudnn::engines_precompiled::nhwcToNchwKernel<__half, __half, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, __half const*, __half*)"
+            },
+            {
+              "calls": 3,
+              "device_us": 703.1590000000015,
+              "name": "sm75_xmma_fprop_implicit_gemm_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize256x128x32_stage1_warpsize4x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn"
+            },
+            {
+              "calls": 5,
+              "device_us": 690.1020000000026,
+              "name": "sm75_xmma_dgrad_implicit_gemm_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize128x128x32_stage1_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn"
+            }
+          ],
+          "epochs": [
+            4.322525250026956,
+            3.3857957650907338,
+            3.3844331859145314
+          ],
+          "metrics": {
+            "labeled_elements": 29658918,
+            "loss": 0.32596052836557454,
+            "mean_iou": 0.7342559099197388,
+            "pixel_accuracy": 0.8613544499499274,
+            "samples": 3669
+          },
+          "replay": {},
+          "status": "ok",
+          "timing": {
+            "cuda_step_timing": true,
+            "includes_evaluation_or_profiling": false,
+            "includes_loader_and_transfer": true,
+            "preprocessing_scope": "built-in resizing and tokenization occur before training",
+            "scope": "synchronized end-to-end training epoch",
+            "warmup_batches": 0
+          },
+          "top_kernels": [
+            {
+              "calls": 93,
+              "device_us": 2673.81699999999,
+              "name": "void cudnn::engines_precompiled::nchwToNhwcKernel<__half, __half, float, false, true, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, __half const*, __half*)"
+            },
+            {
+              "calls": 55,
+              "device_us": 1981.2819999999956,
+              "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)"
+            },
+            {
+              "calls": 55,
+              "device_us": 1826.3770000000009,
+              "name": "void at::native::vectorized_elementwise_kernel<4, at::native::float16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::float16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul>)"
+            },
+            {
+              "calls": 2,
+              "device_us": 1662.0879999999925,
+              "name": "sm75_xmma_wgrad_implicit_gemm_indexed_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize64x32x64_stage1_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn"
+            },
+            {
+              "calls": 14,
+              "device_us": 1523.145999999986,
+              "name": "void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<float, float, float, at::native::(anonymous namespace)::threshold_kernel_impl<float>(at::TensorIteratorBase&, float, float)::{lambda(float, float)#1}>, std::array<char*, 3ul>, false>(int, at::native::BinaryFunctor<float, float, float, at::native::(anonymous namespace)::threshold_kernel_impl<float>(at::TensorIteratorBase&, float, float)::{lambda(float, float)#1}>, std::array<char*, 3ul>)"
+            }
+          ],
+          "total_seconds": 11.092754201032221
+        },
+        "replay": {
+          "cudnn_kernels": [
+            {
+              "calls": 93,
+              "device_us": 2679.8640000000214,
+              "name": "void cudnn::engines_precompiled::nchwToNhwcKernel<__half, __half, float, false, true, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, __half const*, __half*)"
+            },
+            {
+              "calls": 45,
+              "device_us": 1084.1110000000199,
+              "name": "void cudnn::engines_precompiled::nhwcToNchwKernel<__half, __half, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, __half const*, __half*)"
+            },
+            {
+              "calls": 3,
+              "device_us": 884.6579999999922,
+              "name": "sm75_xmma_wgrad_implicit_gemm_indexed_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize32x256x32_stage1_warpsize1x4x1_g1_tensor16x8x8_execute_kernel__5x_cudnn"
+            },
+            {
+              "calls": 4,
+              "device_us": 626.4229999999989,
+              "name": "sm75_xmma_wgrad_implicit_gemm_indexed_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize64x128x32_stage1_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn"
+            },
+            {
+              "calls": 3,
+              "device_us": 540.0239999999994,
+              "name": "sm75_xmma_fprop_implicit_gemm_indexed_wo_smem_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize128x32x64_stage1_warpsize4x1x1_g1_tensor16x8x8_alignc8_execute_kernel__5x_cudnn"
+            }
+          ],
+          "epochs": [
+            4.793809118913487,
+            3.331779812928289,
+            3.492089912062511
+          ],
+          "metrics": {
+            "labeled_elements": 29658918,
+            "loss": 0.323237759881994,
+            "mean_iou": 0.7362359762191772,
+            "pixel_accuracy": 0.8623024953236662,
+            "samples": 3669
+          },
+          "replay": {
+            "entries": 97,
+            "errors": [],
+            "executions": 8756,
+            "failures": 0,
+            "prepared": 20,
+            "setup_seconds": 3.866512198932469,
+            "unmatched": 39
+          },
+          "status": "ok",
+          "timing": {
+            "cuda_step_timing": true,
+            "includes_evaluation_or_profiling": false,
+            "includes_loader_and_transfer": true,
+            "preprocessing_scope": "built-in resizing and tokenization occur before training",
+            "scope": "synchronized end-to-end training epoch",
+            "warmup_batches": 0
+          },
+          "top_kernels": [
+            {
+              "calls": 93,
+              "device_us": 2679.8640000000214,
+              "name": "void cudnn::engines_precompiled::nchwToNhwcKernel<__half, __half, float, false, true, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, __half const*, __half*)"
+            },
+            {
+              "calls": 55,
+              "device_us": 1979.9720000000098,
+              "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)"
+            },
+            {
+              "calls": 55,
+              "device_us": 1824.901000000009,
+              "name": "void at::native::vectorized_elementwise_kernel<4, at::native::float16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::float16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul>)"
+            },
+            {
+              "calls": 14,
+              "device_us": 1520.6810000000041,
+              "name": "void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<float, float, float, at::native::(anonymous namespace)::threshold_kernel_impl<float>(at::TensorIteratorBase&, float, float)::{lambda(float, float)#1}>, std::array<char*, 3ul>, false>(int, at::native::BinaryFunctor<float, float, float, at::native::(anonymous namespace)::threshold_kernel_impl<float>(at::TensorIteratorBase&, float, float)::{lambda(float, float)#1}>, std::array<char*, 3ul>)"
+            },
+            {
+              "calls": 14,
+              "device_us": 1446.3170000000064,
+              "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::(anonymous namespace)::GroupNormBackwardKernelImplInternal<float>(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, long, long, long, long, at::Tensor&, at::Tensor&, at::Tensor&)::{lambda(float, float, float, float, float)#1}>(at::TensorIteratorBase&, at::native::(anonymous namespace)::GroupNormBackwardKernelImplInternal<float>(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, long, long, long, long, at::Tensor&, at::Tensor&, at::Tensor&)::{lambda(float, float, float, float, float)#1} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::(anonymous namespace)::GroupNormBackwardKernelImplInternal<float>(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, long, long, long, long, at::Tensor&, at::Tensor&, at::Tensor&)::{lambda(float, float, float, float, float)#1}>(at::TensorIteratorBase&, at::native::(anonymous namespace)::GroupNormBackwardKernelImplInternal<float>(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, long, long, long, long, at::Tensor&, at::Tensor&, at::Tensor&)::{lambda(float, float, float, float, float)#1} const&)::{lambda(int)#1})"
+            }
+          ],
+          "total_seconds": 11.617678843904287
+        }
+      }
+    },
+    "tuning": {
+      "cartesian": null,
+      "graphs": 142,
+      "history": {
+        "graphs_with_proposals": 142,
+        "new_including_baseline": 14895,
+        "proposals": 14895
+      },
+      "min_speedup": 1.0,
+      "probe": {
+        "domains": 4298,
+        "graphs": 142,
+        "new": 3520
+      },
+      "run_seconds": 298.6412651038263,
+      "selected": 130,
+      "statuses": {
+        "ok": 13299,
+        "quality_failed": 15,
+        "unsupported": 5101
+      }
+    }
+  },
+  "9.29.0.40": {
+    "outcomes_by_source": {
+      "baseline": {
+        "ok": 142
+      },
+      "history": {
+        "ok": 13137,
+        "quality_failed": 18,
+        "unsupported": 1598
+      },
+      "probe": {
+        "ok": 639,
+        "quality_failed": 3,
+        "unsupported": 2456
+      }
+    },
+    "provenance": {
+      "builds": [
+        "9.1.0.70",
+        "9.1.1.17",
+        "9.2.0.82",
+        "9.2.1.18",
+        "9.3.0.75",
+        "9.4.0.58",
+        "9.5.0.50",
+        "9.5.1.17",
+        "9.6.0.74",
+        "9.7.0.66",
+        "9.7.1.26",
+        "9.8.0.87",
+        "9.9.0.52",
+        "9.10.0.56",
+        "9.10.1.4",
+        "9.10.2.21",
+        "9.11.0.98",
+        "9.11.1.4",
+        "9.12.0.46",
+        "9.13.0.50",
+        "9.13.1.26",
+        "9.14.0.64",
+        "9.15.0.57",
+        "9.15.1.9",
+        "9.16.0.29",
+        "9.17.0.29",
+        "9.17.1.4",
+        "9.18.0.77",
+        "9.18.1.3",
+        "9.19.0.56",
+        "9.20.0.48",
+        "9.21.0.82",
+        "9.21.1.3",
+        "9.22.0.52",
+        "9.23.0.39",
+        "9.23.1.3",
+        "9.23.2.1",
+        "9.24.0.43",
+        "9.24.1.1",
+        "9.25.1.1",
+        "9.26.0.51",
+        "9.26.1.1",
+        "9.27.0.42",
+        "9.28.0.42",
+        "9.28.1.4",
+        "9.29.0.40"
+      ],
+      "candidates": 14895,
+      "first_changed": {
+        "A": 131,
+        "B": 131,
+        "FALLBACK": 1
+      },
+      "membership_changed": {
+        "A": 142,
+        "B": 142,
+        "FALLBACK": 137
+      },
+      "operations": 142,
+      "target": "9.29.0.40",
+      "winners": 126,
+      "winners_outside_target_lists": 34
+    },
+    "training": {
+      "mobilenet_v3_small": {
+        "base": {
+          "cudnn_kernels": [
+            {
+              "calls": 30,
+              "device_us": 261.752999999997,
+              "name": "void cudnn::bn_fw_tr_1C11_singleread_spec<__half2, 512, 1, 2, 0>(cudnn::bn_fw_tr_1C11_args<__half2>)"
+            },
+            {
+              "calls": 24,
+              "device_us": 260.2839999999851,
+              "name": "void cudnn::bn_bw_1C11_singleread_spec<__half2, 512, 1, 2, 0>(cudnn::bn_bw_1C11_args<__half2>)"
+            },
+            {
+              "calls": 30,
+              "device_us": 258.8469999999361,
+              "name": "void cudnn::engines_precompiled::nchwToNhwcKernel<__half, __half, float, false, true, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, __half const*, __half*)"
+            },
+            {
+              "calls": 5,
+              "device_us": 218.14099999999598,
+              "name": "void cudnn::cnn::wgrad2d_grouped_direct_kernel<false, true, int, __half, float, float>(cudnn::cnn::WgradGroupedDirectParams, __half const*, __half const*, __half*, float, float)"
+            },
+            {
+              "calls": 11,
+              "device_us": 168.86100000000442,
+              "name": "void cudnn::cnn::reduce_wgrad_nchw_helper<float, __half>(void*, void const*, float, int, int)"
+            }
+          ],
+          "epochs": [
+            16.949287120020017,
+            15.895453099859878,
+            15.796685619046912
+          ],
+          "metrics": {
+            "accuracy": 0.2638,
+            "labeled_elements": 10000,
+            "loss": 2.946805221557617,
+            "samples": 10000
+          },
+          "replay": {},
+          "status": "ok",
+          "timing": {
+            "cuda_step_timing": true,
+            "includes_evaluation_or_profiling": false,
+            "includes_loader_and_transfer": true,
+            "preprocessing_scope": "built-in resizing and tokenization occur before training",
+            "scope": "synchronized end-to-end training epoch",
+            "warmup_batches": 0
+          },
+          "top_kernels": [
+            {
+              "calls": 10,
+              "device_us": 2436.319999999985,
+              "name": "void at::native::(anonymous namespace)::conv_depthwise2d_grad_weight_kernel<c10::Half, unsigned int>(torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, c10::Half const, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, c10::Half const, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, c10::Half const, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, c10::Half const, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, c10::Half, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, c10::Half, 4ul, torch::headeronly::DefaultPtrTraits, int>, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int)"
+            },
+            {
+              "calls": 14,
+              "device_us": 263.1329999999798,
+              "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_32x1_nt"
+            },
+            {
+              "calls": 30,
+              "device_us": 261.752999999997,
+              "name": "void cudnn::bn_fw_tr_1C11_singleread_spec<__half2, 512, 1, 2, 0>(cudnn::bn_fw_tr_1C11_args<__half2>)"
+            },
+            {
+              "calls": 76,
+              "device_us": 260.5420000000595,
+              "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)"
+            },
+            {
+              "calls": 24,
+              "device_us": 260.2839999999851,
+              "name": "void cudnn::bn_bw_1C11_singleread_spec<__half2, 512, 1, 2, 0>(cudnn::bn_bw_1C11_args<__half2>)"
+            }
+          ],
+          "total_seconds": 48.64142583892681
+        },
+        "replay": {
+          "cudnn_kernels": [
+            {
+              "calls": 24,
+              "device_us": 262.33200000000943,
+              "name": "void cudnn::bn_bw_1C11_singleread_spec<__half2, 512, 1, 2, 0>(cudnn::bn_bw_1C11_args<__half2>)"
+            },
+            {
+              "calls": 30,
+              "device_us": 261.05399999999645,
+              "name": "void cudnn::bn_fw_tr_1C11_singleread_spec<__half2, 512, 1, 2, 0>(cudnn::bn_fw_tr_1C11_args<__half2>)"
+            },
+            {
+              "calls": 14,
+              "device_us": 260.9230000000034,
+              "name": "void implicit_convolve_sgemm<__half, __half, int, 1024, 5, 5, 3, 3, 3, 1, false, false, true>(int, int, int, __half const*, int, __half*, __half const*, kernel_conv_params, unsigned long long, int, float, float, int, __half const*, __half const*, bool, bool, int, int)"
+            },
+            {
+              "calls": 1,
+              "device_us": 164.6369999999879,
+              "name": "void cudnn::bn_bw_1C11_kernel_new<__half, float, float2, 128, true, 1>(float, float, float, float, cudnnTensorStruct, __half const*, cudnnTensorStruct, __half const*, cudnnTensorStruct, __half*, float const*, float*, float*, float const*, float const*, float)"
+            },
+            {
+              "calls": 17,
+              "device_us": 160.2559999999903,
+              "name": "void cudnn::engines_precompiled::nchwToNhwcKernel<__half, __half, float, false, true, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, __half const*, __half*)"
+            }
+          ],
+          "epochs": [
+            17.526938339928165,
+            15.659749627113342,
+            15.986315551912412
+          ],
+          "metrics": {
+            "accuracy": 0.2617,
+            "labeled_elements": 10000,
+            "loss": 2.9792946868896486,
+            "samples": 10000
+          },
+          "replay": {
+            "entries": 87,
+            "errors": [],
+            "executions": 105388,
+            "failures": 3,
+            "prepared": 68,
+            "setup_seconds": 3.737597464816645,
+            "unmatched": 158
+          },
+          "status": "ok",
+          "timing": {
+            "cuda_step_timing": true,
+            "includes_evaluation_or_profiling": false,
+            "includes_loader_and_transfer": true,
+            "preprocessing_scope": "built-in resizing and tokenization occur before training",
+            "scope": "synchronized end-to-end training epoch",
+            "warmup_batches": 0
+          },
+          "top_kernels": [
+            {
+              "calls": 10,
+              "device_us": 2436.066000000006,
+              "name": "void at::native::(anonymous namespace)::conv_depthwise2d_grad_weight_kernel<c10::Half, unsigned int>(torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, c10::Half const, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, c10::Half const, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, c10::Half const, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, c10::Half const, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, c10::Half, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, c10::Half, 4ul, torch::headeronly::DefaultPtrTraits, int>, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int)"
+            },
+            {
+              "calls": 17,
+              "device_us": 362.9690000000119,
+              "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_32x1_nt"
+            },
+            {
+              "calls": 16,
+              "device_us": 304.38099999999395,
+              "name": "turing_s1688gemm_fp16_128x128_ldg8_stages_32x1_tn"
+            },
+            {
+              "calls": 24,
+              "device_us": 262.33200000000943,
+              "name": "void cudnn::bn_bw_1C11_singleread_spec<__half2, 512, 1, 2, 0>(cudnn::bn_bw_1C11_args<__half2>)"
+            },
+            {
+              "calls": 30,
+              "device_us": 261.05399999999645,
+              "name": "void cudnn::bn_fw_tr_1C11_singleread_spec<__half2, 512, 1, 2, 0>(cudnn::bn_fw_tr_1C11_args<__half2>)"
+            }
+          ],
+          "total_seconds": 49.17300351895392
+        }
+      },
+      "unet": {
+        "base": {
+          "cudnn_kernels": [
+            {
+              "calls": 95,
+              "device_us": 2746.4270000000106,
+              "name": "void cudnn::engines_precompiled::nchwToNhwcKernel<__half, __half, float, false, true, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, __half const*, __half*)"
+            },
+            {
+              "calls": 3,
+              "device_us": 1233.0720000000001,
+              "name": "sm75_xmma_wgrad_implicit_gemm_indexed_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize32x256x32_stage1_warpsize1x4x1_g1_tensor16x8x8_execute_kernel__5x_cudnn"
+            },
+            {
+              "calls": 42,
+              "device_us": 878.2230000000172,
+              "name": "void cudnn::engines_precompiled::nhwcToNchwKernel<__half, __half, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, __half const*, __half*)"
+            },
+            {
+              "calls": 5,
+              "device_us": 859.7649999999958,
+              "name": "sm75_xmma_wgrad_implicit_gemm_indexed_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage1_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn"
+            },
+            {
+              "calls": 5,
+              "device_us": 790.9029999999948,
+              "name": "sm75_xmma_dgrad_implicit_gemm_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize128x128x32_stage1_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn"
+            }
+          ],
+          "epochs": [
+            4.12746591004543,
+            3.4933838800061494,
+            3.4726803810335696
+          ],
+          "metrics": {
+            "labeled_elements": 29658918,
+            "loss": 0.3353502019401045,
+            "mean_iou": 0.7275880575180054,
+            "pixel_accuracy": 0.8553390585590479,
+            "samples": 3669
+          },
+          "replay": {},
+          "status": "ok",
+          "timing": {
+            "cuda_step_timing": true,
+            "includes_evaluation_or_profiling": false,
+            "includes_loader_and_transfer": true,
+            "preprocessing_scope": "built-in resizing and tokenization occur before training",
+            "scope": "synchronized end-to-end training epoch",
+            "warmup_batches": 0
+          },
+          "top_kernels": [
+            {
+              "calls": 95,
+              "device_us": 2746.4270000000106,
+              "name": "void cudnn::engines_precompiled::nchwToNhwcKernel<__half, __half, float, false, true, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, __half const*, __half*)"
+            },
+            {
+              "calls": 55,
+              "device_us": 1975.2089999999826,
+              "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)"
+            },
+            {
+              "calls": 55,
+              "device_us": 1829.2870000000098,
+              "name": "void at::native::vectorized_elementwise_kernel<4, at::native::float16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::float16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul>)"
+            },
+            {
+              "calls": 14,
+              "device_us": 1520.234999999997,
+              "name": "void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<float, float, float, at::native::(anonymous namespace)::threshold_kernel_impl<float>(at::TensorIteratorBase&, float, float)::{lambda(float, float)#1}>, std::array<char*, 3ul>, false>(int, at::native::BinaryFunctor<float, float, float, at::native::(anonymous namespace)::threshold_kernel_impl<float>(at::TensorIteratorBase&, float, float)::{lambda(float, float)#1}>, std::array<char*, 3ul>)"
+            },
+            {
+              "calls": 14,
+              "device_us": 1446.6380000000063,
+              "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::(anonymous namespace)::GroupNormBackwardKernelImplInternal<float>(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, long, long, long, long, at::Tensor&, at::Tensor&, at::Tensor&)::{lambda(float, float, float, float, float)#1}>(at::TensorIteratorBase&, at::native::(anonymous namespace)::GroupNormBackwardKernelImplInternal<float>(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, long, long, long, long, at::Tensor&, at::Tensor&, at::Tensor&)::{lambda(float, float, float, float, float)#1} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::(anonymous namespace)::GroupNormBackwardKernelImplInternal<float>(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, long, long, long, long, at::Tensor&, at::Tensor&, at::Tensor&)::{lambda(float, float, float, float, float)#1}>(at::TensorIteratorBase&, at::native::(anonymous namespace)::GroupNormBackwardKernelImplInternal<float>(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, long, long, long, long, at::Tensor&, at::Tensor&, at::Tensor&)::{lambda(float, float, float, float, float)#1} const&)::{lambda(int)#1})"
+            }
+          ],
+          "total_seconds": 11.093530171085149
+        },
+        "replay": {
+          "cudnn_kernels": [
+            {
+              "calls": 93,
+              "device_us": 2669.7539999999544,
+              "name": "void cudnn::engines_precompiled::nchwToNhwcKernel<__half, __half, float, false, true, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, __half const*, __half*)"
+            },
+            {
+              "calls": 45,
+              "device_us": 1079.310999999987,
+              "name": "void cudnn::engines_precompiled::nhwcToNchwKernel<__half, __half, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, __half const*, __half*)"
+            },
+            {
+              "calls": 3,
+              "device_us": 899.0609999999979,
+              "name": "sm75_xmma_wgrad_implicit_gemm_indexed_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize32x256x32_stage1_warpsize1x4x1_g1_tensor16x8x8_execute_kernel__5x_cudnn"
+            },
+            {
+              "calls": 5,
+              "device_us": 797.2070000000058,
+              "name": "sm75_xmma_dgrad_implicit_gemm_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize128x128x32_stage1_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn"
+            },
+            {
+              "calls": 6,
+              "device_us": 619.2889999999934,
+              "name": "sm75_xmma_wgrad_implicit_gemm_indexed_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage1_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn"
+            }
+          ],
+          "epochs": [
+            4.146502027986571,
+            3.257247461937368,
+            3.2651093180757016
+          ],
+          "metrics": {
+            "labeled_elements": 29658918,
+            "loss": 0.3280795318829146,
+            "mean_iou": 0.733605682849884,
+            "pixel_accuracy": 0.8603927156074945,
+            "samples": 3669
+          },
+          "replay": {
+            "entries": 87,
+            "errors": [],
+            "executions": 6570,
+            "failures": 1,
+            "prepared": 15,
+            "setup_seconds": 3.7707473530899733,
+            "unmatched": 43
+          },
+          "status": "ok",
+          "timing": {
+            "cuda_step_timing": true,
+            "includes_evaluation_or_profiling": false,
+            "includes_loader_and_transfer": true,
+            "preprocessing_scope": "built-in resizing and tokenization occur before training",
+            "scope": "synchronized end-to-end training epoch",
+            "warmup_batches": 0
+          },
+          "top_kernels": [
+            {
+              "calls": 93,
+              "device_us": 2669.7539999999544,
+              "name": "void cudnn::engines_precompiled::nchwToNhwcKernel<__half, __half, float, false, true, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, __half const*, __half*)"
+            },
+            {
+              "calls": 55,
+              "device_us": 1977.9619999999923,
+              "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)"
+            },
+            {
+              "calls": 55,
+              "device_us": 1827.7500000000055,
+              "name": "void at::native::vectorized_elementwise_kernel<4, at::native::float16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::float16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul>)"
+            },
+            {
+              "calls": 14,
+              "device_us": 1522.0279999999839,
+              "name": "void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<float, float, float, at::native::(anonymous namespace)::threshold_kernel_impl<float>(at::TensorIteratorBase&, float, float)::{lambda(float, float)#1}>, std::array<char*, 3ul>, false>(int, at::native::BinaryFunctor<float, float, float, at::native::(anonymous namespace)::threshold_kernel_impl<float>(at::TensorIteratorBase&, float, float)::{lambda(float, float)#1}>, std::array<char*, 3ul>)"
+            },
+            {
+              "calls": 14,
+              "device_us": 1446.4439999999995,
+              "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::(anonymous namespace)::GroupNormBackwardKernelImplInternal<float>(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, long, long, long, long, at::Tensor&, at::Tensor&, at::Tensor&)::{lambda(float, float, float, float, float)#1}>(at::TensorIteratorBase&, at::native::(anonymous namespace)::GroupNormBackwardKernelImplInternal<float>(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, long, long, long, long, at::Tensor&, at::Tensor&, at::Tensor&)::{lambda(float, float, float, float, float)#1} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::(anonymous namespace)::GroupNormBackwardKernelImplInternal<float>(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, long, long, long, long, at::Tensor&, at::Tensor&, at::Tensor&)::{lambda(float, float, float, float, float)#1}>(at::TensorIteratorBase&, at::native::(anonymous namespace)::GroupNormBackwardKernelImplInternal<float>(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, long, long, long, long, at::Tensor&, at::Tensor&, at::Tensor&)::{lambda(float, float, float, float, float)#1} const&)::{lambda(int)#1})"
+            }
+          ],
+          "total_seconds": 10.66885880799964
+        }
+      }
+    },
+    "tuning": {
+      "cartesian": null,
+      "graphs": 142,
+      "history": {
+        "graphs_with_proposals": 142,
+        "new_including_baseline": 14895,
+        "proposals": 14895
+      },
+      "min_speedup": 1.0,
+      "probe": {
+        "domains": 3876,
+        "graphs": 142,
+        "new": 3098
+      },
+      "run_seconds": 226.69638723903336,
+      "selected": 126,
+      "statuses": {
+        "ok": 13918,
+        "quality_failed": 21,
+        "unsupported": 4054
+      }
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # Choosing and reusing a cuDNN engine per operation
 
+For ranked recommendations from multiple cuDNN releases, uncapped historical proposals and resumable manual engine searches, see [Survey cuDNN builds](survey.md).
+
 The opt-in engine path works with ordinary eager PyTorch 2D convolutions on Linux using the cuDNN 9 backend. It covers forward, input gradient and weight gradient separately. The key includes the full serialized operation graph, tensor strides, alignment, data types and convolution parameters. The database also records the original engine, the replacement engine, all knob values, workspace and runtime identity. Model names are unnecessary at replay time.
 
 Use the measured policy commands (`suite`, `tune`, `run`) separately. Those choose one setting for a workload. `engine-tune` measures each captured convolution independently. No three-epoch or cold-start threshold is used to discard a fast operation.

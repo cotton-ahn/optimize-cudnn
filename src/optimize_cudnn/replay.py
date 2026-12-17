@@ -23,7 +23,7 @@ _I = ct.c_int64
 
 class _Rule(ct.Structure):
     _fields_ = [("flags", _I), ("engine", _I), ("workspace", _I), ("count", _I),
-                ("keys", _I * 64), ("values", _I * 64)]
+                ("keys", _I * 64), ("values", _I * 64), ("signature", ct.c_char * 65)]
 
 
 _Callback = ct.CFUNCTYPE(ct.c_int, ct.c_char_p, ct.POINTER(_Rule), ct.c_int)
@@ -146,7 +146,17 @@ class Replay:
             current = _config(plan["engine"])
             expected = (recipe["engine_id"], recipe["knobs"])
             if verify:
-                if current != expected:
+                # Frontend Engine::knobs_set treats choice -1 as unset. Some
+                # backend plans serialize these defaults even though the
+                # Frontend recipe and the constructed config set no knobs.
+                rule = ptr.contents
+                if (rule.signature != sig.encode("ascii") or rule.count != len(expected[1])
+                        or current[0] != rule.engine or rule.workspace != recipe["workspace_bytes"]
+                        or current[0] != expected[0]):
+                    return 0
+                if current[1] != expected[1] and not (
+                    not expected[1] and rule.count == 0 and all(v == -1 for v in current[1].values())
+                ):
                     return 0
                 self.matches[sig] = {"baseline": row["baseline"]["engineId"], "engine": current[0],
                                      "knobs": current[1], "workspace_bytes": recipe["workspace_bytes"]}
@@ -162,6 +172,7 @@ class Replay:
                     row["graph"]["tensors"][0]["dataType"] == "CUDNN_DATA_FLOAT"):
                 rule.flags |= 2
             rule.engine, rule.workspace = recipe["engine_id"], recipe["workspace_bytes"]
+            rule.signature = sig.encode("ascii")
             rule.count = len(self.choices[sig])
             for i, (key, value) in enumerate(self.choices[sig]):
                 rule.keys[i], rule.values[i] = key, value

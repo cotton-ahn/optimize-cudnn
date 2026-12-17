@@ -106,7 +106,7 @@ class PreparedPlan:
 def autotune_plan(
     graph, variant_pack, references, *, signature: str, max_workspace_bytes: int = 64 * 1024**2,
     warmup: int = 3, repeats: int = 8, max_candidates: int = 32, rtol: float = 1e-3, atol: float = 1e-4,
-    engine_configs=(), explore_limit: int = 0,
+    engine_configs=(), explore_limit: int = 0, explicit_only: bool = False,
 ) -> tuple[PlanRecipe | None, list[dict]]:
     """Compare cuDNN engine configs on one graph with caller-provided reference output tensors.
 
@@ -140,14 +140,15 @@ def autotune_plan(
             cudnn.set_stream(handle, stream.cuda_stream)
             graph.validate()
             graph.build_operation_graph()
-            try:
-                graph.create_execution_plans([cudnn.heur_mode.A, cudnn.heur_mode.FALLBACK])
-            except cudnn.cudnnGraphNotSupportedError as exc:
-                candidates.append({"status": "heuristics_unavailable", "detail": str(exc)})
+            if not explicit_only:
+                try:
+                    graph.create_execution_plans([cudnn.heur_mode.A, cudnn.heur_mode.FALLBACK])
+                except cudnn.cudnnGraphNotSupportedError as exc:
+                    candidates.append({"status": "heuristics_unavailable", "detail": str(exc)})
             runtime = stack_key(get_stack(str(device)))
             frontend = importlib.metadata.version(_FRONTEND_PACKAGE)
             events = [(torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)) for _ in range(repeats)]
-            suggested_count = graph.get_execution_plan_count()
+            suggested_count = 0 if explicit_only else graph.get_execution_plan_count()
             explicit_indexes = []
             sources = {}
             requests = [("explicit", engine, knobs) for engine, knobs in engine_configs]
@@ -174,12 +175,13 @@ def autotune_plan(
                 try:
                     engine, choices = graph.get_engine_and_knobs_at_index(index)
                     knobs = {knob.name: int(setting) for knob, setting in (choices or {}).items()}
+                    entry.update(engine_id=engine, knobs=knobs)
                     graph.build_plan_at_index(index)
                     needed = graph.get_workspace_size_plan_at_index(index, handle)
                 except unsupported as exc:
                     entry.update(status="unsupported", detail=str(exc))
                     continue
-                entry.update(engine_id=engine, knobs=knobs, workspace_bytes=needed)
+                entry.update(workspace_bytes=needed)
                 if needed > max_workspace_bytes or needed > torch.cuda.mem_get_info(device)[0]:
                     entry.update(status="workspace_limit")
                     continue

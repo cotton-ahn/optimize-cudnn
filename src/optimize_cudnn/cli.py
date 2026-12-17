@@ -265,10 +265,14 @@ def main(argv=None) -> int:
     bench = commands.add_parser("bench", help="Benchmark one workload and policy")
     _bench_parser(bench)
     _engine_options(bench)
-    from . import engine_capture, engine_report, engine_suite
+    from . import engine_capture, engine_report, engine_suite, survey_capture, survey_db, survey_report, survey_tune
     engine_capture.register(commands)
     engine_report.register(commands)
     engine_suite.register(commands)
+    survey_capture.register(commands)
+    survey_db.register(commands)
+    survey_report.register(commands)
+    survey_tune.register(commands)
     install = commands.add_parser("engine-install", help="Set the local engine profile for this exact runtime")
     _engine_options(install)
     install.add_argument("--device", default="cuda:0")

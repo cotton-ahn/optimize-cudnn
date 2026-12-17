@@ -13,6 +13,7 @@ using Type = cudnnBackendAttributeType_t;
 struct Rule {
     int64_t flags, engine, workspace, count;
     int64_t keys[64], values[64];
+    char signature[65];  // Original graph SHA-256 as NUL-terminated hex.
 };
 using Lookup = int (*)(const char*, Rule*, int);
 // Never retire a ctypes closure while a worker is using it. This lock
@@ -211,6 +212,7 @@ extern "C" long long oc_replay_count(int which) {
     }
 }
 extern "C" cudnnStatus_t cudnnBackendDestroyDescriptor(cudnnBackendDescriptor_t d) {
+    if (legacy::enabled) legacy::remove(d);
     replay::remove(d);
     auto destroy = replay::real_destroy();
     return destroy ? destroy(d) : CUDNN_STATUS_NOT_INITIALIZED;
@@ -221,6 +223,11 @@ extern "C" cudnnStatus_t cudnnBackendGetAttribute(
     auto get = replay::real_get();
     if (!get) return CUDNN_STATUS_NOT_INITIALIZED;
     auto status = get(d, attr, type, count, found, data);
+    if (legacy::enabled && status == CUDNN_STATUS_SUCCESS && attr == CUDNN_ATTR_ENGINEHEUR_RESULTS &&
+        type == CUDNN_TYPE_BACKEND_DESCRIPTOR && data && count > 0) {
+        try { legacy::link(d, static_cast<replay::D*>(data), found ? std::min(count,*found) : count); }
+        catch (...) {}
+    }
     if (status == CUDNN_STATUS_SUCCESS && attr == CUDNN_ATTR_EXECUTION_PLAN_WORKSPACE_SIZE &&
         type == CUDNN_TYPE_INT64 && count == 1 && data && !replay::nested && replay::lookup.load()) {
         std::shared_lock<std::shared_mutex> lock(replay::registration);

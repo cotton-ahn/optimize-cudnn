@@ -83,6 +83,7 @@ class CaptureTests(unittest.TestCase):
                 patch.object(recorder.benchmark, "_seeded", return_value=nullcontext()), \
                 patch.object(recorder.benchmark, "_cuda_budget", return_value=nullcontext()), \
                 patch.object(torch.cuda, "is_available", return_value=True), \
+                patch.object(torch.backends.cudnn, "version", return_value=91002), \
                 patch.object(torch.backends.cudnn, "is_available", return_value=True), \
                 patch.object(torch.cuda, "device_count", return_value=1), \
                 patch.object(torch.cuda, "device", return_value=nullcontext()), \

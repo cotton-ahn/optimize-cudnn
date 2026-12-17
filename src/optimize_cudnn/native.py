@@ -93,11 +93,72 @@ def stats():
     return {"overrides": _library.oc_count()} if _library else {}
 
 
+@contextmanager
+def legacy_capture(cudnn_version):
+    """Trace old cuDNN descriptor edges for one opt-in warm-up and capture."""
+    if cudnn_version is None or not 90000 <= cudnn_version < 91000:
+        yield
+        return
+    lib = load()
+    if lib.oc_legacy_capture(1) != 0:
+        raise RuntimeError("Cannot start overlapping native captures")
+    try:
+        yield
+    finally:
+        lib.oc_legacy_capture(0)
+
+
+def _legacy_plan(record, knob_names):
+    """Normalize the cuDNN 9 ABI attribute IDs for one dense PyTorch Conv2d."""
+    fields = record["legacy"]
+    for base, mode, op, roles in (
+        (700, "CONV_FORWARD", "FORWARD", ("W", "X", "Y")),
+        (706, "CONV_BWD_DATA", "BACKWARD_DATA", ("W", "dX", "dY")),
+        (712, "CONV_BWD_FILTER", "BACKWARD_FILTER", ("dW", "X", "dY")),
+    ):
+        # The six attributes in each family are alpha, beta, convolution
+        # descriptor, filter, input and output (or the corresponding gradient).
+        if str(base) not in fields:
+            continue
+        alpha, beta, conv, w, x, y = (fields[str(base + i)] for i in range(6))
+        if (conv["100"] != 0 or conv["101"] != 1 or conv["106"] != 2 or
+                conv["104"] != conv["105"] or (alpha, beta) != (1, 0)):
+            raise ValueError("Unsupported legacy convolution")
+        tensors = []
+        for t in (w, x, y):
+            if set(t) != {"900", "901", "902", "903", "906"} or len(t["902"]) != 4:
+                raise ValueError("Unsupported legacy tensor")
+            tensors.append(dict(name=str(t["906"]), dataType={0: "CUDNN_DATA_FLOAT", 2: "CUDNN_DATA_HALF"}[t["901"]],
+                                dim=t["902"], stride=t["903"], ptrAlignment=t["900"],
+                                isVirtual=False, isByValue=False, vectCount=1, vectDim=-1,
+                                reordering="CUDNN_TENSOR_REORDERING_NONE"))
+        node = dict(operation=f"CUDNN_BACKEND_OPERATION_CONVOLUTION_{op}_DESCRIPTOR",
+                    mode="CUDNN_CROSS_CORRELATION", mathPrec="CUDNN_DATA_FLOAT", alpha=alpha, beta=beta,
+                    pad=conv["105"], stride=conv["103"], dilation=conv["102"])
+        node.update(zip(roles, (t["name"] for t in tensors)))
+        channels = w["902"][1]
+        if channels < 1 or x["902"][1] % channels:
+            raise ValueError("Invalid legacy group count")
+        groups = x["902"][1] // channels
+        if groups > 1:
+            node["groupCount"] = groups
+        graph = dict(finalizeMode=mode, nodes=[node], tensors=sorted(tensors, key=lambda t: int(t["name"])))
+        knobs = {knob_names[k]: v for k, v in record["knobs"]}
+        return dict(operationGraph=graph, engine=dict(engineId=record["engineId"], knobChoices=knobs))
+    raise ValueError("Unsupported legacy operation")
+
+
 def _summarize(raw):
     grouped = {}
+    names = None
     for text in raw:
         try:
             plan = json.loads(text)
+            if "legacy" in plan:
+                if names is None:
+                    from .replay import _knob_ids
+                    names = {v: "CUDNN_KNOB_TYPE_" + k for k, v in _knob_ids().items()}
+                plan = _legacy_plan(plan, names)
             graph = plan["operationGraph"]
             engine = plan["engine"]
             if not isinstance(graph, dict) or not isinstance(engine, dict):
@@ -113,7 +174,7 @@ def _summarize(raw):
                 "signature": signature, "graph": graph, "engine": engine, "calls": 0,
             })
             row["calls"] += 1
-        except (ValueError, KeyError, TypeError):
+        except (ValueError, KeyError, TypeError, IndexError):
             continue
     return list(grouped.values())
 

@@ -58,7 +58,8 @@ def capture(config: benchmark.BenchmarkConfig) -> dict:
     with torch.cuda.device(device), use_policy(config.policy), \
             benchmark._cuda_budget(torch, device, config.max_vram_fraction, {}), \
             benchmark._seeded(torch, device, config.seed):
-        plans, dataset, fingerprint = _capture_step(torch, config, device)
+        with native.legacy_capture(torch.backends.cudnn.version()):
+            plans, dataset, fingerprint = _capture_step(torch, config, device)
         # Record the effective search flags and the libraries loaded after
         # execution, while the requested policy is still active.
         stack = stack_key(get_stack(str(device)))

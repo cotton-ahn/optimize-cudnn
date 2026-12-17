@@ -12,6 +12,32 @@ python -m pip install 'optimize-cudnn[bench] @ git+ssh://git@github.com/cotton-a
 
 저장소를 내려받았다면 루트에서 `python -m pip install '.[bench]'`로 설치할 수 있습니다. PyPI에는 아직 배포하지 않았습니다. 패키지 설치만으로 시스템 라이브러리나 다른 Python 프로세스의 동작이 바뀌지는 않습니다.
 
+## 여러 버전에서 모은 후보를 내 GPU에서 다시 측정하기
+
+0.4.0의 [46개 버전 조사 기록과 압축 DB](benchmarks/history/README.md)에는 MobileNetV3 Small과 U-Net에서 추출한 142개 합성곱 조건이 있습니다. 각 연산에 대해 과거 버전의 추천 순위, PyTorch가 실제 선택한 엔진, 엔진별 조절값 범위를 보관합니다.
+
+아래는 저장소 루트에서 실행하는 예입니다. 먼저 CUDA 지원 PyTorch, torchvision, cuDNN 헤더와 C++17 컴파일러가 필요합니다. CUDA 12.6 환경을 가정했습니다. 다른 CUDA 버전에서는 해당 환경에 맞는 헤더를 설치하세요.
+
+```bash
+python -m pip install '.[bench,frontend]' 'nvidia-cuda-nvcc-cu12==12.6.*'
+mkdir -p runs
+(cd docs/benchmarks/history && sha256sum -c SHA256SUMS)
+xz -dc docs/benchmarks/history/survey.sqlite3.xz > runs/published.sqlite3
+optimize-cudnn engine-capture --model mobilenet_v3_small --shape 32x32 \
+    --batch-size 128 --precision fp16 --download --output runs/local.json
+optimize-cudnn survey-tune --baseline runs/local.json --database runs/published.sqlite3 \
+    --state runs/local-timings.sqlite3 --output runs/winners.json --probe-engines
+optimize-cudnn survey-report --database runs/published.sqlite3 \
+    --winners runs/winners.json --output runs/origins.json
+optimize-cudnn engine-run --engine-db runs/winners.json --stats runs/used.json -- train.py
+```
+
+마지막 명령의 `train.py`에 실제 학습 파일을 지정합니다. 커스텀 모델도 해당 연산의 크기, 메모리 배치, 정밀도, 연산 방향, 합성곱 속성과 실행 환경 등이 맞으면 재사용할 수 있습니다. 일치하지 않는 연산은 PyTorch 기본 경로로 진행합니다. `used.json`의 `executions`와 `failures`로 실제 교체 횟수와 실패 횟수를 확인하세요.
+
+먼저 `survey-tune`은 과거 기록에 있는 일치 후보 전부를 현재 GPU에서 시험합니다. `--probe-engines`는 대상 버전의 각 엔진에서 첫 설정값도 시험합니다. `--exhaustive`를 추가하면 기록된 설정 범위를 조합 수가 적은 순으로 계속 탐색합니다. 이 두 옵션은 DB에 대상 빌드의 설정 범위가 있어야 합니다. 다른 버전에서는 두 옵션 없이도 과거 후보를 재시험할 수 있습니다.
+
+큰 범위는 수조 개가 넘을 수 있습니다. `--exhaustive --max-chunks 100`으로 나누어 실행하거나 중단한 후 같은 명령으로 재개할 수 있습니다. `--chunk-size`는 한 번에 기본 엔진과 함께 비교하는 수입니다. 과거 추천 목록의 후보 수를 제한하지 않습니다. 중단하면 커밋되지 않은 마지막 묶음만 다시 실행합니다. 자세한 수집 절차와 사용자 모델 추가 방법은 [다중 버전 조사 안내](survey.md)를 참고하세요.
+
 ## 연산별 엔진을 한 번 탐색하고 다른 학습에서도 재사용하기
 
 0.3.0부터 Linux의 cuDNN 9에서 일반 PyTorch Conv2d 학습의 순전파, 입력 gradient, 필터 gradient를 따로 처리합니다. 실행 조건이 같은 연산은 모델 이름이 달라도 재사용합니다. C++17 컴파일러와 cuDNN 및 CUDA 헤더가 필요합니다. 아래는 CUDA 12.6 환경 예시입니다.

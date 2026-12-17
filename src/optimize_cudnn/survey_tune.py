@@ -1,0 +1,356 @@
+"""Remeasure survey proposals on the active runtime, resuming one transaction at a time."""
+
+from __future__ import annotations
+
+from collections import Counter
+from contextlib import closing
+from importlib.metadata import version
+import json
+import math
+from pathlib import Path
+import sqlite3
+import sys
+from time import perf_counter
+
+from .engine_suite import _capture
+from .engine_tuning import _config, _describe, tune_graph
+from .profiles import write_json
+from .runtime import get_stack, stack_key
+
+
+def register(commands):
+    cmd = commands.add_parser("survey-tune", help="Remeasure all matching survey proposals on this GPU")
+    cmd.add_argument("--baseline", required=True, type=Path, help="Target's warmed default engine capture")
+    cmd.add_argument("--database", required=True, type=Path, help="Read-only SQLite survey database")
+    cmd.add_argument("--output", required=True, type=Path, help="Export locally verified winners for engine-run")
+    cmd.add_argument("--state", type=Path, help="Resumable SQLite timings, defaults to output with .sqlite3 suffix")
+    cmd.add_argument("--signature", help="Restrict tuning to a unique graph hash prefix")
+    cmd.add_argument("--device", default="cuda:0")
+    cmd.add_argument("--repeats", type=int, default=24)
+    cmd.add_argument("--min-speedup", type=float, default=1., help="Export filter, never a search budget")
+    cmd.add_argument("--workspace-mib", type=int, default=64)
+    cmd.add_argument("--max-vram-fraction", type=float, default=.85)
+    cmd.add_argument("--chunk-size", type=int, default=64, help="Candidates per paired baseline measurement")
+    cmd.add_argument("--probe-engines", action="store_true",
+                     help="Try the first setting of every target engine domain, including unlisted engines")
+    cmd.add_argument("--exhaustive", action="store_true", help="Then visit every recorded target knob combination")
+    cmd.add_argument("--pack-small", action="store_true",
+                     help="Batch small Cartesian domains of the same graph under one paired measurement")
+    cmd.add_argument("--max-chunks", type=int, help="Pause after this many Cartesian chunks. Does not limit history.")
+    cmd.set_defaults(handler=_run)
+
+
+def _json(obj):
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
+def _key(engine, knobs):
+    engine, knobs = _config({"engineId": engine, "knobChoices": knobs})
+    if engine >= 2**31 or len(knobs) > 64 or any(not -(2**63) <= v < 2**63 for v in knobs.values()):
+        raise ValueError("Survey engine or knob outside cuDNN integer range")
+    return engine, _json(knobs)
+
+
+def _axes(domains):
+    axes = {}
+    for name, lo, hi, step in domains:
+        if not isinstance(name, str):
+            raise ValueError("Invalid knob name")
+        name = name.removeprefix("CUDNN_KNOB_TYPE_")
+        if (not name or name in axes or any(type(v) is not int for v in (lo, hi, step))
+                or step <= 0 or hi < lo):
+            raise ValueError("Invalid survey knob domain")
+        axes[name] = (lo, step, 1 + (hi - lo) // step)
+    return tuple((name, *axes[name]) for name in sorted(axes))
+
+
+def _point(axes, position):
+    """Mixed radix random access. A resumed chunk never walks the previous prefix."""
+    result = {}
+    for name, start, step, size in axes:
+        position, index = divmod(position, size)
+        result[name] = start + step * index
+    if position:
+        raise ValueError("Position outside Cartesian domain")
+    return result
+
+
+def _jobs(survey, args, stack):
+    jobs = {}
+    for row in _capture(args.baseline, target=stack):
+        signature = row["signature"]
+        if args.signature and not signature.startswith(args.signature.lower()):
+            continue
+        _describe(row["graph"])
+        if signature in jobs and _config(jobs[signature]["engine"]) != _config(row["engine"]):
+            raise ValueError("Ambiguous baseline. Capture one warmed default step.")
+        jobs[signature] = row
+    if args.signature and len(jobs) != 1:
+        raise ValueError(f"Expected one matching baseline graph, found {len(jobs)}")
+    tasks = set()
+    if args.exhaustive or args.probe_engines:
+        for signature in jobs:
+            records = survey.execute("SELECT engine_id, domains FROM domains WHERE signature=? AND build=?",
+                                     (signature, stack["cudnn_build"]))
+            for engine, raw in records:
+                axes = _axes(json.loads(raw))
+                size = math.prod(axis[-1] for axis in axes)
+                tasks.add((size, signature, engine, axes))
+        if not tasks:
+            raise ValueError("No recorded knob domains for this cuDNN build and capture")
+    return jobs, sorted(tasks)
+
+
+def _initialize(db, identity, jobs):
+    # Decimal TEXT offsets support Cartesian products larger than a signed SQLite integer.
+    db.executescript("""
+        CREATE TABLE IF NOT EXISTS targets(id INTEGER PRIMARY KEY, identity TEXT UNIQUE NOT NULL);
+        CREATE TABLE IF NOT EXISTS graphs(
+            id INTEGER PRIMARY KEY, target INTEGER, signature TEXT, baseline TEXT, UNIQUE(target, signature));
+        CREATE TABLE IF NOT EXISTS timings(
+            graph INTEGER, engine_id INTEGER, knobs TEXT, source TEXT, status TEXT,
+            median_ms REAL, baseline_ms REAL, workspace_bytes INTEGER, detail TEXT, recipe TEXT,
+            PRIMARY KEY(graph, engine_id, knobs)) WITHOUT ROWID;
+        CREATE INDEX IF NOT EXISTS winners ON timings(graph, median_ms) WHERE recipe IS NOT NULL;
+        CREATE TABLE IF NOT EXISTS progress(
+            graph INTEGER, engine_id INTEGER, axes TEXT, total TEXT, position TEXT,
+            PRIMARY KEY(graph, engine_id, axes)) WITHOUT ROWID;
+    """)
+    ids = {}
+    with db:
+        db.execute("INSERT OR IGNORE INTO targets(identity) VALUES(?)", (identity,))
+        target, = db.execute("SELECT id FROM targets WHERE identity=?", (identity,)).fetchone()
+        for signature, row in jobs.items():
+            baseline = _json(_config(row["engine"]))
+            db.execute("INSERT OR IGNORE INTO graphs(target,signature,baseline) VALUES(?,?,?)",
+                       (target, signature, baseline))
+            ids[signature], original = db.execute(
+                "SELECT id,baseline FROM graphs WHERE target=? AND signature=?", (target, signature)).fetchone()
+            if baseline != original:
+                raise ValueError(f"Baseline for {signature} changed. Choose a new --state file.")
+    return ids
+
+
+def _measure(db, graph, row, keys, source, args, stack):
+    baseline = _key(*_config(row["engine"]))
+    wanted = dict.fromkeys([baseline, *keys])
+    new = [key for key in wanted if db.execute(
+        "SELECT 1 FROM timings WHERE graph=? AND engine_id=? AND knobs=?", (graph, *key)).fetchone() is None]
+    if not new:
+        return 0
+    # Baseline controls repeat per new chunk to account for clock drift. Previously
+    # measured alternatives, including those from other sources, are never retimed.
+    alternatives = [dict(engineId=engine, knobChoices=json.loads(knobs))
+                    for engine, knobs in new if (engine, knobs) != baseline]
+    result = tune_graph(row, alternatives, args.device, max_workspace_bytes=args.workspace_mib * 2**20,
+                        max_candidates=1 + len(alternatives), repeats=args.repeats, explicit_only=True)
+    if result["status"] not in {"selected", "baseline_fastest", "insufficient_speedup", "replay_failed"}:
+        raise RuntimeError(f"{row['signature']} {result['status']} {result.get('detail', '')}")
+    trials = {_key(c["engine_id"], c["knobs"]): c for c in result["candidates"]
+              if c.get("source") == "explicit" and "engine_id" in c and "knobs" in c}
+    if set(trials) != {baseline, *new}:
+        raise RuntimeError("cuDNN returned different engine settings. Chunk was not checkpointed.")
+    recipe = result["recipe"]
+    winner = None
+    if result["status"] == "selected":
+        winner = _key(recipe["engine_id"], recipe["knobs"])
+        if (winner == baseline or winner not in new or recipe["stack"] != stack
+                or recipe["signature"] != row["signature"] or trials[winner]["status"] != "ok"
+                or not 0 < recipe["median_ms"] < result["baseline_ms"]
+                or recipe["median_ms"] != trials[winner]["median_ms"]):
+            raise RuntimeError("Invalid local replay verification")
+    elif result["status"] == "replay_failed":
+        # tune_graph verifies the fastest valid trial after timing and discards
+        # its recipe if the second reference check or local rebuild fails.
+        failed = min((c for c in trials.values() if c["status"] == "ok"), key=lambda c: c["median_ms"])
+        failed.update(status="replay_failed", detail=result.get("detail"))
+    for key in new:
+        trial = trials[key]
+        db.execute("INSERT INTO timings VALUES(?,?,?,?,?,?,?,?,?,?)",
+                   (graph, *key, "baseline" if key == baseline else source, trial["status"],
+                    trial.get("median_ms"), result["baseline_ms"], trial.get("workspace_bytes"),
+                    trial.get("detail"), _json(recipe) if key == winner else None))
+    return len(new)
+
+
+def _history(survey, db, graph, row, args, stack):
+    proposals = survey.execute("SELECT DISTINCT signature,engine_id,knobs FROM proposals WHERE signature=? "
+                               "ORDER BY engine_id,knobs", (row["signature"],))
+    keys = list(dict.fromkeys(_key(engine, json.loads(raw)) for _, engine, raw in proposals))
+    added = 0
+    for index in range(0, max(1, len(keys)), args.chunk_size):
+        with db:
+            db.execute("BEGIN IMMEDIATE")
+            added += _measure(db, graph, row, keys[index:index + args.chunk_size], "history", args, stack)
+    return len(keys), added
+
+
+def _probe(db, jobs, ids, tasks, args, stack):
+    # Group first points by operation to avoid building a new baseline per engine.
+    groups = {}
+    for _, signature, engine, axes in tasks:
+        groups.setdefault(signature, []).append(_key(engine, _point(axes, 0)))
+    added = 0
+    for i, (sig, keys) in enumerate(groups.items(), 1):
+        for index in range(0, len(keys), args.chunk_size):
+            with db:
+                db.execute("BEGIN IMMEDIATE")
+                added += _measure(db, ids[sig], jobs[sig], keys[index:index + args.chunk_size], "probe", args, stack)
+        print(f"Probe {i}/{len(groups)} {sig[:12]}, {len(keys)} engine domains", file=sys.stderr, flush=True)
+    return dict(graphs=len(groups), domains=len(tasks), new=added)
+
+
+def _position(db, key, size):
+    saved = db.execute("SELECT position,total FROM progress WHERE graph=? AND engine_id=? AND axes=?",
+                       key).fetchone()
+    if saved is None:
+        return 0
+    position, total = map(int, saved)
+    if total != size or not 0 <= position <= size:
+        raise ValueError("Invalid Cartesian checkpoint")
+    return position
+
+
+def _cartesian(db, jobs, ids, tasks, args, stack):
+    goal = sum(t[0] for t in tasks)
+    done = chunks = added = 0
+    last = perf_counter()
+    if args.pack_small:
+        groups = {}
+        large = []
+        for task in tasks:
+            size, signature, engine, axes = task
+            if size <= args.chunk_size:
+                groups.setdefault(signature, []).append((size, engine, axes))
+            else:
+                large.append(task)
+        for signature, domains in groups.items():
+            graph = ids[signature]
+            index = 0
+            while index < len(domains):
+                with db:
+                    db.execute("BEGIN IMMEDIATE")
+                    keys, updates = [], []
+                    while index < len(domains):
+                        size, engine, axes = domains[index]
+                        key = (graph, engine, _json(axes))
+                        start = _position(db, key, size)
+                        if start == size or chunks == args.max_chunks:
+                            done += start
+                        else:
+                            # A previous run may have used a smaller chunk size.
+                            # Keep the entire unvisited suffix in one transaction.
+                            if len(keys) + size - start > args.chunk_size:
+                                break
+                            keys.extend(_key(engine, _point(axes, i)) for i in range(start, size))
+                            updates.append((*key, str(size), str(size)))
+                            done += size
+                        index += 1
+                    if updates:
+                        added += _measure(db, graph, jobs[signature], keys, "cartesian", args, stack)
+                        db.executemany("INSERT OR REPLACE INTO progress VALUES(?,?,?,?,?)", updates)
+                        chunks += 1
+                if perf_counter() - last > 10:
+                    print(f"Cartesian {done}/{goal}, {signature[:12]} packed {len(updates)} domains",
+                          file=sys.stderr, flush=True)
+                    last = perf_counter()
+        tasks = large
+    for size, signature, engine, axes in tasks:
+        graph = ids[signature]
+        key = (graph, engine, _json(axes))
+        while True:
+            with db:
+                db.execute("BEGIN IMMEDIATE")
+                start = _position(db, key, size)
+                if start == size or chunks == args.max_chunks:
+                    done += start
+                    break
+                stop = min(size, start + args.chunk_size)
+                keys = [_key(engine, _point(axes, i)) for i in range(start, stop)]
+                added += _measure(db, graph, jobs[signature], keys, "cartesian", args, stack)
+                db.execute("INSERT OR REPLACE INTO progress VALUES(?,?,?,?,?)", (*key, str(size), str(stop)))
+            chunks += 1
+            if perf_counter() - last > 10:
+                print(f"Cartesian {done + stop}/{goal}, {signature[:12]} engine {engine}, {stop}/{size}",
+                      file=sys.stderr, flush=True)
+                last = perf_counter()
+    return dict(visited=done, total=goal, chunks=chunks, new=added, complete=done == goal)
+
+
+def _export(db, jobs, ids, identity, args, summary):
+    counts = Counter()
+    results = []
+    for signature, graph in ids.items():
+        counts.update(dict(db.execute("SELECT status,count(*) FROM timings WHERE graph=? GROUP BY status",
+                                      (graph,))))
+        best = db.execute("SELECT recipe,baseline_ms FROM timings WHERE graph=? AND recipe IS NOT NULL "
+                          "AND baseline_ms / median_ms >= ? ORDER BY median_ms LIMIT 1",
+                          (graph, args.min_speedup)).fetchone()
+        if best:
+            recipe = json.loads(best[0])
+            results.append(dict(signature=signature, graph=jobs[signature]["graph"],
+                                baseline=jobs[signature]["engine"], status="selected", recipe=recipe,
+                                baseline_ms=best[1], speedup=best[1] / recipe["median_ms"]))
+    summary.update(statuses=counts, selected=len(results), min_speedup=args.min_speedup)
+    write_json(args.output, dict(identity, results=results, summary=summary))
+
+
+def _run_survey(args, stack, frontend):
+    state = args.state or args.output.with_suffix(".sqlite3")
+    if len({p.resolve() for p in (args.database, args.baseline, args.output, state)}) != 4:
+        raise ValueError("Capture, survey, state and output paths must be distinct")
+    state.parent.mkdir(parents=True, exist_ok=True)
+    identity = dict(schema_version=1, stack=stack, frontend=frontend, repeats=args.repeats,
+                    workspace_mib=args.workspace_mib, max_vram_fraction=args.max_vram_fraction)
+    start = perf_counter()
+    with (closing(sqlite3.connect(args.database.resolve().as_uri() + "?mode=ro", uri=True)) as survey,
+          closing(sqlite3.connect(state, timeout=120)) as db):
+        jobs, tasks = _jobs(survey, args, stack)
+        ids = _initialize(db, _json(identity), jobs)
+        history = dict(proposals=0, new_including_baseline=0, graphs_with_proposals=0)
+        for i, (signature, row) in enumerate(jobs.items(), 1):
+            count, added = _history(survey, db, ids[signature], row, args, stack)
+            history["proposals"] += count
+            history["new_including_baseline"] += added
+            history["graphs_with_proposals"] += int(count > 0)
+            print(f"History {i}/{len(jobs)} {signature[:12]}, {count} proposals, {added} new with baseline",
+                  file=sys.stderr, flush=True)
+        summary = dict(history=history, cartesian=None, graphs=len(jobs), run_seconds=perf_counter() - start)
+        if args.probe_engines:
+            _export(db, jobs, ids, identity, args, summary)
+            summary["probe"] = _probe(db, jobs, ids, tasks, args, stack)
+            summary["run_seconds"] = perf_counter() - start
+        if args.exhaustive:
+            # Publish history before entering a potentially very long sweep.
+            coverage = dict(domains=len(tasks), graphs_with_domains=len({t[1] for t in tasks}))
+            summary["cartesian"] = dict(coverage, complete=False, total=sum(t[0] for t in tasks))
+            if args.max_chunks is None:
+                _export(db, jobs, ids, identity, args, summary)
+            summary["cartesian"].update(_cartesian(db, jobs, ids, tasks, args, stack))
+            summary["run_seconds"] = perf_counter() - start
+        _export(db, jobs, ids, identity, args, summary)
+        print(_json(summary))
+    return 0
+
+
+def _run(args):
+    if args.pack_small and not args.exhaustive:
+        raise ValueError("--pack-small requires --exhaustive")
+    if (args.chunk_size < 1 or args.repeats < 1 or not 0 < args.max_vram_fraction <= 1
+            or not math.isfinite(args.min_speedup) or args.min_speedup < 1 or args.workspace_mib < 0
+            or args.max_chunks is not None and (not args.exhaustive or args.max_chunks < 1)):
+        raise ValueError("Invalid timing settings. --max-chunks requires --exhaustive and a positive count.")
+    from .native import preload_overlay
+
+    preload_overlay()
+    stack = stack_key(get_stack(args.device))
+    if (not stack.get("gpu") or not stack.get("driver") or not stack.get("cudnn_build")
+            or stack["settings"]["cudnn_benchmark"]):
+        raise ValueError("Survey tuning requires a known CUDA device, driver and cuDNN with benchmark=False")
+    import torch
+
+    torch.cuda.set_per_process_memory_fraction(args.max_vram_fraction, args.device)
+    try:
+        return _run_survey(args, stack, version("nvidia-cudnn-frontend"))
+    except sqlite3.Error as exc:
+        raise RuntimeError(f"Survey database error: {exc}") from exc

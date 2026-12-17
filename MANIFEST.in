@@ -1,3 +1,4 @@
 include WORKLOG.md
 recursive-include examples *.py
 recursive-include docs *.md *.json *.csv
+include docs/benchmarks/history/survey.sqlite3.xz docs/benchmarks/history/SHA256SUMS

@@ -78,6 +78,39 @@ class ReplayTests(TestCase):
             self.assertFalse(lookup({"engineId": 54}))
             self.assertFalse(obj.errors)
 
+    def test_empty_recipe_accepts_only_unset_backend_knobs_on_the_bound_graph(self):
+        obj = replay.Replay.__new__(replay.Replay)
+        self.recipe["knobs"] = {}
+        obj.records, obj.choices = {self.sig: self.row}, {self.sig: []}
+        obj.stack = self.stack
+        obj.torch = SimpleNamespace(cuda=SimpleNamespace(current_device=lambda: 0))
+        obj.device = SimpleNamespace(index=0)
+        obj.matches, obj.errors = {}, []
+        ptr = ctypes.pointer(replay._Rule())
+        original = json.dumps(dict(operationGraph=self.graph, engine=self.row["baseline"]))
+        with patch.object(replay, "get_stack", return_value=self.stack):
+            self.assertTrue(obj._lookup(original, ptr, 0))
+
+        def verify(knobs, engine=28, graph=None):
+            actual = {"engineId": engine, "knobChoices": knobs}
+            return obj._lookup(json.dumps(dict(operationGraph=graph or self.graph, engine=actual)), ptr, 1)
+
+        unset = {"CUDNN_KNOB_TYPE_TILE_SIZE": -1, "CUDNN_KNOB_TYPE_USE_TEX": -1}
+        self.assertTrue(verify({}))
+        self.assertTrue(verify(unset))
+        self.assertFalse(verify(dict(unset, CUDNN_KNOB_TYPE_TILE_SIZE=0)))
+        self.assertFalse(verify(unset, engine=1))
+        other = dict(self.graph, finalizeMode="CONV_FORWARD")
+        # A second record with the same engine and workspace is still unrelated.
+        obj.records[replay._signature(other)] = self.row
+        self.assertFalse(verify(unset, graph=other))
+        ptr.contents.count = 1
+        self.assertFalse(verify(unset))
+        ptr.contents.count = 0
+        ptr.contents.workspace = 512
+        self.assertFalse(verify(unset))
+        self.assertFalse(obj.errors)
+
     def test_header_abi_not_frontend_enum(self):
         (self.folder / "cudnn_graph.h").write_text(
             "CUDNN_KNOB_TYPE_LDGA CUDNN_DEPRECATED_ENUM = 6, CUDNN_KNOB_TYPE_STAGES = 14,")
