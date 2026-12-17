@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
 import json
 import os
 import runpy
@@ -83,11 +84,55 @@ def _bench_parser(parser, *, suite=False):
     parser.set_defaults(profile=True)
 
 
+def _engine_options(parser):
+    parser.add_argument("--engine-db", type=Path, action="append", help="Local engine-tune JSON. Repeat to combine.")
+    parser.add_argument("--engine-min-speedup", type=float, default=1.0)
+    parser.add_argument("--workspace-mib", type=_positive, default=64)
+
+
+def _enable(args):
+    from .replay import enable
+    return enable(args.engine_db, device=args.device, min_speedup=args.engine_min_speedup,
+                  max_workspace_bytes=args.workspace_mib * 1024**2)
+
+
+@contextmanager
+def _script_session(args):
+    if args.command == "engine-run":
+        if args.stats and any(args.stats.resolve() == p.resolve() for p in args.engine_db or []):
+            raise ValueError("Use a separate --stats file for replay counts")
+        session = _enable(args)
+        try:
+            yield "engine-replay"
+        finally:
+            session.close()
+            stats = session.stats()
+            if args.stats:
+                write_json(args.stats, stats)
+            print(f"Engine replay executions {stats['executions']}, failures {stats['failures']}", file=sys.stderr)
+    else:
+        with adaptive(model=args.model, shape=args.shape, batch_size=args.batch_size, precision=args.precision,
+                      device=args.device, plugin=args.plugin, profile=args.profile_file) as policy:
+            yield policy
+
+
 def _bench(args):
     from .benchmark import BenchmarkConfig, run_benchmark
 
-    config = BenchmarkConfig(**{k: v for k, v in vars(args).items() if k not in {"command", "output"}})
-    record = run_benchmark(config)
+    config = BenchmarkConfig(**{k: v for k, v in vars(args).items() if k in BenchmarkConfig.__dataclass_fields__})
+    if args.engine_db and args.output and any(args.output.resolve() == p.resolve() for p in args.engine_db):
+        raise ValueError("Use a separate --output file for the benchmark")
+    if args.engine_db and config.policy != "default":
+        raise ValueError("Use a separate process for policy benchmarks and engine replay")
+    session = _enable(args) if args.engine_db else None
+    try:
+        record = run_benchmark(config)
+    finally:
+        if session:
+            session.close()
+    if session:
+        record["config"]["policy"] = "engine-replay"
+        record["replay"] = session.stats()
     _emit(record, args.output)
     return int(record["status"] == "error")
 
@@ -149,7 +194,7 @@ def _run(args):
         command = command[1:]
     if not command:
         raise ValueError("Provide a Python script path or -m followed by a module")
-    if args.matrix_manifest:
+    if getattr(args, "matrix_manifest", None):
         from .matrix import launch_runtime
 
         runtime_args = [
@@ -165,10 +210,7 @@ def _run(args):
     original_argv, original_path = sys.argv.copy(), sys.path.copy()
     try:
         sys.argv[:] = command
-        with adaptive(
-            model=args.model, shape=args.shape, batch_size=args.batch_size, precision=args.precision,
-            device=args.device, plugin=args.plugin, profile=args.profile_file,
-        ) as policy:
+        with _script_session(args) as policy:
             print(f"optimize-cudnn policy {policy}", file=sys.stderr)
             if command[0] == "-m":
                 if len(command) < 2:
@@ -220,7 +262,21 @@ def main(argv=None) -> int:
     commands.add_parser("list", help="List default models, batch sizes and shapes")
     info = commands.add_parser("info", help="Show active GPU and library identity")
     info.add_argument("--device", default="cuda:0")
-    _bench_parser(commands.add_parser("bench", help="Benchmark one workload and policy"))
+    bench = commands.add_parser("bench", help="Benchmark one workload and policy")
+    _bench_parser(bench)
+    _engine_options(bench)
+    from . import engine_capture, engine_report, engine_suite
+    engine_capture.register(commands)
+    engine_report.register(commands)
+    engine_suite.register(commands)
+    install = commands.add_parser("engine-install", help="Set the local engine profile for this exact runtime")
+    _engine_options(install)
+    install.add_argument("--device", default="cuda:0")
+    replay = commands.add_parser("engine-run", help="Run a Python script with measured per-operation cuDNN engines")
+    _engine_options(replay)
+    replay.add_argument("--device", default="cuda:0")
+    replay.add_argument("--stats", type=Path, help="Write replay counts, verified engines and setup time")
+    replay.add_argument("script", nargs=argparse.REMAINDER)
     _bench_parser(commands.add_parser("suite", help="Compare policies in separate processes"), suite=True)
 
     tune = commands.add_parser("tune", help="Benchmark, compare and export measured policies in one command")
@@ -275,6 +331,17 @@ def main(argv=None) -> int:
 
     args = parser.parse_args(argv)
     try:
+        if hasattr(args, "handler"):
+            return args.handler(args)
+        if args.command == "engine-run":
+            return _run(args)
+        if args.command == "engine-install":
+            from .replay import install
+            if not args.engine_db:
+                raise ValueError("Supply at least one --engine-db")
+            _print_json(install(args.engine_db, device=args.device, min_speedup=args.engine_min_speedup,
+                                max_workspace_bytes=args.workspace_mib * 1024**2))
+            return 0
         if args.command == "list":
             from .workloads import DEFAULT_BATCH_SIZES, DEFAULT_SHAPES
 

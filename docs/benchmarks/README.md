@@ -1,5 +1,7 @@
 # RTX 2080 Ti training measurements
 
+This page describes the original whole-workload policy experiments. For the separate 0.3.0 implementation and actual engine substitutions in PyTorch training, see [per-operation replay measurements](replay/README.md).
+
 Run date 2026-12-17. Two 11 GiB RTX 2080 Ti cards, SM 7.5, Linux driver 580.196.07, Python 3.12, PyTorch 2.14.1+cu126, torchvision 0.29.1+cu126 and CUDA 12.6. All 68 full training trials used FP16 autocast, AdamW, two loader workers, three epochs per trial, a held-out test split and a subsequent profiler step. Each configuration used seeds 1729 and 1730. Peak PyTorch reserved memory was 2.45 GiB with an 85% allocator cap. Machine-readable [per-trial results](trials.json) include epoch wall time, CUDA step intervals, quality, VRAM, leading kernel names and engine IDs where captured.
 
 **No candidate met all deployment criteria.** The default remains active. These results are specific to these builds, inputs and short training budget. They do not establish a general ranking of cuDNN releases.

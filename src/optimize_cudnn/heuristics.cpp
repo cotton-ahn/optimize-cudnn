@@ -1,6 +1,5 @@
 // Optional Linux cuDNN 9 interposer. Load in a fresh process before libtorch.
-// Only change the requested search mode. PyTorch retains candidate filtering,
-// workspace checks, plan construction, execution and fallback handling.
+// Heuristic overrides, tracing and per-operation replay are independent opt-ins.
 #include <cudnn_graph.h>
 #include <atomic>
 #include <dlfcn.h>
@@ -37,6 +36,8 @@ void record_plan(cudnnBackendDescriptor_t plan) {
         plans.emplace_back(std::move(text));
 }
 }
+
+#include "replay.h"
 
 extern "C" int oc_mode(int request) {
     int mode = -1;
@@ -87,9 +88,24 @@ extern "C" cudnnStatus_t cudnnBackendExecute(
     static auto execute = reinterpret_cast<decltype(&cudnnBackendExecute)>(
         resolve("cudnnBackendExecute"));
     if (!execute) return CUDNN_STATUS_NOT_INITIALIZED;
-    auto status = execute(handle, plan, pack);
+    auto entry = replay::find(plan);
+    auto actual = plan;
+    if (entry && entry->accepts(handle) && entry->usable) actual = entry->plan.ptr;
+    auto status = execute(handle, actual, pack);
+    if (actual != plan) {
+        if (status == CUDNN_STATUS_SUCCESS) ++replay::executions;
+        else {
+            ++replay::failures;
+            entry->usable = false;
+            // A device fault may already have written data. Only retry an
+            // explicitly unsupported plan, never mask execution failures.
+            if (status != CUDNN_STATUS_NOT_SUPPORTED) return status;
+            status = execute(handle, plan, pack);
+            actual = plan;
+        }
+    }
     if (status == CUDNN_STATUS_SUCCESS && tracing) {
-        try { record_plan(plan); }
+        try { record_plan(actual); }
         catch (...) { /* Optional diagnostics must never break training. */ }
     }
     return status;

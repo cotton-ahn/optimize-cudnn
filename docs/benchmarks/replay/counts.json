@@ -1,0 +1,72 @@
+{
+  "new-tune": {
+    "applied_by_candidate_source": {
+      "direct": 16,
+      "explicit": 8,
+      "local": 49
+    },
+    "candidates": {
+      "direct/ok": 379,
+      "direct/unsupported": 771,
+      "direct/workspace_limit": 26,
+      "explicit/ok": 316,
+      "explicit/unsupported": 9,
+      "local/ok": 3882,
+      "local/quality_failed": 3,
+      "local/workspace_limit": 1
+    },
+    "tuning_seconds": 25.384142394177616
+  },
+  "new-unet-tune": {
+    "applied_by_candidate_source": {
+      "explicit": 15,
+      "local": 6
+    },
+    "candidates": {
+      "direct/ok": 124,
+      "direct/unsupported": 362,
+      "direct/workspace_limit": 42,
+      "explicit/ok": 105,
+      "explicit/unsupported": 1,
+      "local/ok": 1747,
+      "local/quality_failed": 9,
+      "local/workspace_limit": 54
+    },
+    "tuning_seconds": 44.47358683706261
+  },
+  "old-tune": {
+    "applied_by_candidate_source": {
+      "direct": 5,
+      "explicit": 8,
+      "local": 51
+    },
+    "candidates": {
+      "direct/ok": 538,
+      "direct/quality_failed": 1,
+      "direct/unsupported": 611,
+      "direct/workspace_limit": 26,
+      "explicit/ok": 301,
+      "explicit/unsupported": 24,
+      "local/ok": 3743
+    },
+    "tuning_seconds": 29.216012372868136
+  },
+  "old-unet-tune": {
+    "applied_by_candidate_source": {
+      "explicit": 13,
+      "local": 9
+    },
+    "candidates": {
+      "direct/ok": 196,
+      "direct/quality_failed": 4,
+      "direct/unsupported": 281,
+      "direct/workspace_limit": 47,
+      "explicit/ok": 106,
+      "explicit/unsupported": 2,
+      "local/ok": 1665,
+      "local/quality_failed": 4,
+      "local/workspace_limit": 62
+    },
+    "tuning_seconds": 80.7318397948984
+  }
+}

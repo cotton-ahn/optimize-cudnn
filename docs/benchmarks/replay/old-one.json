@@ -1,0 +1,257 @@
+{
+  "methods": {
+    "baseline": {
+      "later_speedup": 1.0,
+      "median_epoch_seconds": [
+        15.614957636920735,
+        14.688657677033916,
+        14.139156933990307
+      ],
+      "median_later_epoch_mean_seconds": 14.413907305512112,
+      "median_metric_value": 0.2724,
+      "median_test_delta": 0.0,
+      "median_total_seconds": 44.44277224794496,
+      "records": [
+        {
+          "epoch_seconds": [
+            13.298428064910695,
+            14.139674155041575,
+            12.286048624897376
+          ],
+          "later_epoch_mean_seconds": 13.212861389969476,
+          "later_speedup": 1.0,
+          "metric_value": 0.2711,
+          "policy": "default",
+          "seed": 1729,
+          "speedup": 1.0,
+          "test_delta": 0.0,
+          "total_seconds": 39.724150844849646
+        },
+        {
+          "epoch_seconds": [
+            17.931487208930776,
+            15.237641199026257,
+            15.992265243083239
+          ],
+          "later_epoch_mean_seconds": 15.614953221054748,
+          "later_speedup": 1.0,
+          "metric_value": 0.2737,
+          "policy": "default",
+          "seed": 1730,
+          "speedup": 1.0,
+          "test_delta": 0.0,
+          "total_seconds": 49.16139365104027
+        }
+      ],
+      "speedup": 1.0
+    },
+    "replay": {
+      "later_speedup": 0.933916606445503,
+      "median_epoch_seconds": [
+        18.301906144595705,
+        15.645573395071551,
+        15.222080538980663
+      ],
+      "median_later_epoch_mean_seconds": 15.433826967026107,
+      "median_metric_value": 0.273,
+      "median_test_delta": 0.06000000000000172,
+      "median_total_seconds": 49.16956007864792,
+      "records": [
+        {
+          "epoch_seconds": [
+            18.293791776057333,
+            16.047747462056577,
+            15.846166679868475
+          ],
+          "later_epoch_mean_seconds": 15.946957070962526,
+          "later_speedup": 0.8285506339029716,
+          "metric_value": 0.2776,
+          "policy": "engine-replay",
+          "replay": {
+            "entries": 1,
+            "error_code": 0,
+            "error_line": 0,
+            "errors": [],
+            "executions": 1171,
+            "failures": 0,
+            "matched_graphs": 1,
+            "matches": {
+              "0b64ce9a8e1a9d6fb892173034322672c3966e57a87148d4ff0af30360a5385f": {
+                "baseline": 54,
+                "engine": 28,
+                "knobs": {
+                  "IDX_MODE": 1,
+                  "REDUCTION_MODE": 0,
+                  "SPECFILT": 0,
+                  "SPLIT_K_BUF": 11,
+                  "SPLIT_K_SLC": 12,
+                  "STAGES": 0,
+                  "TILEK": 1,
+                  "TILE_SIZE": 8
+                },
+                "workspace_bytes": 2015503
+              }
+            },
+            "prepared": 1,
+            "profiler_calls_by_signature": {
+              "0b64ce9a8e1a9d6fb892173034322672c3966e57a87148d4ff0af30360a5385f": 1
+            },
+            "profiler_matches": 1,
+            "setup_seconds": 3.3004559678956866,
+            "unmatched": 228
+          },
+          "seed": 1729,
+          "speedup": 0.791511588709943,
+          "test_delta": 0.6500000000000006,
+          "total_seconds": 50.187705917982385
+        },
+        {
+          "epoch_seconds": [
+            18.310020513134077,
+            15.243399328086525,
+            14.597994398092851
+          ],
+          "later_epoch_mean_seconds": 14.920696863089688,
+          "later_speedup": 1.0465297542290057,
+          "metric_value": 0.2684,
+          "policy": "engine-replay",
+          "replay": {
+            "entries": 1,
+            "error_code": 0,
+            "error_line": 0,
+            "errors": [],
+            "executions": 1171,
+            "failures": 0,
+            "matched_graphs": 1,
+            "matches": {
+              "0b64ce9a8e1a9d6fb892173034322672c3966e57a87148d4ff0af30360a5385f": {
+                "baseline": 54,
+                "engine": 28,
+                "knobs": {
+                  "IDX_MODE": 1,
+                  "REDUCTION_MODE": 0,
+                  "SPECFILT": 0,
+                  "SPLIT_K_BUF": 11,
+                  "SPLIT_K_SLC": 12,
+                  "STAGES": 0,
+                  "TILEK": 1,
+                  "TILE_SIZE": 8
+                },
+                "workspace_bytes": 2015503
+              }
+            },
+            "prepared": 1,
+            "profiler_calls_by_signature": {
+              "0b64ce9a8e1a9d6fb892173034322672c3966e57a87148d4ff0af30360a5385f": 1
+            },
+            "profiler_matches": 1,
+            "setup_seconds": 3.455395618919283,
+            "unmatched": 228
+          },
+          "seed": 1730,
+          "speedup": 1.0209750726470297,
+          "test_delta": -0.5299999999999971,
+          "total_seconds": 48.15141423931345
+        }
+      ],
+      "speedup": 0.9038675997275073
+    }
+  },
+  "metric": "accuracy",
+  "schema_version": 1,
+  "seeds": [
+    1729,
+    1730
+  ],
+  "stack": {
+    "arch": "x86_64",
+    "cuda": "12.6",
+    "cudnn": 91002,
+    "cudnn_build": "9.10.2.21",
+    "cudnn_compile": [
+      9,
+      10,
+      2
+    ],
+    "cudnn_runtime": [
+      9,
+      10,
+      2
+    ],
+    "device_type": "cuda",
+    "driver": "580.196.07",
+    "driver_api": 13000,
+    "gpu": {
+      "capability": [
+        7,
+        5
+      ],
+      "memory_bytes": 11346575360,
+      "name": "NVIDIA GeForce RTX 2080 Ti"
+    },
+    "platform": "linux",
+    "settings": {
+      "cudnn_allow_tf32": true,
+      "cudnn_benchmark": false,
+      "cudnn_benchmark_limit": 10,
+      "cudnn_depthwise_kernel": "auto",
+      "cudnn_deterministic": false,
+      "cudnn_enabled": true,
+      "cudnn_fp32_precision": "none",
+      "cudnn_v8_disabled": "",
+      "cudnn_v8_lru_limit": "",
+      "cudnn_workspace_limit": "",
+      "deterministic_algorithms": false,
+      "float32_matmul_precision": "highest",
+      "sdpa_cudnn": true,
+      "sdpa_efficient": true,
+      "sdpa_flash": true,
+      "sdpa_math": true
+    },
+    "torch": "2.14.1+cu126"
+  },
+  "test_delta_unit": "percentage points",
+  "timing_scope": "Training includes loading, transfers and any first-use search or plan construction inside the epochs. It excludes process startup, offline tuning, external setup, evaluation and profiling.",
+  "workload": {
+    "batch_size": 128,
+    "batches": [
+      391,
+      391,
+      391
+    ],
+    "cuda_step_timing": true,
+    "dataset": "cifar100-train:97539bd3f210426e2a58fdf6994953304e545d5149496bd631d9f4b2690f393c/cifar100-test:4faabaf16e62fa87222bcbb6030b8aa95057ec5fdfc3b397d4af67fd90f33d3e",
+    "device": "cuda:0",
+    "max_vram_fraction": 0.85,
+    "model": "mobilenet_v3_small",
+    "model_fingerprint": "d939a9871d4ef2105c8e2d9653b8d90169ffbcfc1e5f97e0c658edf25d69f6b5",
+    "num_classes": 100,
+    "optimizer": {
+      "learning_rate": 0.001,
+      "name": "AdamW",
+      "weight_decay": 0.01
+    },
+    "plugin": null,
+    "precision": "fp16",
+    "shape": [
+      32,
+      32
+    ],
+    "task": "classification",
+    "test_samples": 10000,
+    "timing": {
+      "cuda_step_timing": true,
+      "includes_evaluation_or_profiling": false,
+      "includes_loader_and_transfer": true,
+      "preprocessing_scope": "built-in resizing and tokenization occur before training",
+      "scope": "synchronized end-to-end training epoch",
+      "warmup_batches": 0
+    },
+    "train_samples": [
+      50000,
+      50000,
+      50000
+    ],
+    "workers": 2
+  }
+}

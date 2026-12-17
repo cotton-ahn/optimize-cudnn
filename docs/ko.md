@@ -12,7 +12,39 @@ python -m pip install 'optimize-cudnn[bench] @ git+ssh://git@github.com/cotton-a
 
 저장소를 내려받았다면 루트에서 `python -m pip install '.[bench]'`로 설치할 수 있습니다. PyPI에는 아직 배포하지 않았습니다. 패키지 설치만으로 시스템 라이브러리나 다른 Python 프로세스의 동작이 바뀌지는 않습니다.
 
-## 가장 짧은 사용 순서
+## 연산별 엔진을 한 번 탐색하고 다른 학습에서도 재사용하기
+
+0.3.0부터 Linux의 cuDNN 9에서 일반 PyTorch Conv2d 학습의 순전파, 입력 gradient, 필터 gradient를 따로 처리합니다. 실행 조건이 같은 연산은 모델 이름이 달라도 재사용합니다. C++17 컴파일러와 cuDNN 및 CUDA 헤더가 필요합니다. 아래는 CUDA 12.6 환경 예시입니다.
+
+```bash
+python -m pip install '.[bench,frontend]' 'nvidia-cuda-nvcc-cu12==12.6.*'
+args=(--model mobilenet_v3_small --shape 32x32 --batch-size 128 --precision fp16)
+optimize-cudnn engine-capture "${args[@]}" --download --output runs/default.json
+optimize-cudnn engine-capture "${args[@]}" --search --output runs/search.json
+optimize-cudnn engine-tune --baseline runs/default.json --proposals runs/search.json \
+  --max-candidates 48 --explore-limit 12 --repeats 24 --output runs/engines.json
+optimize-cudnn engine-run --engine-db runs/engines.json --engine-min-speedup 1.10 \
+  --stats runs/usage.json -- train.py
+```
+
+다른 cuDNN 환경에서 얻은 캡처 파일을 `--proposals` 뒤에 공백으로 구분해 추가할 수 있습니다. 모든 후보를 현재 환경에서 다시 만들어 계산 결과와 속도를 확인합니다. `--explore-limit`은 휴리스틱 밖에서 엔진 번호와 세부 설정을 직접 조합할 후보 수입니다. 기본값 0이면 직접 조합을 생략합니다. 탐색 시간은 별도로 저장하며, 연산별 성능 비교에서 제외합니다. 한 연산을 지정하려면 `--signature`에 고유한 해시 앞부분을 넣습니다.
+
+`--engine-min-speedup 1.10`은 기본 연산 시간과 후보 시간의 비율이 1.10 이상인 항목만 씁니다. 이 값을 생략하면 더 빠르고 검증을 통과한 모든 후보를 씁니다. 실행 가능한 설정은 설치한 cuDNN에 따라 다릅니다. 실험에 사용한 [엔진 파일과 보고서](benchmarks/replay/README.md)를 참고하세요.
+
+다음 두 줄을 **torch를 불러오기 전**에 넣어도 됩니다.
+
+```python
+import optimize_cudnn
+session = optimize_cudnn.enable("runs/engines.json", min_speedup=1.10)
+```
+
+매번 경로를 지정하지 않으려면 `optimize-cudnn engine-install --engine-db runs/engines.json --engine-min-speedup 1.10`으로 현재 GPU와 라이브러리 조합에 해당하는 사용자 설정을 교체합니다. 그 뒤에는 `optimize_cudnn.enable()` 또는 `optimize-cudnn engine-run -- train.py`로 사용할 수 있습니다. 평소의 `python train.py` 동작은 패키지 설치만으로 바뀌지 않습니다.
+
+세션당 한 GPU를 사용하고 cuDNN 설정을 유지하세요. 처음 실행할 때 작은 C++ 모듈을 컴파일하고 PyTorch의 기본 실행 계획과 저장된 대체 계획을 준비합니다. 이후에는 후보별 속도 탐색을 하지 않습니다. 모르는 연산은 원래 방식으로 실행합니다. `session.stats()`의 `prepared`는 준비한 계획 수이고 `executions`가 실제로 대체 실행에 성공한 횟수입니다. `failures`와 `errors`도 확인하세요. 일반 eager 학습에서 검증했고 CUDA Graph, torch.compile, 분산 학습, Attention 엔진 직접 대체는 검증 범위 밖입니다.
+
+`bench --engine-db 파일명 --engine-trace`로 학습을 측정하고 `engine-report`로 시드별 3에폭 총시간, 2~3에폭 평균, 테스트 지표와 실제 적용 횟수를 비교할 수 있습니다. [전체 사용 순서](engines.md)에 반복 측정 명령어가 있습니다.
+
+## 모델 단위 설정을 비교하는 기존 방식
 
 ```bash
 optimize-cudnn info

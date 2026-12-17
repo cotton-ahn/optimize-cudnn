@@ -106,7 +106,7 @@ class PreparedPlan:
 def autotune_plan(
     graph, variant_pack, references, *, signature: str, max_workspace_bytes: int = 64 * 1024**2,
     warmup: int = 3, repeats: int = 8, max_candidates: int = 32, rtol: float = 1e-3, atol: float = 1e-4,
-    engine_configs=(),
+    engine_configs=(), explore_limit: int = 0,
 ) -> tuple[PlanRecipe | None, list[dict]]:
     """Compare cuDNN engine configs on one graph with caller-provided reference output tensors.
 
@@ -114,7 +114,7 @@ def autotune_plan(
     Use fresh scratch output tensors in the variant pack. Timing uses CUDA
     events, and only plans that reproduce every reference can be selected.
     """
-    if not signature or min(warmup, max_workspace_bytes, rtol, atol) < 0 or min(repeats, max_candidates) < 1:
+    if not signature or min(explore_limit, warmup, max_workspace_bytes, rtol, atol) < 0 or min(repeats, max_candidates) < 1:
         raise ValueError("Invalid signature, workspace cap, timing count, or tolerance")
     if not math.isfinite(rtol) or not math.isfinite(atol):
         raise ValueError("Verification tolerances must be finite")
@@ -149,19 +149,27 @@ def autotune_plan(
             events = [(torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)) for _ in range(repeats)]
             suggested_count = graph.get_execution_plan_count()
             explicit_indexes = []
-            for engine, knobs in engine_configs:
+            sources = {}
+            requests = [("explicit", engine, knobs) for engine, knobs in engine_configs]
+            if explore_limit:
+                from .explore import enumerate_configs
+                requests.extend(("direct", engine, knobs)
+                                for engine, knobs in enumerate_configs(graph, explore_limit))
+            for source, engine, knobs in requests:
                 if len(explicit_indexes) >= max_candidates:
                     break
                 try:
                     settings = {cudnn.knob_type.__members__[key]: value for key, value in knobs.items()}
                     graph.create_execution_plan(int(engine), settings)
                     explicit_indexes.append(graph.get_execution_plan_count() - 1)
+                    sources[explicit_indexes[-1]] = source
                 except (*unsupported, KeyError) as exc:
-                    candidates.append({"engine_id": engine, "knobs": knobs, "status": "unsupported", "detail": str(exc)})
+                    candidates.append({"source": source, "engine_id": engine, "knobs": knobs, "status": "unsupported", "detail": str(exc)})
             indexes = [*explicit_indexes, *range(min(suggested_count, max_candidates - len(explicit_indexes)))]
             _respect_determinism(torch, cudnn, graph)
             for index in indexes:
-                entry = {"index": index, "name": graph.get_plan_name_at_index(index)}
+                entry = {"index": index, "source": sources.get(index, "local"),
+                         "name": graph.get_plan_name_at_index(index)}
                 candidates.append(entry)
                 try:
                     engine, choices = graph.get_engine_and_knobs_at_index(index)

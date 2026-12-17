@@ -1,0 +1,835 @@
+{
+  "methods": {
+    "baseline": {
+      "later_speedup": 1.0,
+      "median_epoch_seconds": [
+        4.395575452479534,
+        3.482296978472732,
+        3.4775987410685048
+      ],
+      "median_later_epoch_mean_seconds": 3.4799478597706184,
+      "median_metric_value": 0.7222514152526855,
+      "median_test_delta": 0.0,
+      "median_total_seconds": 11.35547117202077,
+      "records": [
+        {
+          "epoch_seconds": [
+            4.424486553063616,
+            3.5137223401106894,
+            3.502365328138694
+          ],
+          "later_epoch_mean_seconds": 3.508043834124692,
+          "later_speedup": 1.0,
+          "metric_value": 0.7342559099197388,
+          "policy": "default",
+          "seed": 1729,
+          "speedup": 1.0,
+          "test_delta": 0.0,
+          "total_seconds": 11.440574221313
+        },
+        {
+          "epoch_seconds": [
+            4.3666643518954515,
+            3.4508716168347746,
+            3.4528321539983153
+          ],
+          "later_epoch_mean_seconds": 3.451851885416545,
+          "later_speedup": 1.0,
+          "metric_value": 0.7102469205856323,
+          "policy": "default",
+          "seed": 1730,
+          "speedup": 1.0,
+          "test_delta": 0.0,
+          "total_seconds": 11.270368122728541
+        }
+      ],
+      "speedup": 1.0
+    },
+    "replay": {
+      "later_speedup": 1.031181162675875,
+      "median_epoch_seconds": [
+        4.748481693677604,
+        3.3875725243706256,
+        3.3618677984923124
+      ],
+      "median_later_epoch_mean_seconds": 3.374720161431469,
+      "median_metric_value": 0.7162467241287231,
+      "median_test_delta": -0.6004691123962402,
+      "median_total_seconds": 11.497922016540542,
+      "records": [
+        {
+          "epoch_seconds": [
+            4.718754605157301,
+            3.3147528918925673,
+            3.2699123059865087
+          ],
+          "later_epoch_mean_seconds": 3.292332598939538,
+          "later_speedup": 1.0655192720366813,
+          "metric_value": 0.7260407209396362,
+          "policy": "engine-replay",
+          "replay": {
+            "entries": 22,
+            "error_code": 0,
+            "error_line": 0,
+            "errors": [],
+            "executions": 10368,
+            "failures": 0,
+            "matched_graphs": 22,
+            "matches": {
+              "04f7291ac80744eb2982af9193e99cd942c6a8e484dc535f832412791d1d694f": {
+                "baseline": 28,
+                "engine": 28,
+                "knobs": {
+                  "IDX_MODE": 1,
+                  "REDUCTION_MODE": 0,
+                  "SPECFILT": 0,
+                  "SPLIT_K_BUF": 12,
+                  "SPLIT_K_SLC": 13,
+                  "STAGES": 0,
+                  "TILEK": 1,
+                  "TILE_SIZE": 5
+                },
+                "workspace_bytes": 10765399
+              },
+              "073144386b9026fb47bfef417fbe265cf282e228188569e6fba53d333e520e0d": {
+                "baseline": 19,
+                "engine": 19,
+                "knobs": {
+                  "IDX_MODE": 0,
+                  "REDUCTION_MODE": 0,
+                  "SPECFILT": 0,
+                  "SPLIT_K_BUF": -1,
+                  "SPLIT_K_SLC": 128,
+                  "STAGES": 0,
+                  "TILEK": 1,
+                  "TILE_SIZE": 5
+                },
+                "workspace_bytes": 10619311
+              },
+              "08a0f6ab40297798c745e6f7a47ba56173fad46afa429a1fb93a1de7df4fc5c8": {
+                "baseline": 18,
+                "engine": 18,
+                "knobs": {
+                  "IDX_MODE": 0,
+                  "SPECFILT": 0,
+                  "STAGES": 0,
+                  "TILEK": 1,
+                  "TILE_SIZE": 5
+                },
+                "workspace_bytes": 9732112
+              },
+              "1eb1c4411a350eae9323f99ba1a55b56e016f189e2f73e070b1184393c92cb26": {
+                "baseline": 30,
+                "engine": 39,
+                "knobs": {
+                  "STAGES": 0,
+                  "TILEK": 0,
+                  "TILE_SIZE": 7
+                },
+                "workspace_bytes": 9732112
+              },
+              "24454c0a74ba0dbf37b2d5d56c68ca57a3848a6b9a120503ea3f865d24dce090": {
+                "baseline": 14,
+                "engine": 18,
+                "knobs": {
+                  "IDX_MODE": 0,
+                  "SPECFILT": 0,
+                  "STAGES": 0,
+                  "TILEK": 1,
+                  "TILE_SIZE": 5
+                },
+                "workspace_bytes": 4128784
+              },
+              "25b6a48684992f69f44d73d064be37a9002aa7f2a71e1fe51ea11a7f62527fbb": {
+                "baseline": 31,
+                "engine": 31,
+                "knobs": {
+                  "REDUCTION_MODE": 0,
+                  "SPECFILT": 0,
+                  "SPLIT_K_BUF": -1,
+                  "SPLIT_K_SLC": 128,
+                  "STAGES": 0,
+                  "TILEK": 0,
+                  "TILE_SIZE": 7
+                },
+                "workspace_bytes": 10618159
+              },
+              "35e7f70d6c211162bd50d2f6fb677b0ee13cb5cd3ac1b0446a0637fa2d20dd8c": {
+                "baseline": 30,
+                "engine": 30,
+                "knobs": {
+                  "SPECFILT": 0,
+                  "STAGES": 0,
+                  "TILEK": 1,
+                  "TILE_SIZE": 5
+                },
+                "workspace_bytes": 7225360
+              },
+              "36535794a3e80e62db00d3dcf3006ab1367dd1210caeae28bbdfe1305da642cd": {
+                "baseline": 28,
+                "engine": 28,
+                "knobs": {
+                  "IDX_MODE": 1,
+                  "REDUCTION_MODE": 0,
+                  "SPECFILT": 0,
+                  "SPLIT_K_BUF": -1,
+                  "SPLIT_K_SLC": 5,
+                  "STAGES": 0,
+                  "TILEK": 0,
+                  "TILE_SIZE": 1
+                },
+                "workspace_bytes": 8258287
+              },
+              "368df596dbae0731c3c4cbe5c61c525e552f16ad44e7df1914eea068b2bcd370": {
+                "baseline": 14,
+                "engine": 30,
+                "knobs": {
+                  "SPECFILT": 0,
+                  "STAGES": 0,
+                  "TILEK": 0,
+                  "TILE_SIZE": 1
+                },
+                "workspace_bytes": 56659984
+              },
+              "52020f1d4a3ce57196eab7a4836f7090dff9c0fbd4dcd4546c14f8a4995c4f2d": {
+                "baseline": 28,
+                "engine": 28,
+                "knobs": {
+                  "IDX_MODE": 1,
+                  "REDUCTION_MODE": 0,
+                  "SPECFILT": 0,
+                  "SPLIT_K_BUF": -1,
+                  "SPLIT_K_SLC": 3,
+                  "STAGES": 0,
+                  "TILEK": 1,
+                  "TILE_SIZE": 5
+                },
+                "workspace_bytes": 5309167
+              },
+              "53272e7e9c6019d27ae31eb47c2d861630e2e9e96bdefa510241f085ebe7a195": {
+                "baseline": 18,
+                "engine": 18,
+                "knobs": {
+                  "IDX_MODE": 0,
+                  "SPECFILT": 0,
+                  "STAGES": 0,
+                  "TILEK": 1,
+                  "TILE_SIZE": 5
+                },
+                "workspace_bytes": 14745616
+              },
+              "6af214869661106ab76a9f6672f6b9dd3df1b683bb4119f5b8b4b2950fbcdc6f": {
+                "baseline": 9,
+                "engine": 18,
+                "knobs": {
+                  "IDX_MODE": 0,
+                  "SPECFILT": 0,
+                  "STAGES": 0,
+                  "TILEK": 1,
+                  "TILE_SIZE": 5
+                },
+                "workspace_bytes": 14221328
+              },
+              "6b32b28567ebdb3049ee2ccbd81d41a5c6a284bbf296d9560b56b607890940be": {
+                "baseline": 14,
+                "engine": 18,
+                "knobs": {
+                  "IDX_MODE": 0,
+                  "SPECFILT": 0,
+                  "STAGES": 0,
+                  "TILEK": 0,
+                  "TILE_SIZE": 1
+                },
+                "workspace_bytes": 28459024
+              },
+              "6ca9bced67380fc98430439cf56a032098b2b835a34a4cdba325dd75324a2a0f": {
+                "baseline": 9,
+                "engine": 18,
+                "knobs": {
+                  "IDX_MODE": 0,
+                  "SPECFILT": 0,
+                  "STAGES": 0,
+                  "TILEK": 0,
+                  "TILE_SIZE": 1
+                },
+                "workspace_bytes": 14192656
+              },
+              "834b68f7d46096f4ffeea5c2f4449e8b45fe55eb0c16f3cbcd216ed667ed7276": {
+                "baseline": 18,
+                "engine": 18,
+                "knobs": {
+                  "IDX_MODE": 0,
+                  "SPECFILT": 0,
+                  "STAGES": 0,
+                  "TILEK": 0,
+                  "TILE_SIZE": 1
+                },
+                "workspace_bytes": 18948112
+              },
+              "8bf76fede7a7d7a9f6cbdbc901a3b65e4e96623b878a5926670f991ff71bf74a": {
+                "baseline": 28,
+                "engine": 28,
+                "knobs": {
+                  "IDX_MODE": 1,
+                  "REDUCTION_MODE": 0,
+                  "SPECFILT": 0,
+                  "SPLIT_K_BUF": -1,
+                  "SPLIT_K_SLC": 18,
+                  "STAGES": 0,
+                  "TILEK": 0,
+                  "TILE_SIZE": 7
+                },
+                "workspace_bytes": 15925711
+              },
+              "9c7936c3215d8aecca8c7c9ad69646900a30acc684abf6619db474a4fa198ea8": {
+                "baseline": 31,
+                "engine": 31,
+                "knobs": {
+                  "REDUCTION_MODE": 0,
+                  "SPECFILT": 0,
+                  "SPLIT_K_BUF": -1,
+                  "SPLIT_K_SLC": 128,
+                  "STAGES": 0,
+                  "TILEK": 1,
+                  "TILE_SIZE": 5
+                },
+                "workspace_bytes": 6489391
+              },
+              "bc85b76ecc4e0d849bc266bd3dc1a3c84a9cc2734a34c3b3a7bd3bc95167c8e6": {
+                "baseline": 30,
+                "engine": 30,
+                "knobs": {
+                  "SPECFILT": 0,
+                  "STAGES": 0,
+                  "TILEK": 0,
+                  "TILE_SIZE": 16
+                },
+                "workspace_bytes": 14192656
+              },
+              "c4e7c4471d996f823bcde15b5013127c0c46ac60dee69c85d8129f1e3fb8eded": {
+                "baseline": 28,
+                "engine": 28,
+                "knobs": {
+                  "IDX_MODE": 1,
+                  "REDUCTION_MODE": 1,
+                  "SPECFILT": 0,
+                  "SPLIT_K_BUF": 33,
+                  "SPLIT_K_SLC": 34,
+                  "STAGES": 0,
+                  "TILEK": 0,
+                  "TILE_SIZE": 17
+                },
+                "workspace_bytes": 39930303
+              },
+              "ce5b44a95392022965e74eba0b9e85131f8696dbb9cb12d440d8692fc9d6dc1d": {
+                "baseline": 28,
+                "engine": 28,
+                "knobs": {
+                  "IDX_MODE": 1,
+                  "REDUCTION_MODE": 1,
+                  "SPECFILT": 0,
+                  "SPLIT_K_BUF": -1,
+                  "SPLIT_K_SLC": 18,
+                  "STAGES": 0,
+                  "TILEK": 0,
+                  "TILE_SIZE": 1
+                },
+                "workspace_bytes": 10322239
+              },
+              "ee1c3d7416955368e3416dd3cfb88869fbf16ab98e21554e063ea92c72d95edb": {
+                "baseline": 28,
+                "engine": 28,
+                "knobs": {
+                  "IDX_MODE": 1,
+                  "REDUCTION_MODE": 1,
+                  "SPECFILT": 0,
+                  "SPLIT_K_BUF": 3,
+                  "SPLIT_K_SLC": 4,
+                  "STAGES": 0,
+                  "TILEK": 0,
+                  "TILE_SIZE": 1
+                },
+                "workspace_bytes": 8913327
+              },
+              "fc6486fc75019431370478591d6921fbc84ecf14f264c384f184030af8b663da": {
+                "baseline": 16,
+                "engine": 16,
+                "knobs": {
+                  "TILE_SIZE": 2
+                },
+                "workspace_bytes": 0
+              }
+            },
+            "prepared": 22,
+            "profiler_calls_by_signature": {
+              "04f7291ac80744eb2982af9193e99cd942c6a8e484dc535f832412791d1d694f": 1,
+              "073144386b9026fb47bfef417fbe265cf282e228188569e6fba53d333e520e0d": 1,
+              "08a0f6ab40297798c745e6f7a47ba56173fad46afa429a1fb93a1de7df4fc5c8": 2,
+              "1eb1c4411a350eae9323f99ba1a55b56e016f189e2f73e070b1184393c92cb26": 2,
+              "24454c0a74ba0dbf37b2d5d56c68ca57a3848a6b9a120503ea3f865d24dce090": 1,
+              "25b6a48684992f69f44d73d064be37a9002aa7f2a71e1fe51ea11a7f62527fbb": 1,
+              "35e7f70d6c211162bd50d2f6fb677b0ee13cb5cd3ac1b0446a0637fa2d20dd8c": 1,
+              "36535794a3e80e62db00d3dcf3006ab1367dd1210caeae28bbdfe1305da642cd": 1,
+              "368df596dbae0731c3c4cbe5c61c525e552f16ad44e7df1914eea068b2bcd370": 1,
+              "52020f1d4a3ce57196eab7a4836f7090dff9c0fbd4dcd4546c14f8a4995c4f2d": 1,
+              "53272e7e9c6019d27ae31eb47c2d861630e2e9e96bdefa510241f085ebe7a195": 1,
+              "6af214869661106ab76a9f6672f6b9dd3df1b683bb4119f5b8b4b2950fbcdc6f": 1,
+              "6b32b28567ebdb3049ee2ccbd81d41a5c6a284bbf296d9560b56b607890940be": 1,
+              "6ca9bced67380fc98430439cf56a032098b2b835a34a4cdba325dd75324a2a0f": 1,
+              "834b68f7d46096f4ffeea5c2f4449e8b45fe55eb0c16f3cbcd216ed667ed7276": 2,
+              "8bf76fede7a7d7a9f6cbdbc901a3b65e4e96623b878a5926670f991ff71bf74a": 1,
+              "9c7936c3215d8aecca8c7c9ad69646900a30acc684abf6619db474a4fa198ea8": 1,
+              "bc85b76ecc4e0d849bc266bd3dc1a3c84a9cc2734a34c3b3a7bd3bc95167c8e6": 1,
+              "c4e7c4471d996f823bcde15b5013127c0c46ac60dee69c85d8129f1e3fb8eded": 2,
+              "ce5b44a95392022965e74eba0b9e85131f8696dbb9cb12d440d8692fc9d6dc1d": 2,
+              "ee1c3d7416955368e3416dd3cfb88869fbf16ab98e21554e063ea92c72d95edb": 1,
+              "fc6486fc75019431370478591d6921fbc84ecf14f264c384f184030af8b663da": 1
+            },
+            "profiler_matches": 22,
+            "setup_seconds": 3.1159406809601933,
+            "unmatched": 37
+          },
+          "seed": 1729,
+          "speedup": 1.0121338869710723,
+          "test_delta": -0.8215188980102539,
+          "total_seconds": 11.303419803036377
+        },
+        {
+          "epoch_seconds": [
+            4.778208782197908,
+            3.460392156848684,
+            3.453823290998116
+          ],
+          "later_epoch_mean_seconds": 3.4571077239234,
+          "later_speedup": 0.9984797006843367,
+          "metric_value": 0.7064527273178101,
+          "policy": "engine-replay",
+          "replay": {
+            "entries": 22,
+            "error_code": 0,
+            "error_line": 0,
+            "errors": [],
+            "executions": 10368,
+            "failures": 0,
+            "matched_graphs": 22,
+            "matches": {
+              "04f7291ac80744eb2982af9193e99cd942c6a8e484dc535f832412791d1d694f": {
+                "baseline": 28,
+                "engine": 28,
+                "knobs": {
+                  "IDX_MODE": 1,
+                  "REDUCTION_MODE": 0,
+                  "SPECFILT": 0,
+                  "SPLIT_K_BUF": 12,
+                  "SPLIT_K_SLC": 13,
+                  "STAGES": 0,
+                  "TILEK": 1,
+                  "TILE_SIZE": 5
+                },
+                "workspace_bytes": 10765399
+              },
+              "073144386b9026fb47bfef417fbe265cf282e228188569e6fba53d333e520e0d": {
+                "baseline": 19,
+                "engine": 19,
+                "knobs": {
+                  "IDX_MODE": 0,
+                  "REDUCTION_MODE": 0,
+                  "SPECFILT": 0,
+                  "SPLIT_K_BUF": -1,
+                  "SPLIT_K_SLC": 128,
+                  "STAGES": 0,
+                  "TILEK": 1,
+                  "TILE_SIZE": 5
+                },
+                "workspace_bytes": 10619311
+              },
+              "08a0f6ab40297798c745e6f7a47ba56173fad46afa429a1fb93a1de7df4fc5c8": {
+                "baseline": 18,
+                "engine": 18,
+                "knobs": {
+                  "IDX_MODE": 0,
+                  "SPECFILT": 0,
+                  "STAGES": 0,
+                  "TILEK": 1,
+                  "TILE_SIZE": 5
+                },
+                "workspace_bytes": 9732112
+              },
+              "1eb1c4411a350eae9323f99ba1a55b56e016f189e2f73e070b1184393c92cb26": {
+                "baseline": 30,
+                "engine": 39,
+                "knobs": {
+                  "STAGES": 0,
+                  "TILEK": 0,
+                  "TILE_SIZE": 7
+                },
+                "workspace_bytes": 9732112
+              },
+              "24454c0a74ba0dbf37b2d5d56c68ca57a3848a6b9a120503ea3f865d24dce090": {
+                "baseline": 14,
+                "engine": 18,
+                "knobs": {
+                  "IDX_MODE": 0,
+                  "SPECFILT": 0,
+                  "STAGES": 0,
+                  "TILEK": 1,
+                  "TILE_SIZE": 5
+                },
+                "workspace_bytes": 4128784
+              },
+              "25b6a48684992f69f44d73d064be37a9002aa7f2a71e1fe51ea11a7f62527fbb": {
+                "baseline": 31,
+                "engine": 31,
+                "knobs": {
+                  "REDUCTION_MODE": 0,
+                  "SPECFILT": 0,
+                  "SPLIT_K_BUF": -1,
+                  "SPLIT_K_SLC": 128,
+                  "STAGES": 0,
+                  "TILEK": 0,
+                  "TILE_SIZE": 7
+                },
+                "workspace_bytes": 10618159
+              },
+              "35e7f70d6c211162bd50d2f6fb677b0ee13cb5cd3ac1b0446a0637fa2d20dd8c": {
+                "baseline": 30,
+                "engine": 30,
+                "knobs": {
+                  "SPECFILT": 0,
+                  "STAGES": 0,
+                  "TILEK": 1,
+                  "TILE_SIZE": 5
+                },
+                "workspace_bytes": 7225360
+              },
+              "36535794a3e80e62db00d3dcf3006ab1367dd1210caeae28bbdfe1305da642cd": {
+                "baseline": 28,
+                "engine": 28,
+                "knobs": {
+                  "IDX_MODE": 1,
+                  "REDUCTION_MODE": 0,
+                  "SPECFILT": 0,
+                  "SPLIT_K_BUF": -1,
+                  "SPLIT_K_SLC": 5,
+                  "STAGES": 0,
+                  "TILEK": 0,
+                  "TILE_SIZE": 1
+                },
+                "workspace_bytes": 8258287
+              },
+              "368df596dbae0731c3c4cbe5c61c525e552f16ad44e7df1914eea068b2bcd370": {
+                "baseline": 14,
+                "engine": 30,
+                "knobs": {
+                  "SPECFILT": 0,
+                  "STAGES": 0,
+                  "TILEK": 0,
+                  "TILE_SIZE": 1
+                },
+                "workspace_bytes": 56659984
+              },
+              "52020f1d4a3ce57196eab7a4836f7090dff9c0fbd4dcd4546c14f8a4995c4f2d": {
+                "baseline": 28,
+                "engine": 28,
+                "knobs": {
+                  "IDX_MODE": 1,
+                  "REDUCTION_MODE": 0,
+                  "SPECFILT": 0,
+                  "SPLIT_K_BUF": -1,
+                  "SPLIT_K_SLC": 3,
+                  "STAGES": 0,
+                  "TILEK": 1,
+                  "TILE_SIZE": 5
+                },
+                "workspace_bytes": 5309167
+              },
+              "53272e7e9c6019d27ae31eb47c2d861630e2e9e96bdefa510241f085ebe7a195": {
+                "baseline": 18,
+                "engine": 18,
+                "knobs": {
+                  "IDX_MODE": 0,
+                  "SPECFILT": 0,
+                  "STAGES": 0,
+                  "TILEK": 1,
+                  "TILE_SIZE": 5
+                },
+                "workspace_bytes": 14745616
+              },
+              "6af214869661106ab76a9f6672f6b9dd3df1b683bb4119f5b8b4b2950fbcdc6f": {
+                "baseline": 9,
+                "engine": 18,
+                "knobs": {
+                  "IDX_MODE": 0,
+                  "SPECFILT": 0,
+                  "STAGES": 0,
+                  "TILEK": 1,
+                  "TILE_SIZE": 5
+                },
+                "workspace_bytes": 14221328
+              },
+              "6b32b28567ebdb3049ee2ccbd81d41a5c6a284bbf296d9560b56b607890940be": {
+                "baseline": 14,
+                "engine": 18,
+                "knobs": {
+                  "IDX_MODE": 0,
+                  "SPECFILT": 0,
+                  "STAGES": 0,
+                  "TILEK": 0,
+                  "TILE_SIZE": 1
+                },
+                "workspace_bytes": 28459024
+              },
+              "6ca9bced67380fc98430439cf56a032098b2b835a34a4cdba325dd75324a2a0f": {
+                "baseline": 9,
+                "engine": 18,
+                "knobs": {
+                  "IDX_MODE": 0,
+                  "SPECFILT": 0,
+                  "STAGES": 0,
+                  "TILEK": 0,
+                  "TILE_SIZE": 1
+                },
+                "workspace_bytes": 14192656
+              },
+              "834b68f7d46096f4ffeea5c2f4449e8b45fe55eb0c16f3cbcd216ed667ed7276": {
+                "baseline": 18,
+                "engine": 18,
+                "knobs": {
+                  "IDX_MODE": 0,
+                  "SPECFILT": 0,
+                  "STAGES": 0,
+                  "TILEK": 0,
+                  "TILE_SIZE": 1
+                },
+                "workspace_bytes": 18948112
+              },
+              "8bf76fede7a7d7a9f6cbdbc901a3b65e4e96623b878a5926670f991ff71bf74a": {
+                "baseline": 28,
+                "engine": 28,
+                "knobs": {
+                  "IDX_MODE": 1,
+                  "REDUCTION_MODE": 0,
+                  "SPECFILT": 0,
+                  "SPLIT_K_BUF": -1,
+                  "SPLIT_K_SLC": 18,
+                  "STAGES": 0,
+                  "TILEK": 0,
+                  "TILE_SIZE": 7
+                },
+                "workspace_bytes": 15925711
+              },
+              "9c7936c3215d8aecca8c7c9ad69646900a30acc684abf6619db474a4fa198ea8": {
+                "baseline": 31,
+                "engine": 31,
+                "knobs": {
+                  "REDUCTION_MODE": 0,
+                  "SPECFILT": 0,
+                  "SPLIT_K_BUF": -1,
+                  "SPLIT_K_SLC": 128,
+                  "STAGES": 0,
+                  "TILEK": 1,
+                  "TILE_SIZE": 5
+                },
+                "workspace_bytes": 6489391
+              },
+              "bc85b76ecc4e0d849bc266bd3dc1a3c84a9cc2734a34c3b3a7bd3bc95167c8e6": {
+                "baseline": 30,
+                "engine": 30,
+                "knobs": {
+                  "SPECFILT": 0,
+                  "STAGES": 0,
+                  "TILEK": 0,
+                  "TILE_SIZE": 16
+                },
+                "workspace_bytes": 14192656
+              },
+              "c4e7c4471d996f823bcde15b5013127c0c46ac60dee69c85d8129f1e3fb8eded": {
+                "baseline": 28,
+                "engine": 28,
+                "knobs": {
+                  "IDX_MODE": 1,
+                  "REDUCTION_MODE": 1,
+                  "SPECFILT": 0,
+                  "SPLIT_K_BUF": 33,
+                  "SPLIT_K_SLC": 34,
+                  "STAGES": 0,
+                  "TILEK": 0,
+                  "TILE_SIZE": 17
+                },
+                "workspace_bytes": 39930303
+              },
+              "ce5b44a95392022965e74eba0b9e85131f8696dbb9cb12d440d8692fc9d6dc1d": {
+                "baseline": 28,
+                "engine": 28,
+                "knobs": {
+                  "IDX_MODE": 1,
+                  "REDUCTION_MODE": 1,
+                  "SPECFILT": 0,
+                  "SPLIT_K_BUF": -1,
+                  "SPLIT_K_SLC": 18,
+                  "STAGES": 0,
+                  "TILEK": 0,
+                  "TILE_SIZE": 1
+                },
+                "workspace_bytes": 10322239
+              },
+              "ee1c3d7416955368e3416dd3cfb88869fbf16ab98e21554e063ea92c72d95edb": {
+                "baseline": 28,
+                "engine": 28,
+                "knobs": {
+                  "IDX_MODE": 1,
+                  "REDUCTION_MODE": 1,
+                  "SPECFILT": 0,
+                  "SPLIT_K_BUF": 3,
+                  "SPLIT_K_SLC": 4,
+                  "STAGES": 0,
+                  "TILEK": 0,
+                  "TILE_SIZE": 1
+                },
+                "workspace_bytes": 8913327
+              },
+              "fc6486fc75019431370478591d6921fbc84ecf14f264c384f184030af8b663da": {
+                "baseline": 16,
+                "engine": 16,
+                "knobs": {
+                  "TILE_SIZE": 2
+                },
+                "workspace_bytes": 0
+              }
+            },
+            "prepared": 22,
+            "profiler_calls_by_signature": {
+              "04f7291ac80744eb2982af9193e99cd942c6a8e484dc535f832412791d1d694f": 1,
+              "073144386b9026fb47bfef417fbe265cf282e228188569e6fba53d333e520e0d": 1,
+              "08a0f6ab40297798c745e6f7a47ba56173fad46afa429a1fb93a1de7df4fc5c8": 2,
+              "1eb1c4411a350eae9323f99ba1a55b56e016f189e2f73e070b1184393c92cb26": 2,
+              "24454c0a74ba0dbf37b2d5d56c68ca57a3848a6b9a120503ea3f865d24dce090": 1,
+              "25b6a48684992f69f44d73d064be37a9002aa7f2a71e1fe51ea11a7f62527fbb": 1,
+              "35e7f70d6c211162bd50d2f6fb677b0ee13cb5cd3ac1b0446a0637fa2d20dd8c": 1,
+              "36535794a3e80e62db00d3dcf3006ab1367dd1210caeae28bbdfe1305da642cd": 1,
+              "368df596dbae0731c3c4cbe5c61c525e552f16ad44e7df1914eea068b2bcd370": 1,
+              "52020f1d4a3ce57196eab7a4836f7090dff9c0fbd4dcd4546c14f8a4995c4f2d": 1,
+              "53272e7e9c6019d27ae31eb47c2d861630e2e9e96bdefa510241f085ebe7a195": 1,
+              "6af214869661106ab76a9f6672f6b9dd3df1b683bb4119f5b8b4b2950fbcdc6f": 1,
+              "6b32b28567ebdb3049ee2ccbd81d41a5c6a284bbf296d9560b56b607890940be": 1,
+              "6ca9bced67380fc98430439cf56a032098b2b835a34a4cdba325dd75324a2a0f": 1,
+              "834b68f7d46096f4ffeea5c2f4449e8b45fe55eb0c16f3cbcd216ed667ed7276": 2,
+              "8bf76fede7a7d7a9f6cbdbc901a3b65e4e96623b878a5926670f991ff71bf74a": 1,
+              "9c7936c3215d8aecca8c7c9ad69646900a30acc684abf6619db474a4fa198ea8": 1,
+              "bc85b76ecc4e0d849bc266bd3dc1a3c84a9cc2734a34c3b3a7bd3bc95167c8e6": 1,
+              "c4e7c4471d996f823bcde15b5013127c0c46ac60dee69c85d8129f1e3fb8eded": 2,
+              "ce5b44a95392022965e74eba0b9e85131f8696dbb9cb12d440d8692fc9d6dc1d": 2,
+              "ee1c3d7416955368e3416dd3cfb88869fbf16ab98e21554e063ea92c72d95edb": 1,
+              "fc6486fc75019431370478591d6921fbc84ecf14f264c384f184030af8b663da": 1
+            },
+            "profiler_matches": 22,
+            "setup_seconds": 3.176550433970988,
+            "unmatched": 37
+          },
+          "seed": 1730,
+          "speedup": 0.9639034558606199,
+          "test_delta": -0.37941932678222656,
+          "total_seconds": 11.692424230044708
+        }
+      ],
+      "speedup": 0.987610731372604
+    }
+  },
+  "metric": "mean_iou",
+  "schema_version": 1,
+  "seeds": [
+    1729,
+    1730
+  ],
+  "stack": {
+    "arch": "x86_64",
+    "cuda": "12.6",
+    "cudnn": 91002,
+    "cudnn_build": "9.10.2.21",
+    "cudnn_compile": [
+      9,
+      10,
+      2
+    ],
+    "cudnn_runtime": [
+      9,
+      10,
+      2
+    ],
+    "device_type": "cuda",
+    "driver": "580.196.07",
+    "driver_api": 13000,
+    "gpu": {
+      "capability": [
+        7,
+        5
+      ],
+      "memory_bytes": 11346575360,
+      "name": "NVIDIA GeForce RTX 2080 Ti"
+    },
+    "platform": "linux",
+    "settings": {
+      "cudnn_allow_tf32": true,
+      "cudnn_benchmark": false,
+      "cudnn_benchmark_limit": 10,
+      "cudnn_depthwise_kernel": "auto",
+      "cudnn_deterministic": false,
+      "cudnn_enabled": true,
+      "cudnn_fp32_precision": "none",
+      "cudnn_v8_disabled": "",
+      "cudnn_v8_lru_limit": "",
+      "cudnn_workspace_limit": "",
+      "deterministic_algorithms": false,
+      "float32_matmul_precision": "highest",
+      "sdpa_cudnn": true,
+      "sdpa_efficient": true,
+      "sdpa_flash": true,
+      "sdpa_math": true
+    },
+    "torch": "2.14.1+cu126"
+  },
+  "test_delta_unit": "percentage points",
+  "timing_scope": "Training includes loading, transfers and any first-use search or plan construction inside the epochs. It excludes process startup, offline tuning, external setup, evaluation and profiling.",
+  "workload": {
+    "batch_size": 32,
+    "batches": [
+      115,
+      115,
+      115
+    ],
+    "cuda_step_timing": true,
+    "dataset": "oxford-pet-trainval:374ff0616ca238d9447415432bbed298740f75e243d34f0eb1c8f273af02e557/oxford-pet-test:95a5b0f5da46309455a3787fd49b792ee842ca646646a2f1eacb91c9957064cc",
+    "device": "cuda:0",
+    "max_vram_fraction": 0.85,
+    "model": "unet",
+    "model_fingerprint": "da369a718deb510a7e5b1a55b54480f413f56a27581a423a17a778869f195daa",
+    "num_classes": 2,
+    "optimizer": {
+      "learning_rate": 0.001,
+      "name": "AdamW",
+      "weight_decay": 0.01
+    },
+    "plugin": null,
+    "precision": "fp16",
+    "shape": [
+      96,
+      96
+    ],
+    "task": "segmentation",
+    "test_samples": 3669,
+    "timing": {
+      "cuda_step_timing": true,
+      "includes_evaluation_or_profiling": false,
+      "includes_loader_and_transfer": true,
+      "preprocessing_scope": "built-in resizing and tokenization occur before training",
+      "scope": "synchronized end-to-end training epoch",
+      "warmup_batches": 0
+    },
+    "train_samples": [
+      3680,
+      3680,
+      3680
+    ],
+    "workers": 2
+  }
+}

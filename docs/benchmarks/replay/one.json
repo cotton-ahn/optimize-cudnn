@@ -1,0 +1,233 @@
+{
+  "results": [
+    {
+      "baseline": {
+        "engineId": 54,
+        "knobChoices": {
+          "CUDNN_KNOB_TYPE_LDGA": 0,
+          "CUDNN_KNOB_TYPE_LDGC": 3,
+          "CUDNN_KNOB_TYPE_REDUCTION_MODE": 0,
+          "CUDNN_KNOB_TYPE_SPLIT_K_BUF": 1,
+          "CUDNN_KNOB_TYPE_SPLIT_K_SLC": 2,
+          "CUDNN_KNOB_TYPE_STAGES": 0,
+          "CUDNN_KNOB_TYPE_TILEK": 1,
+          "CUDNN_KNOB_TYPE_TILE_SIZE": 11
+        },
+        "smVersion": 750
+      },
+      "baseline_ms": 0.16793599724769592,
+      "graph": {
+        "finalizeMode": "CONV_BWD_FILTER",
+        "nodes": [
+          {
+            "X": "120",
+            "alpha": 1.0,
+            "beta": 0.0,
+            "dW": "119",
+            "dY": "121",
+            "dilation": [
+              1,
+              1
+            ],
+            "mathPrec": "CUDNN_DATA_FLOAT",
+            "mode": "CUDNN_CROSS_CORRELATION",
+            "operation": "CUDNN_BACKEND_OPERATION_CONVOLUTION_BACKWARD_FILTER_DESCRIPTOR",
+            "pad": [
+              0,
+              0
+            ],
+            "stride": [
+              1,
+              1
+            ]
+          }
+        ],
+        "tensors": [
+          {
+            "dataType": "CUDNN_DATA_HALF",
+            "dim": [
+              88,
+              24,
+              1,
+              1
+            ],
+            "isByValue": false,
+            "isVirtual": false,
+            "name": "119",
+            "ptrAlignment": 32,
+            "reordering": "CUDNN_TENSOR_REORDERING_NONE",
+            "stride": [
+              24,
+              1,
+              1,
+              1
+            ],
+            "vectCount": 1,
+            "vectDim": -1
+          },
+          {
+            "dataType": "CUDNN_DATA_HALF",
+            "dim": [
+              128,
+              24,
+              8,
+              8
+            ],
+            "isByValue": false,
+            "isVirtual": false,
+            "name": "120",
+            "ptrAlignment": 32,
+            "reordering": "CUDNN_TENSOR_REORDERING_NONE",
+            "stride": [
+              1536,
+              64,
+              8,
+              1
+            ],
+            "vectCount": 1,
+            "vectDim": -1
+          },
+          {
+            "dataType": "CUDNN_DATA_HALF",
+            "dim": [
+              128,
+              88,
+              8,
+              8
+            ],
+            "isByValue": false,
+            "isVirtual": false,
+            "name": "121",
+            "ptrAlignment": 32,
+            "reordering": "CUDNN_TENSOR_REORDERING_NONE",
+            "stride": [
+              5632,
+              64,
+              8,
+              1
+            ],
+            "vectCount": 1,
+            "vectDim": -1
+          }
+        ]
+      },
+      "recipe": {
+        "engine_id": 28,
+        "frontend": "1.35.1",
+        "knobs": {
+          "IDX_MODE": 1,
+          "REDUCTION_MODE": 0,
+          "SPECFILT": 0,
+          "SPLIT_K_BUF": 11,
+          "SPLIT_K_SLC": 12,
+          "STAGES": 0,
+          "TILEK": 1,
+          "TILE_SIZE": 8
+        },
+        "median_ms": 0.03569599986076355,
+        "name": "eng28_k2=8_k12=11_k13=1_k14=0_k15=0_k17=12_k18=1_k23=0",
+        "schema_version": 1,
+        "signature": "0b64ce9a8e1a9d6fb892173034322672c3966e57a87148d4ff0af30360a5385f",
+        "stack": {
+          "arch": "x86_64",
+          "cuda": "12.6",
+          "cudnn": 91002,
+          "cudnn_build": "9.10.2.21",
+          "cudnn_compile": [
+            9,
+            10,
+            2
+          ],
+          "cudnn_runtime": [
+            9,
+            10,
+            2
+          ],
+          "device_type": "cuda",
+          "driver": "580.196.07",
+          "driver_api": 13000,
+          "gpu": {
+            "capability": [
+              7,
+              5
+            ],
+            "memory_bytes": 11346575360,
+            "name": "NVIDIA GeForce RTX 2080 Ti"
+          },
+          "platform": "linux",
+          "settings": {
+            "cudnn_allow_tf32": true,
+            "cudnn_benchmark": false,
+            "cudnn_benchmark_limit": 10,
+            "cudnn_depthwise_kernel": "auto",
+            "cudnn_deterministic": false,
+            "cudnn_enabled": true,
+            "cudnn_fp32_precision": "none",
+            "cudnn_v8_disabled": "",
+            "cudnn_v8_lru_limit": "",
+            "cudnn_workspace_limit": "",
+            "deterministic_algorithms": false,
+            "float32_matmul_precision": "highest",
+            "sdpa_cudnn": true,
+            "sdpa_efficient": true,
+            "sdpa_flash": true,
+            "sdpa_math": true
+          },
+          "torch": "2.14.1+cu126"
+        },
+        "workspace_bytes": 2015503
+      },
+      "signature": "0b64ce9a8e1a9d6fb892173034322672c3966e57a87148d4ff0af30360a5385f",
+      "speedup": 4.704616705029977,
+      "status": "selected"
+    }
+  ],
+  "schema_version": 1,
+  "stack": {
+    "arch": "x86_64",
+    "cuda": "12.6",
+    "cudnn": 91002,
+    "cudnn_build": "9.10.2.21",
+    "cudnn_compile": [
+      9,
+      10,
+      2
+    ],
+    "cudnn_runtime": [
+      9,
+      10,
+      2
+    ],
+    "device_type": "cuda",
+    "driver": "580.196.07",
+    "driver_api": 13000,
+    "gpu": {
+      "capability": [
+        7,
+        5
+      ],
+      "memory_bytes": 11346575360,
+      "name": "NVIDIA GeForce RTX 2080 Ti"
+    },
+    "platform": "linux",
+    "settings": {
+      "cudnn_allow_tf32": true,
+      "cudnn_benchmark": false,
+      "cudnn_benchmark_limit": 10,
+      "cudnn_depthwise_kernel": "auto",
+      "cudnn_deterministic": false,
+      "cudnn_enabled": true,
+      "cudnn_fp32_precision": "none",
+      "cudnn_v8_disabled": "",
+      "cudnn_v8_lru_limit": "",
+      "cudnn_workspace_limit": "",
+      "deterministic_algorithms": false,
+      "float32_matmul_precision": "highest",
+      "sdpa_cudnn": true,
+      "sdpa_efficient": true,
+      "sdpa_flash": true,
+      "sdpa_math": true
+    },
+    "torch": "2.14.1+cu126"
+  }
+}

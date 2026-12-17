@@ -28,6 +28,13 @@ def _headers():
     return list(dict.fromkeys(p.resolve() for p in dirs if p.is_dir()))
 
 
+def preload_overlay():
+    """Load the requested local matrix build before PyTorch resolves its dependencies."""
+    root = os.environ.get("OPTIMIZE_CUDNN_RUNTIME_ROOT")
+    if root and "torch" not in sys.modules:
+        ctypes.CDLL(str(Path(root).resolve() / "libcudnn.so.9"), mode=ctypes.RTLD_LOCAL)
+
+
 def load():
     """Build in a private temporary directory. No writes to CUDA, torch or the OS."""
     global _library
@@ -64,6 +71,7 @@ def load():
                 "For CUDA 12 install nvidia-cuda-nvcc-cu12. " + build.stderr[-1200:]
             )
         lib = ctypes.CDLL(str(binary), mode=ctypes.RTLD_GLOBAL)
+    preload_overlay()
     lib.oc_count.restype = ctypes.c_longlong
     lib.oc_plan.restype = ctypes.c_char_p
     lib.oc_plan.argtypes = [ctypes.c_int]

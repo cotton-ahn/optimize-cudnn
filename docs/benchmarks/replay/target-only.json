@@ -1,0 +1,398 @@
+{
+  "config": {
+    "batch_size": 128,
+    "cache_dir": null,
+    "cuda_step_timing": false,
+    "data_dir": "data",
+    "device": "cuda:0",
+    "download": false,
+    "engine_trace": true,
+    "epochs": 1,
+    "eval_limit": 512,
+    "max_vram_fraction": 0.85,
+    "model": "mobilenet_v3_small",
+    "plugin": null,
+    "policy": "engine-replay",
+    "precision": "fp16",
+    "profile": true,
+    "seed": 1729,
+    "shape": [
+      32,
+      32
+    ],
+    "trace_dir": null,
+    "train_limit": 1024,
+    "trials": 1,
+    "workers": 2
+  },
+  "kernels": [
+    {
+      "calls": 1,
+      "cudnn": true,
+      "device_us": 18.175999999999476,
+      "input_dtypes": [
+        "c10::Half",
+        "c10::Half",
+        "c10::Half",
+        "ScalarList",
+        "ScalarList",
+        "ScalarList",
+        "ScalarList",
+        "Scalar",
+        "ScalarList",
+        "Scalar",
+        "ScalarList"
+      ],
+      "input_shapes": [
+        [
+          128,
+          88,
+          8,
+          8
+        ],
+        [
+          128,
+          24,
+          8,
+          8
+        ],
+        [
+          88,
+          24,
+          1,
+          1
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "input_strides": [
+        [
+          5632,
+          64,
+          8,
+          1
+        ],
+        [
+          1536,
+          64,
+          8,
+          1
+        ],
+        [
+          24,
+          1,
+          1,
+          1
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "layer": "features.3.block.0.0",
+      "name": "sm75_xmma_wgrad_implicit_gemm_indexed_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize64x32x64_stage1_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn",
+      "operator": "aten::convolution_backward",
+      "phase": "backward"
+    },
+    {
+      "calls": 1,
+      "cudnn": false,
+      "device_us": 17.343999999997322,
+      "input_dtypes": [
+        "c10::Half",
+        "c10::Half",
+        "c10::Half",
+        "ScalarList",
+        "ScalarList",
+        "ScalarList",
+        "ScalarList",
+        "Scalar",
+        "ScalarList",
+        "Scalar",
+        "ScalarList"
+      ],
+      "input_shapes": [
+        [
+          128,
+          88,
+          8,
+          8
+        ],
+        [
+          128,
+          24,
+          8,
+          8
+        ],
+        [
+          88,
+          24,
+          1,
+          1
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "input_strides": [
+        [
+          5632,
+          64,
+          8,
+          1
+        ],
+        [
+          1536,
+          64,
+          8,
+          1
+        ],
+        [
+          24,
+          1,
+          1,
+          1
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "layer": "features.3.block.0.0",
+      "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_32x1_nt",
+      "operator": "aten::convolution_backward",
+      "phase": "backward"
+    },
+    {
+      "calls": 2,
+      "cudnn": true,
+      "device_us": 9.69600000000355,
+      "input_dtypes": [
+        "c10::Half",
+        "c10::Half",
+        "c10::Half",
+        "ScalarList",
+        "ScalarList",
+        "ScalarList",
+        "ScalarList",
+        "Scalar",
+        "ScalarList",
+        "Scalar",
+        "ScalarList"
+      ],
+      "input_shapes": [
+        [
+          128,
+          88,
+          8,
+          8
+        ],
+        [
+          128,
+          24,
+          8,
+          8
+        ],
+        [
+          88,
+          24,
+          1,
+          1
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "input_strides": [
+        [
+          5632,
+          64,
+          8,
+          1
+        ],
+        [
+          1536,
+          64,
+          8,
+          1
+        ],
+        [
+          24,
+          1,
+          1,
+          1
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "layer": "features.3.block.0.0",
+      "name": "void cudnn::engines_precompiled::nchwToNhwcKernel<__half, __half, float, false, true, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, __half const*, __half*)",
+      "operator": "aten::convolution_backward",
+      "phase": "backward"
+    },
+    {
+      "calls": 1,
+      "cudnn": false,
+      "device_us": 3.7120000000068103,
+      "input_dtypes": [
+        "float",
+        "c10::Half",
+        "Scalar"
+      ],
+      "input_shapes": [
+        [
+          88,
+          24,
+          1,
+          1
+        ],
+        [
+          88,
+          24,
+          1,
+          1
+        ],
+        []
+      ],
+      "input_strides": [
+        [
+          24,
+          1,
+          1,
+          1
+        ],
+        [
+          24,
+          1,
+          1,
+          1
+        ],
+        []
+      ],
+      "layer": "features.3.block.0.0",
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+      "operator": "aten::copy_",
+      "phase": "backward"
+    },
+    {
+      "calls": 1,
+      "cudnn": false,
+      "device_us": 3.040000000000873,
+      "input_dtypes": [
+        "c10::Half",
+        "c10::Half",
+        "Scalar"
+      ],
+      "input_shapes": [
+        [
+          128,
+          24,
+          8,
+          8
+        ],
+        [
+          128,
+          24,
+          8,
+          8
+        ],
+        []
+      ],
+      "input_strides": [
+        [
+          1536,
+          64,
+          8,
+          1
+        ],
+        [
+          1536,
+          64,
+          8,
+          1
+        ],
+        []
+      ],
+      "layer": "features.3.block.0.0",
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>)",
+      "operator": "aten::add_",
+      "phase": "backward"
+    }
+  ],
+  "replay": {
+    "entries": 1,
+    "error_code": 0,
+    "error_line": 0,
+    "errors": [],
+    "executions": 9,
+    "failures": 0,
+    "matches": {
+      "0b64ce9a8e1a9d6fb892173034322672c3966e57a87148d4ff0af30360a5385f": {
+        "baseline": 54,
+        "engine": 28,
+        "knobs": {
+          "IDX_MODE": 1,
+          "REDUCTION_MODE": 0,
+          "SPECFILT": 0,
+          "SPLIT_K_BUF": 11,
+          "SPLIT_K_SLC": 12,
+          "STAGES": 0,
+          "TILEK": 1,
+          "TILE_SIZE": 8
+        },
+        "workspace_bytes": 2015503
+      }
+    },
+    "prepared": 1,
+    "setup_seconds": 2.946002593031153,
+    "unmatched": 97
+  },
+  "settings": {
+    "cudnn_allow_tf32": true,
+    "cudnn_benchmark": false,
+    "cudnn_benchmark_limit": 10,
+    "cudnn_depthwise_kernel": "auto",
+    "cudnn_deterministic": false,
+    "cudnn_enabled": true,
+    "cudnn_fp32_precision": "none",
+    "cudnn_v8_disabled": "",
+    "cudnn_v8_lru_limit": "",
+    "cudnn_workspace_limit": "",
+    "deterministic_algorithms": false,
+    "float32_matmul_precision": "highest",
+    "sdpa_cudnn": true,
+    "sdpa_efficient": true,
+    "sdpa_flash": true,
+    "sdpa_math": true
+  }
+}

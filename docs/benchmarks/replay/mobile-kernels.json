@@ -1,0 +1,859 @@
+{
+  "new-after-1729": {
+    "plan": {
+      "engineId": 62,
+      "knobChoices": {
+        "CUDNN_KNOB_TYPE_WORKSPACE": 0
+      },
+      "smVersion": 750
+    },
+    "layer_backward_us": 42.88000000000466,
+    "epoch_s": [
+      14.462568199029192,
+      15.99615022703074,
+      13.818500970955938
+    ],
+    "accuracy": 0.2638,
+    "startup_s": null,
+    "replay_calls": 0,
+    "kernels": [
+      {
+        "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_32x1_nt",
+        "device_us": 16.927999999999884,
+        "calls": 1
+      },
+      {
+        "name": "turing_s1688gemm_fp16_128x128_ldg8_stages_32x1_tn",
+        "device_us": 14.144000000000233,
+        "calls": 1
+      },
+      {
+        "name": "void cudnn::cnn::reduce_wgrad_nchw_helper<float, __half>(void*, void const*, float, int, int)",
+        "device_us": 4.864000000001397,
+        "calls": 1
+      },
+      {
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "device_us": 3.872000000003027,
+        "calls": 1
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>)",
+        "device_us": 3.0720000000001164,
+        "calls": 1
+      }
+    ]
+  },
+  "new-after-1730": {
+    "plan": {
+      "engineId": 62,
+      "knobChoices": {
+        "CUDNN_KNOB_TYPE_WORKSPACE": 0
+      },
+      "smVersion": 750
+    },
+    "layer_backward_us": 43.64800000000105,
+    "epoch_s": [
+      17.386521556880325,
+      18.189561927923933,
+      18.663016088074073
+    ],
+    "accuracy": 0.2729,
+    "startup_s": null,
+    "replay_calls": 0,
+    "kernels": [
+      {
+        "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_32x1_nt",
+        "device_us": 17.37600000000384,
+        "calls": 1
+      },
+      {
+        "name": "turing_s1688gemm_fp16_128x128_ldg8_stages_32x1_tn",
+        "device_us": 14.464000000007218,
+        "calls": 1
+      },
+      {
+        "name": "void cudnn::cnn::reduce_wgrad_nchw_helper<float, __half>(void*, void const*, float, int, int)",
+        "device_us": 4.831999999994878,
+        "calls": 1
+      },
+      {
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "device_us": 3.903999999994994,
+        "calls": 1
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>)",
+        "device_us": 3.0720000000001164,
+        "calls": 1
+      }
+    ]
+  },
+  "new-base-1729": {
+    "plan": {
+      "engineId": 62,
+      "knobChoices": {
+        "CUDNN_KNOB_TYPE_WORKSPACE": 0
+      },
+      "smVersion": 750
+    },
+    "layer_backward_us": 43.16799999999057,
+    "epoch_s": [
+      17.03893928602338,
+      15.846287980908528,
+      15.820524164941162
+    ],
+    "accuracy": 0.2638,
+    "startup_s": 0.9392661619931459,
+    "replay_calls": 0,
+    "kernels": [
+      {
+        "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_32x1_nt",
+        "device_us": 17.152000000001863,
+        "calls": 1
+      },
+      {
+        "name": "turing_s1688gemm_fp16_128x128_ldg8_stages_32x1_tn",
+        "device_us": 14.20799999999872,
+        "calls": 1
+      },
+      {
+        "name": "void cudnn::cnn::reduce_wgrad_nchw_helper<float, __half>(void*, void const*, float, int, int)",
+        "device_us": 4.864000000001397,
+        "calls": 1
+      },
+      {
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "device_us": 3.871999999988475,
+        "calls": 1
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>)",
+        "device_us": 3.0720000000001164,
+        "calls": 1
+      }
+    ]
+  },
+  "new-base-1730": {
+    "plan": {
+      "engineId": 62,
+      "knobChoices": {
+        "CUDNN_KNOB_TYPE_WORKSPACE": 0
+      },
+      "smVersion": 750
+    },
+    "layer_backward_us": 43.23199999998906,
+    "epoch_s": [
+      17.025507991900668,
+      15.890385834965855,
+      16.28450727206655
+    ],
+    "accuracy": 0.2729,
+    "startup_s": 1.025628519942984,
+    "replay_calls": 0,
+    "kernels": [
+      {
+        "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_32x1_nt",
+        "device_us": 17.119999999995343,
+        "calls": 1
+      },
+      {
+        "name": "turing_s1688gemm_fp16_128x128_ldg8_stages_32x1_tn",
+        "device_us": 14.239999999990687,
+        "calls": 1
+      },
+      {
+        "name": "void cudnn::cnn::reduce_wgrad_nchw_helper<float, __half>(void*, void const*, float, int, int)",
+        "device_us": 4.864000000001397,
+        "calls": 1
+      },
+      {
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "device_us": 3.9680000000080327,
+        "calls": 1
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>)",
+        "device_us": 3.039999999993597,
+        "calls": 1
+      }
+    ]
+  },
+  "new-db-1729": {
+    "plan": {
+      "engineId": 62,
+      "knobChoices": {
+        "CUDNN_KNOB_TYPE_WORKSPACE": 0
+      },
+      "smVersion": 750
+    },
+    "layer_backward_us": 43.58199999999488,
+    "epoch_s": [
+      17.85809395206161,
+      15.548408925067633,
+      15.943655922077596
+    ],
+    "accuracy": 0.2538,
+    "startup_s": 3.0955059081315994,
+    "replay_calls": 115146,
+    "kernels": [
+      {
+        "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_32x1_nt",
+        "device_us": 17.47099999999773,
+        "calls": 1
+      },
+      {
+        "name": "turing_s1688gemm_fp16_128x128_ldg8_stages_32x1_tn",
+        "device_us": 14.400000000001455,
+        "calls": 1
+      },
+      {
+        "name": "void cudnn::cnn::reduce_wgrad_nchw_helper<float, __half>(void*, void const*, float, int, int)",
+        "device_us": 4.864000000001397,
+        "calls": 1
+      },
+      {
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "device_us": 3.7119999999995343,
+        "calls": 1
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>)",
+        "device_us": 3.1349999999947613,
+        "calls": 1
+      }
+    ]
+  },
+  "new-final-1729": {
+    "plan": {
+      "engineId": 62,
+      "knobChoices": {
+        "CUDNN_KNOB_TYPE_WORKSPACE": 0
+      },
+      "smVersion": 750
+    },
+    "layer_backward_us": 43.51899999999296,
+    "epoch_s": [
+      13.285168702946976,
+      7.9158477378077805,
+      9.37353237811476
+    ],
+    "accuracy": 0.2538,
+    "startup_s": 3.246370904846117,
+    "replay_calls": 115146,
+    "kernels": [
+      {
+        "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_32x1_nt",
+        "device_us": 17.278999999994994,
+        "calls": 1
+      },
+      {
+        "name": "turing_s1688gemm_fp16_128x128_ldg8_stages_32x1_tn",
+        "device_us": 14.559999999997672,
+        "calls": 1
+      },
+      {
+        "name": "void cudnn::cnn::reduce_wgrad_nchw_helper<float, __half>(void*, void const*, float, int, int)",
+        "device_us": 4.832000000002154,
+        "calls": 1
+      },
+      {
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "device_us": 3.7439999999987776,
+        "calls": 1
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>)",
+        "device_us": 3.1039999999993597,
+        "calls": 1
+      }
+    ]
+  },
+  "new-final-1730": {
+    "plan": {
+      "engineId": 62,
+      "knobChoices": {
+        "CUDNN_KNOB_TYPE_WORKSPACE": 0
+      },
+      "smVersion": 750
+    },
+    "layer_backward_us": 37.88699999999517,
+    "epoch_s": [
+      16.987412665970623,
+      13.514631724916399,
+      9.378101586131379
+    ],
+    "accuracy": 0.2706,
+    "startup_s": 3.228593719890341,
+    "replay_calls": 115146,
+    "kernels": [
+      {
+        "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_32x1_nt",
+        "device_us": 14.911999999996624,
+        "calls": 1
+      },
+      {
+        "name": "turing_s1688gemm_fp16_128x128_ldg8_stages_32x1_tn",
+        "device_us": 12.638999999995576,
+        "calls": 1
+      },
+      {
+        "name": "void cudnn::cnn::reduce_wgrad_nchw_helper<float, __half>(void*, void const*, float, int, int)",
+        "device_us": 4.192000000002736,
+        "calls": 1
+      },
+      {
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "device_us": 3.232000000003609,
+        "calls": 1
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>)",
+        "device_us": 2.911999999996624,
+        "calls": 1
+      }
+    ]
+  },
+  "new-search-1729": {
+    "plan": {
+      "engineId": 62,
+      "knobChoices": {
+        "CUDNN_KNOB_TYPE_WORKSPACE": 1
+      },
+      "smVersion": 750
+    },
+    "layer_backward_us": 43.487000000008265,
+    "epoch_s": [
+      22.470949570881203,
+      15.742230542004108,
+      15.500163510907441
+    ],
+    "accuracy": 0.2601,
+    "startup_s": 1.019033799879253,
+    "replay_calls": 0,
+    "kernels": [
+      {
+        "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_32x1_nt",
+        "device_us": 17.312000000005355,
+        "calls": 1
+      },
+      {
+        "name": "turing_s1688gemm_fp16_128x128_ldg8_stages_32x1_tn",
+        "device_us": 14.494999999995343,
+        "calls": 1
+      },
+      {
+        "name": "void cudnn::cnn::reduce_wgrad_nchw_helper<float, __half>(void*, void const*, float, int, int)",
+        "device_us": 4.767999999996391,
+        "calls": 1
+      },
+      {
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "device_us": 3.8400000000110595,
+        "calls": 1
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>)",
+        "device_us": 3.0720000000001164,
+        "calls": 1
+      }
+    ]
+  },
+  "new-search-1730": {
+    "plan": {
+      "engineId": 62,
+      "knobChoices": {
+        "CUDNN_KNOB_TYPE_WORKSPACE": 1
+      },
+      "smVersion": 750
+    },
+    "layer_backward_us": 43.03900000000431,
+    "epoch_s": [
+      21.78878405620344,
+      15.777342870132998,
+      15.708117984002456
+    ],
+    "accuracy": 0.282,
+    "startup_s": 1.0126642810646445,
+    "replay_calls": 0,
+    "kernels": [
+      {
+        "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_32x1_nt",
+        "device_us": 17.152000000001863,
+        "calls": 1
+      },
+      {
+        "name": "turing_s1688gemm_fp16_128x128_ldg8_stages_32x1_tn",
+        "device_us": 14.304000000003725,
+        "calls": 1
+      },
+      {
+        "name": "void cudnn::cnn::reduce_wgrad_nchw_helper<float, __half>(void*, void const*, float, int, int)",
+        "device_us": 4.767999999996391,
+        "calls": 1
+      },
+      {
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "device_us": 3.8070000000006985,
+        "calls": 1
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>)",
+        "device_us": 3.00800000000163,
+        "calls": 1
+      }
+    ]
+  },
+  "old-base-1729": {
+    "plan": {
+      "engineId": 54,
+      "knobChoices": {
+        "CUDNN_KNOB_TYPE_LDGA": 0,
+        "CUDNN_KNOB_TYPE_LDGC": 3,
+        "CUDNN_KNOB_TYPE_REDUCTION_MODE": 0,
+        "CUDNN_KNOB_TYPE_SPLIT_K_BUF": 1,
+        "CUDNN_KNOB_TYPE_SPLIT_K_SLC": 2,
+        "CUDNN_KNOB_TYPE_STAGES": 0,
+        "CUDNN_KNOB_TYPE_TILEK": 1,
+        "CUDNN_KNOB_TYPE_TILE_SIZE": 11
+      },
+      "smVersion": 750
+    },
+    "layer_backward_us": 156.41399999999703,
+    "epoch_s": [
+      13.298428064910695,
+      14.139674155041575,
+      12.286048624897376
+    ],
+    "accuracy": 0.2711,
+    "startup_s": 0.9545618211850524,
+    "replay_calls": 0,
+    "kernels": [
+      {
+        "name": "sm75_xmma_wgrad_implicit_gemm_indexed_wo_smem_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize32x16x64_stage1_warpsize2x1x1_g1_tensor16x8x8_aligna2_alignc4_execute_kernel__5x_cudnn",
+        "device_us": 128.09399999999732,
+        "calls": 1
+      },
+      {
+        "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_32x1_nt",
+        "device_us": 14.495999999999185,
+        "calls": 1
+      },
+      {
+        "name": "void cudnn::engines_precompiled::nchwToNhwcKernel<__half, __half, float, false, true, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, __half const*, __half*)",
+        "device_us": 8.288000000000466,
+        "calls": 2
+      },
+      {
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "device_us": 2.9759999999951106,
+        "calls": 1
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>)",
+        "device_us": 2.5600000000049477,
+        "calls": 1
+      }
+    ]
+  },
+  "old-base-1730": {
+    "plan": {
+      "engineId": 54,
+      "knobChoices": {
+        "CUDNN_KNOB_TYPE_LDGA": 0,
+        "CUDNN_KNOB_TYPE_LDGC": 3,
+        "CUDNN_KNOB_TYPE_REDUCTION_MODE": 0,
+        "CUDNN_KNOB_TYPE_SPLIT_K_BUF": 1,
+        "CUDNN_KNOB_TYPE_SPLIT_K_SLC": 2,
+        "CUDNN_KNOB_TYPE_STAGES": 0,
+        "CUDNN_KNOB_TYPE_TILEK": 1,
+        "CUDNN_KNOB_TYPE_TILE_SIZE": 11
+      },
+      "smVersion": 750
+    },
+    "layer_backward_us": 188.28500000001804,
+    "epoch_s": [
+      17.931487208930776,
+      15.237641199026257,
+      15.992265243083239
+    ],
+    "accuracy": 0.2737,
+    "startup_s": 1.005474653095007,
+    "replay_calls": 0,
+    "kernels": [
+      {
+        "name": "sm75_xmma_wgrad_implicit_gemm_indexed_wo_smem_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize32x16x64_stage1_warpsize2x1x1_g1_tensor16x8x8_aligna2_alignc4_execute_kernel__5x_cudnn",
+        "device_us": 154.94199999999546,
+        "calls": 1
+      },
+      {
+        "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_32x1_nt",
+        "device_us": 17.312000000005355,
+        "calls": 1
+      },
+      {
+        "name": "void cudnn::engines_precompiled::nchwToNhwcKernel<__half, __half, float, false, true, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, __half const*, __half*)",
+        "device_us": 9.63200000001234,
+        "calls": 2
+      },
+      {
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "device_us": 3.6160000000090804,
+        "calls": 1
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>)",
+        "device_us": 2.782999999995809,
+        "calls": 1
+      }
+    ]
+  },
+  "old-db-1729": {
+    "plan": {
+      "engineId": 62,
+      "knobChoices": {
+        "CUDNN_KNOB_TYPE_WORKSPACE": 0
+      },
+      "smVersion": 750
+    },
+    "layer_backward_us": 42.270999999993364,
+    "epoch_s": [
+      18.744569774949923,
+      11.050965172005817,
+      8.79275976284407
+    ],
+    "accuracy": 0.2655,
+    "startup_s": 3.2118252818472683,
+    "replay_calls": 99064,
+    "kernels": [
+      {
+        "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_32x1_nt",
+        "device_us": 15.038999999997031,
+        "calls": 1
+      },
+      {
+        "name": "turing_s1688gemm_fp16_128x128_ldg8_stages_32x1_tn",
+        "device_us": 12.544000000001688,
+        "calls": 1
+      },
+      {
+        "name": "void cudnn::cnn::reduce_wgrad_nchw_helper<float, __half>(void*, void const*, float, int, int)",
+        "device_us": 8.0,
+        "calls": 1
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>)",
+        "device_us": 3.455999999998312,
+        "calls": 1
+      },
+      {
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "device_us": 3.231999999996333,
+        "calls": 1
+      }
+    ]
+  },
+  "old-final-1729": {
+    "plan": {
+      "engineId": 62,
+      "knobChoices": {
+        "CUDNN_KNOB_TYPE_WORKSPACE": 0
+      },
+      "smVersion": 750
+    },
+    "layer_backward_us": 48.2239999999947,
+    "epoch_s": [
+      16.492618402000517,
+      15.573195477947593,
+      15.823425370035693
+    ],
+    "accuracy": 0.2655,
+    "startup_s": 3.085772697115317,
+    "replay_calls": 99064,
+    "kernels": [
+      {
+        "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_32x1_nt",
+        "device_us": 17.24699999999575,
+        "calls": 1
+      },
+      {
+        "name": "turing_s1688gemm_fp16_128x128_ldg8_stages_32x1_tn",
+        "device_us": 14.591999999996915,
+        "calls": 1
+      },
+      {
+        "name": "void cudnn::cnn::reduce_wgrad_nchw_helper<float, __half>(void*, void const*, float, int, int)",
+        "device_us": 9.088000000003376,
+        "calls": 1
+      },
+      {
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "device_us": 3.7119999999995343,
+        "calls": 1
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>)",
+        "device_us": 3.584999999999127,
+        "calls": 1
+      }
+    ]
+  },
+  "old-final-1730": {
+    "plan": {
+      "engineId": 62,
+      "knobChoices": {
+        "CUDNN_KNOB_TYPE_WORKSPACE": 0
+      },
+      "smVersion": 750
+    },
+    "layer_backward_us": 49.53599999999278,
+    "epoch_s": [
+      14.734295829897746,
+      14.20152861205861,
+      16.53134792507626
+    ],
+    "accuracy": 0.2761,
+    "startup_s": 3.2991060679778457,
+    "replay_calls": 99064,
+    "kernels": [
+      {
+        "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_32x1_nt",
+        "device_us": 18.047999999995227,
+        "calls": 1
+      },
+      {
+        "name": "turing_s1688gemm_fp16_128x128_ldg8_stages_32x1_tn",
+        "device_us": 14.848000000005413,
+        "calls": 1
+      },
+      {
+        "name": "void cudnn::cnn::reduce_wgrad_nchw_helper<float, __half>(void*, void const*, float, int, int)",
+        "device_us": 9.151999999994587,
+        "calls": 1
+      },
+      {
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "device_us": 3.775999999998021,
+        "calls": 1
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>)",
+        "device_us": 3.7119999999995343,
+        "calls": 1
+      }
+    ]
+  },
+  "old-one-1729": {
+    "plan": {
+      "engineId": 28,
+      "knobChoices": {
+        "CUDNN_KNOB_TYPE_IDX_MODE": 1,
+        "CUDNN_KNOB_TYPE_REDUCTION_MODE": 0,
+        "CUDNN_KNOB_TYPE_SPECFILT": 0,
+        "CUDNN_KNOB_TYPE_SPLIT_K_BUF": 11,
+        "CUDNN_KNOB_TYPE_SPLIT_K_SLC": 12,
+        "CUDNN_KNOB_TYPE_STAGES": 0,
+        "CUDNN_KNOB_TYPE_TILEK": 1,
+        "CUDNN_KNOB_TYPE_TILE_SIZE": 8
+      },
+      "smVersion": 750
+    },
+    "layer_backward_us": 51.93499999998312,
+    "epoch_s": [
+      18.293791776057333,
+      16.047747462056577,
+      15.846166679868475
+    ],
+    "accuracy": 0.2776,
+    "startup_s": 3.3004559678956866,
+    "replay_calls": 1171,
+    "kernels": [
+      {
+        "name": "sm75_xmma_wgrad_implicit_gemm_indexed_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize64x32x64_stage1_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn",
+        "device_us": 18.111999999993714,
+        "calls": 1
+      },
+      {
+        "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_32x1_nt",
+        "device_us": 17.214999999996508,
+        "calls": 1
+      },
+      {
+        "name": "void cudnn::engines_precompiled::nchwToNhwcKernel<__half, __half, float, false, true, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, __half const*, __half*)",
+        "device_us": 9.631999999997788,
+        "calls": 2
+      },
+      {
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "device_us": 3.6480000000010477,
+        "calls": 1
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>)",
+        "device_us": 3.327999999994063,
+        "calls": 1
+      }
+    ]
+  },
+  "old-one-1730": {
+    "plan": {
+      "engineId": 28,
+      "knobChoices": {
+        "CUDNN_KNOB_TYPE_IDX_MODE": 1,
+        "CUDNN_KNOB_TYPE_REDUCTION_MODE": 0,
+        "CUDNN_KNOB_TYPE_SPECFILT": 0,
+        "CUDNN_KNOB_TYPE_SPLIT_K_BUF": 11,
+        "CUDNN_KNOB_TYPE_SPLIT_K_SLC": 12,
+        "CUDNN_KNOB_TYPE_STAGES": 0,
+        "CUDNN_KNOB_TYPE_TILEK": 1,
+        "CUDNN_KNOB_TYPE_TILE_SIZE": 8
+      },
+      "smVersion": 750
+    },
+    "layer_backward_us": 51.999000000003434,
+    "epoch_s": [
+      18.310020513134077,
+      15.243399328086525,
+      14.597994398092851
+    ],
+    "accuracy": 0.2684,
+    "startup_s": 3.455395618919283,
+    "replay_calls": 1171,
+    "kernels": [
+      {
+        "name": "sm75_xmma_wgrad_implicit_gemm_indexed_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize64x32x64_stage1_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn",
+        "device_us": 18.11200000000099,
+        "calls": 1
+      },
+      {
+        "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_32x1_nt",
+        "device_us": 17.311000000001513,
+        "calls": 1
+      },
+      {
+        "name": "void cudnn::engines_precompiled::nchwToNhwcKernel<__half, __half, float, false, true, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, __half const*, __half*)",
+        "device_us": 9.632000000005064,
+        "calls": 2
+      },
+      {
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "device_us": 3.6480000000010477,
+        "calls": 1
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>)",
+        "device_us": 3.2959999999948195,
+        "calls": 1
+      }
+    ]
+  },
+  "old-search-1729": {
+    "plan": {
+      "engineId": 28,
+      "knobChoices": {
+        "CUDNN_KNOB_TYPE_IDX_MODE": 1,
+        "CUDNN_KNOB_TYPE_REDUCTION_MODE": 0,
+        "CUDNN_KNOB_TYPE_SPECFILT": 0,
+        "CUDNN_KNOB_TYPE_SPLIT_K_BUF": 11,
+        "CUDNN_KNOB_TYPE_SPLIT_K_SLC": 12,
+        "CUDNN_KNOB_TYPE_STAGES": 0,
+        "CUDNN_KNOB_TYPE_TILEK": 1,
+        "CUDNN_KNOB_TYPE_TILE_SIZE": 8
+      },
+      "smVersion": 750
+    },
+    "layer_backward_us": 51.48699999997916,
+    "epoch_s": [
+      34.894545855000615,
+      15.738130460958928,
+      15.781207293039188
+    ],
+    "accuracy": 0.2563,
+    "startup_s": 0.9717427510768175,
+    "replay_calls": 0,
+    "kernels": [
+      {
+        "name": "sm75_xmma_wgrad_implicit_gemm_indexed_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize64x32x64_stage1_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn",
+        "device_us": 17.98399999999674,
+        "calls": 1
+      },
+      {
+        "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_32x1_nt",
+        "device_us": 17.311999999990803,
+        "calls": 1
+      },
+      {
+        "name": "void cudnn::engines_precompiled::nchwToNhwcKernel<__half, __half, float, false, true, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, __half const*, __half*)",
+        "device_us": 9.663000000000466,
+        "calls": 2
+      },
+      {
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "device_us": 3.583999999988009,
+        "calls": 1
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>)",
+        "device_us": 2.944000000003143,
+        "calls": 1
+      }
+    ]
+  },
+  "old-search-1730": {
+    "plan": {
+      "engineId": 28,
+      "knobChoices": {
+        "CUDNN_KNOB_TYPE_IDX_MODE": 1,
+        "CUDNN_KNOB_TYPE_REDUCTION_MODE": 0,
+        "CUDNN_KNOB_TYPE_SPECFILT": 0,
+        "CUDNN_KNOB_TYPE_SPLIT_K_BUF": 11,
+        "CUDNN_KNOB_TYPE_SPLIT_K_SLC": 12,
+        "CUDNN_KNOB_TYPE_STAGES": 0,
+        "CUDNN_KNOB_TYPE_TILEK": 1,
+        "CUDNN_KNOB_TYPE_TILE_SIZE": 8
+      },
+      "smVersion": 750
+    },
+    "layer_backward_us": 50.943000000028405,
+    "epoch_s": [
+      35.54940129001625,
+      16.10438724583946,
+      16.284711668035015
+    ],
+    "accuracy": 0.2804,
+    "startup_s": 0.9956565769389272,
+    "replay_calls": 0,
+    "kernels": [
+      {
+        "name": "sm75_xmma_wgrad_implicit_gemm_indexed_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize64x32x64_stage1_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn",
+        "device_us": 17.95100000000093,
+        "calls": 1
+      },
+      {
+        "name": "void cudnn::engines_precompiled::nchwToNhwcKernel<__half, __half, float, false, true, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, __half const*, __half*)",
+        "device_us": 15.488000000012107,
+        "calls": 3
+      },
+      {
+        "name": "sm75_xmma_dgrad_implicit_gemm_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize128x32x32_stage1_warpsize4x1x1_g1_tensor16x8x8_execute_kernel__5x_cudnn",
+        "device_us": 8.320000000006985,
+        "calls": 1
+      },
+      {
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "device_us": 3.456000000005588,
+        "calls": 1
+      },
+      {
+        "name": "void cudnn::engines_precompiled::nhwcToNchwKernel<__half, __half, float, true, false, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nhwc2nchw_params_t<float>, __half const*, __half*)",
+        "device_us": 3.135999999998603,
+        "calls": 1
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>)",
+        "device_us": 2.592000000004191,
+        "calls": 1
+      }
+    ]
+  }
+}

@@ -4,6 +4,14 @@ Measure and apply PyTorch training policies on the GPU you actually use. The fir
 
 **[한국어 사용법](docs/ko.md) · [RTX 2080 Ti measurements](docs/benchmarks/README.md) · [Example workload](examples/custom_model.py)**
 
+## Per-operation engine replay
+
+[Capture, tune and replay actual cuDNN engines](docs/engines.md) in stock PyTorch convolution training on Linux. Collect proposals across builds, measure them offline on the target GPU, then run a fresh process with a local database. The script can use any model with a matching operation. See the [two-build measurements](docs/benchmarks/replay/README.md).
+
+```bash
+optimize-cudnn engine-run --engine-db runs/engines.json --stats runs/usage.json -- train.py
+```
+
 ## Install
 
 Use an existing environment with CUDA-enabled PyTorch and its matching torchvision. The base package keeps your PyTorch installation. The benchmark extra supplies the model and dataset dependencies. The source release is available from GitHub.
@@ -120,6 +128,6 @@ This example takes a recorded single-op convolution (forward, data gradient or f
 
 For custom operations with a cuDNN Frontend graph, install `.[frontend]`. Construct the graph and a tensor variant pack with scratch outputs. Call `autotune_plan(graph, pack, references, signature=...)` from `optimize_cudnn.frontend` with trustworthy reference tensors for every output. It checks outputs and times supported candidates within the workspace cap. Persist the returned `PlanRecipe.to_dict()`, build a fresh graph and use `with prepare_plan(graph, pack, recipe, signature=...) as execute: execute(pack)`. The signature must identify the operation, shapes, strides, dtype, and graph parameters. To evaluate engine settings from an older runtime, pass `engine_configs=[(old_recipe.engine_id, old_recipe.knobs)]` to a fresh tuning run. The current runtime must accept the configuration and pass numerical checks on the supplied references. Build each forward and gradient graph explicitly when integrating a custom PyTorch op.
 
-Stock PyTorch layers are controlled via the measured workload policy. Explicit recipes run in a caller's own graph. A runtime can replay engines only if its installed cuDNN supports their graph and configuration. [NVIDIA Frontend plan API](https://docs.nvidia.com/deeplearning/cudnn/latest/utilities/python_graph_and_execution_backends.html)
+The low-level Frontend example runs on a caller-owned graph. Use the separate engine replay workflow above for stock PyTorch layers. A runtime can replay engines only if its installed cuDNN supports their graph and configuration. [NVIDIA Frontend plan API](https://docs.nvidia.com/deeplearning/cudnn/latest/utilities/python_graph_and_execution_backends.html)
 
 See [WORKLOG.md](WORKLOG.md) for implementation decisions and the runs performed on the RTX 2080 Ti server.

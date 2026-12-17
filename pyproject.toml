@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "optimize-cudnn"
-version = "0.2.0"
+version = "0.3.0"
 description = "Benchmark and apply measured PyTorch/cuDNN policies on NVIDIA GPUs"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -25,4 +25,4 @@ optimize-cudnn = "optimize_cudnn.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-optimize_cudnn = ["*.cpp"]
+optimize_cudnn = ["*.cpp", "*.h"]
