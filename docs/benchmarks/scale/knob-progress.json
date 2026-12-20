@@ -1,0 +1,453 @@
+{
+  "attempted": 54839,
+  "build": "9.29.0.40",
+  "by_domain_size": [
+    {
+      "attempted": 1557,
+      "complete_domains": 1557,
+      "domains": 1557,
+      "measured": 774,
+      "size": 1,
+      "statuses": {
+        "ok": 774,
+        "unsupported": 771,
+        "workspace_limit": 12
+      },
+      "total": 1557,
+      "visited": 1557
+    },
+    {
+      "attempted": 256,
+      "complete_domains": 128,
+      "domains": 128,
+      "measured": 5,
+      "size": 2,
+      "statuses": {
+        "capture_unsupported": 5,
+        "ok": 5,
+        "unsupported": 246
+      },
+      "total": 256,
+      "visited": 256
+    },
+    {
+      "attempted": 3618,
+      "complete_domains": 1206,
+      "domains": 1206,
+      "measured": 1904,
+      "size": 3,
+      "statuses": {
+        "ok": 1896,
+        "ok|workspace_limit": 8,
+        "quality_failed": 3,
+        "unsupported": 1590,
+        "workspace_limit": 121
+      },
+      "total": 3618,
+      "visited": 3618
+    },
+    {
+      "attempted": 1370,
+      "complete_domains": 274,
+      "domains": 274,
+      "measured": 1118,
+      "size": 5,
+      "statuses": {
+        "ok": 1118,
+        "unsupported": 252
+      },
+      "total": 1370,
+      "visited": 1370
+    },
+    {
+      "attempted": 768,
+      "complete_domains": 128,
+      "domains": 128,
+      "measured": 384,
+      "size": 6,
+      "statuses": {
+        "capture_unsupported": 384,
+        "ok": 384
+      },
+      "total": 768,
+      "visited": 768
+    },
+    {
+      "attempted": 2048,
+      "complete_domains": 256,
+      "domains": 256,
+      "measured": 1024,
+      "size": 8,
+      "statuses": {
+        "capture_unsupported": 1024,
+        "ok": 1024
+      },
+      "total": 2048,
+      "visited": 2048
+    },
+    {
+      "attempted": 4110,
+      "complete_domains": 411,
+      "domains": 411,
+      "measured": 2055,
+      "size": 10,
+      "statuses": {
+        "capture_unsupported": 2020,
+        "ok": 2055,
+        "unsupported": 35
+      },
+      "total": 4110,
+      "visited": 4110
+    },
+    {
+      "attempted": 4932,
+      "complete_domains": 274,
+      "domains": 274,
+      "measured": 2126,
+      "size": 18,
+      "statuses": {
+        "capture_unsupported": 2159,
+        "capture_unsupported|quality_failed": 6,
+        "ok": 2121,
+        "ok|quality_failed": 5,
+        "quality_failed": 551,
+        "unsupported": 90
+      },
+      "total": 4932,
+      "visited": 4932
+    },
+    {
+      "attempted": 265,
+      "complete_domains": 0,
+      "domains": 265,
+      "measured": 28,
+      "size": 128,
+      "statuses": {
+        "ok": 28,
+        "unsupported": 237
+      },
+      "total": 33920,
+      "visited": 0
+    },
+    {
+      "attempted": 960,
+      "complete_domains": 0,
+      "domains": 411,
+      "measured": 549,
+      "size": 144,
+      "statuses": {
+        "ok": 549,
+        "unsupported": 411
+      },
+      "total": 59184,
+      "visited": 0
+    },
+    {
+      "attempted": 2243,
+      "complete_domains": 0,
+      "domains": 384,
+      "measured": 2101,
+      "size": 768,
+      "statuses": {
+        "ok": 2101,
+        "unsupported": 142
+      },
+      "total": 294912,
+      "visited": 0
+    },
+    {
+      "attempted": 83,
+      "complete_domains": 0,
+      "domains": 83,
+      "measured": 0,
+      "size": 1080,
+      "statuses": {
+        "unsupported": 83
+      },
+      "total": 89640,
+      "visited": 0
+    },
+    {
+      "attempted": 1265,
+      "complete_domains": 0,
+      "domains": 253,
+      "measured": 1057,
+      "size": 4608,
+      "statuses": {
+        "ok": 1057,
+        "unsupported": 208
+      },
+      "total": 1165824,
+      "visited": 0
+    },
+    {
+      "attempted": 4491,
+      "complete_domains": 0,
+      "domains": 543,
+      "measured": 4028,
+      "size": 9216,
+      "statuses": {
+        "ok": 4028,
+        "quality_failed": 45,
+        "unsupported": 418
+      },
+      "total": 5004288,
+      "visited": 0
+    },
+    {
+      "attempted": 4449,
+      "complete_domains": 0,
+      "domains": 1282,
+      "measured": 3167,
+      "size": 11520,
+      "statuses": {
+        "ok": 3167,
+        "unsupported": 1282
+      },
+      "total": 14768640,
+      "visited": 0
+    },
+    {
+      "attempted": 66,
+      "complete_domains": 0,
+      "domains": 10,
+      "measured": 61,
+      "size": 14336,
+      "statuses": {
+        "ok": 61,
+        "unsupported": 5
+      },
+      "total": 143360,
+      "visited": 0
+    },
+    {
+      "attempted": 5082,
+      "complete_domains": 0,
+      "domains": 517,
+      "measured": 3688,
+      "size": 19200,
+      "statuses": {
+        "ok": 3688,
+        "quality_failed": 5,
+        "unsupported": 1389
+      },
+      "total": 9926400,
+      "visited": 0
+    },
+    {
+      "attempted": 1306,
+      "complete_domains": 0,
+      "domains": 504,
+      "measured": 738,
+      "size": 23040,
+      "statuses": {
+        "ok": 738,
+        "unsupported": 568
+      },
+      "total": 11612160,
+      "visited": 0
+    },
+    {
+      "attempted": 2523,
+      "complete_domains": 0,
+      "domains": 548,
+      "measured": 1526,
+      "size": 294912,
+      "statuses": {
+        "ok": 1526,
+        "quality_failed": 77,
+        "unsupported": 920
+      },
+      "total": 161611776,
+      "visited": 0
+    },
+    {
+      "attempted": 3,
+      "complete_domains": 0,
+      "domains": 1,
+      "measured": 1,
+      "size": 4194304,
+      "statuses": {
+        "ok": 1,
+        "quality_failed": 1,
+        "replay_failed": 1
+      },
+      "total": 4194304,
+      "visited": 0
+    },
+    {
+      "attempted": 1442,
+      "complete_domains": 0,
+      "domains": 354,
+      "measured": 1088,
+      "size": 23592960,
+      "statuses": {
+        "ok": 1088,
+        "unsupported": 354
+      },
+      "total": 8351907840,
+      "visited": 0
+    },
+    {
+      "attempted": 125,
+      "complete_domains": 0,
+      "domains": 74,
+      "measured": 56,
+      "size": 29360128,
+      "statuses": {
+        "ok": 56,
+        "unsupported": 69
+      },
+      "total": 2172649472,
+      "visited": 0
+    },
+    {
+      "attempted": 503,
+      "complete_domains": 0,
+      "domains": 384,
+      "measured": 365,
+      "size": 3221225472,
+      "statuses": {
+        "ok": 365,
+        "unsupported": 138
+      },
+      "total": 1236950581248,
+      "visited": 0
+    },
+    {
+      "attempted": 373,
+      "complete_domains": 0,
+      "domains": 253,
+      "measured": 243,
+      "size": 38654705664,
+      "statuses": {
+        "ok": 243,
+        "unsupported": 130
+      },
+      "total": 9779640532992,
+      "visited": 0
+    },
+    {
+      "attempted": 6909,
+      "complete_domains": 0,
+      "domains": 543,
+      "measured": 6239,
+      "size": 77309411328,
+      "statuses": {
+        "ok": 6239,
+        "unsupported": 670
+      },
+      "total": 41979010351104,
+      "visited": 0
+    },
+    {
+      "attempted": 4092,
+      "complete_domains": 0,
+      "domains": 255,
+      "measured": 1573,
+      "size": 161061273600,
+      "statuses": {
+        "ok": 1573,
+        "unsupported": 2519
+      },
+      "total": 41070624768000,
+      "visited": 0
+    }
+  ],
+  "complete": false,
+  "complete_domains": 4234,
+  "domains": 10898,
+  "duplicate_rows": 9588,
+  "graphs_with_domains": 402,
+  "graphs_with_state": 402,
+  "max_domain_size": 256,
+  "measured": 35898,
+  "rows_outside_domains": 9140,
+  "scope_attempted": 19884,
+  "scope_complete": false,
+  "scope_complete_domains": 4234,
+  "scope_domains": 4910,
+  "scope_measured": 9967,
+  "scope_statuses": {
+    "capture_unsupported": 5592,
+    "capture_unsupported|quality_failed": 6,
+    "ok": 9954,
+    "ok|quality_failed": 5,
+    "ok|workspace_limit": 8,
+    "quality_failed": 554,
+    "unsupported": 3632,
+    "workspace_limit": 133
+  },
+  "scope_total": 111763,
+  "scope_visited": 18659,
+  "states": 10,
+  "statuses": {
+    "capture_unsupported": 5592,
+    "capture_unsupported|quality_failed": 6,
+    "ok": 35885,
+    "ok|quality_failed": 5,
+    "ok|workspace_limit": 8,
+    "quality_failed": 682,
+    "replay_failed": 1,
+    "unsupported": 12527,
+    "workspace_limit": 133
+  },
+  "target": {
+    "frontend": "1.35.1",
+    "max_vram_fraction": 0.85,
+    "repeats": 24,
+    "schema_version": 1,
+    "stack": {
+      "arch": "x86_64",
+      "cuda": "12.6",
+      "cudnn": 92900,
+      "cudnn_build": "9.29.0.40",
+      "cudnn_compile": [
+        9,
+        10,
+        2
+      ],
+      "cudnn_runtime": [
+        9,
+        29,
+        0
+      ],
+      "device_type": "cuda",
+      "driver": "580.196.07",
+      "driver_api": 13000,
+      "gpu": {
+        "capability": [
+          7,
+          5
+        ],
+        "memory_bytes": 11346575360,
+        "name": "NVIDIA GeForce RTX 2080 Ti"
+      },
+      "platform": "linux",
+      "settings": {
+        "cudnn_allow_tf32": true,
+        "cudnn_benchmark": false,
+        "cudnn_benchmark_limit": 10,
+        "cudnn_depthwise_kernel": "auto",
+        "cudnn_deterministic": false,
+        "cudnn_enabled": true,
+        "cudnn_fp32_precision": "none",
+        "cudnn_v8_disabled": "",
+        "cudnn_v8_lru_limit": "",
+        "cudnn_workspace_limit": "",
+        "deterministic_algorithms": false,
+        "float32_matmul_precision": "highest",
+        "sdpa_cudnn": true,
+        "sdpa_efficient": true,
+        "sdpa_flash": true,
+        "sdpa_math": true
+      },
+      "torch": "2.14.1+cu126"
+    },
+    "timing_method": "cuda_graph_batch_v1",
+    "workspace_mib": 1024
+  },
+  "timing_rows": 73567,
+  "total": 94076959713723,
+  "visited": 18659
+}

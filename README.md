@@ -4,6 +4,11 @@ Measure and apply PyTorch training policies on the GPU you actually use. The fir
 
 **[한국어 사용법](docs/ko.md) · [RTX 2080 Ti measurements](docs/benchmarks/README.md) · [Example workload](examples/custom_model.py)**
 
+The [expanded survey](docs/benchmarks/scale/README.md) covers 402 unique operation graphs and 41,842
+distinct proposals from 46 cuDNN builds. [Plan larger inputs and multi-start searches](docs/campaign.md)
+or [compare attention and recurrent execution paths](docs/sequence.md) from the repository root.
+`python -m examples.campaign scale --saved` prints a plan without starting GPU jobs.
+
 ## Per-operation engine replay
 
 To choose replacements by **whole-model training time**, try [sequential beam search](docs/tree.md)

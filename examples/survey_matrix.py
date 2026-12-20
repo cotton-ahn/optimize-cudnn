@@ -36,10 +36,14 @@ def _unique(pairs):
     return entries
 
 
-def _runtimes(path):
+def _runtimes(path, *, only=None):
     entries = json.loads(path.read_text(), object_pairs_hook=_unique)
     if not isinstance(entries, dict) or not entries:
         raise ValueError("Expected a nonempty cuDNN build to environment map")
+    if only is not None:
+        if only not in entries:
+            raise ValueError(f"Missing target runtime {only}")
+        entries = {only: entries[only]}
     result = []
     for build, spec in entries.items():
         if (not re.fullmatch(r"9(?:\.[0-9]+){2,3}", build) or not isinstance(spec, dict)

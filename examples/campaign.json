@@ -1,0 +1,41 @@
+{
+  "scale": [
+    ["mobile32", "mobilenet_v3_small", "32x32", 128],
+    ["mobile96", "mobilenet_v3_small", "96x96", 128],
+    ["res32", "resnet18", "32x32", 64],
+    ["res64", "resnet18", "64x64", 64],
+    ["res96", "resnet18", "96x96", 64],
+    ["res34", "resnet34", "64x64", 64, "examples.custom_model:build"],
+    ["squeeze", "squeezenet1_1", "96x96", 64, "examples.transfer_models:squeezenet"],
+    ["vit128", "vit_tiny", "128x128", 32],
+    ["unet96", "unet", "96x96", 32],
+    ["unet160", "unet", "160x160", 32]
+  ],
+  "large": [
+    ["res18-96-b8", "resnet18", "96x96", 8],
+    ["res18-224-b8", "resnet18", "224x224", 8],
+    ["res18-320-b8", "resnet18", "320x320", 8],
+    ["res34-224-b8", "resnet34", "224x224", 8, "examples.custom_model:build"],
+    ["res50-224-b32", "resnet50", "224x224", 32, "examples.large_images:resnet50"],
+    ["res50-320-b32", "resnet50", "320x320", 32, "examples.large_images:resnet50"],
+    ["mobile-96-b32", "mobilenet_v3_small", "96x96", 32],
+    ["mobile-224-b32", "mobilenet_v3_small", "224x224", 32],
+    ["mobile-320-b32", "mobilenet_v3_small", "320x320", 32],
+    ["squeeze-224-b32", "squeezenet1_1", "224x224", 32, "examples.transfer_models:squeezenet"],
+    ["vit-224-b4", "vit_tiny", "224x224", 4],
+    ["vit-384-b4", "vit_tiny", "384x384", 4],
+    ["unet-160-b4", "unet", "160x160", 4],
+    ["unet-256-b4", "unet", "256x256", 4],
+    ["unet-512-b4", "unet", "512x512", 4]
+  ],
+  "sequence": [
+    ["vit-224-b4", "vit_tiny", "224x224", 4],
+    ["vit-384-b4", "vit_tiny", "384x384", 4],
+    ["gpt-128-b8", "gpt_small", "128", 8],
+    ["gpt-256-b8", "gpt_small", "256", 8],
+    ["gpt-512-b8", "gpt_small", "512", 8],
+    ["lstm-128-b8", "lstm_small", "128", 8],
+    ["lstm-256-b8", "lstm_small", "256", 8],
+    ["lstm-512-b8", "lstm_small", "512", 8]
+  ]
+}

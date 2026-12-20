@@ -124,6 +124,13 @@ State reuse is automatic. The key includes the target GPU and software stack, Fr
 
 Pass `--probe-engines` to `survey-tune` to also try the first combination in every recorded engine range on the target build. Already measured combinations are skipped. Some first combinations are unsupported. This pass only samples each engine. Add `--exhaustive` to continue through the remaining combinations.
 
+With `--exhaustive --max-domain-size 256`, the sweep covers **all** combinations of each
+graph and engine whose Cartesian product contains at most 256 points. Larger domains remain
+in the full denominator. The option leaves the historical proposal pass and any first-point
+probes unchanged. Raise or remove the limit to continue with the same timing state.
+`summary.cartesian.scope_complete` refers to the selected size range. Only `complete` covers
+all queryable target domains. See the [offline progress audit](campaign.md) for an example.
+
 To see changes between consecutive releases and the builds and modes that returned each selected setting, run `survey-report` with the survey index and the exported winners. The counts for first-choice changes and membership changes are separate. A comparison skips gaps or partial captures.
 
 ```bash

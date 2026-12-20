@@ -2,6 +2,7 @@ import argparse
 from contextlib import closing, redirect_stderr, redirect_stdout
 from io import StringIO
 import json
+import math
 from pathlib import Path
 import sqlite3
 import tempfile
@@ -35,7 +36,7 @@ class SurveyTuneTests(unittest.TestCase):
         with closing(sqlite3.connect(self.source)) as db:
             db.executescript("""
                 CREATE TABLE proposals(signature,engine_id,knobs);
-                CREATE TABLE domains(signature,build,engine_id,domains);
+                CREATE TABLE domains(signature,build,engine_id,domains,size);
             """)
         self.parser = argparse.ArgumentParser()
         survey.register(self.parser.add_subparsers())
@@ -61,6 +62,20 @@ class SurveyTuneTests(unittest.TestCase):
 
     def insert(self, table, values):
         with closing(sqlite3.connect(self.source)) as db, db:
+            if table == "domains":
+                # Match the survey-index inventory, including unsupported global IDs.
+                db.execute("CREATE TABLE IF NOT EXISTS coverage("
+                           "build,signature,status,errors,engine_count, PRIMARY KEY(build,signature))")
+                for sig, build, engine, domains in values:
+                    size = math.prod(1 + (hi - lo) // step for _, lo, hi, step in json.loads(domains))
+                    db.execute("INSERT INTO domains VALUES(?,?,?,?,?)", (sig, build, engine, domains, str(size)))
+                    available = {e for e, in db.execute("SELECT engine_id FROM domains WHERE build=? AND signature=?",
+                                                       (build, sig))}
+                    count = max(available) + 1
+                    errors = {f"engine_{i}": "CUDNN_STATUS_NOT_SUPPORTED" for i in range(count) if i not in available}
+                    db.execute("INSERT OR REPLACE INTO coverage VALUES(?,?,?,?,?)",
+                               (build, sig, "ok", json.dumps(errors), count))
+                return
             marks = ",".join("?" for _ in values[0])
             db.executemany(f"INSERT INTO {table} VALUES({marks})", values)
 
@@ -151,6 +166,7 @@ class SurveyTuneTests(unittest.TestCase):
         self.run_local("--exhaustive", tune=AssertionError("retimed"))
 
     def test_probe_covers_unlisted_engines_and_reuses_history(self):
+        self.base.write_text(json.dumps([self.x]))
         self.insert("proposals", [(self.sig, 1, "{}")])
         self.insert("domains", [(self.sig, "9.29", 1, "[]"), (self.sig, "9.29", 2, '[["K",3,5,1]]')])
         result = self.run_local("--probe-engines")
@@ -184,6 +200,7 @@ class SurveyTuneTests(unittest.TestCase):
         self.assertEqual(len(self.calls), 17)
 
     def test_switch_to_packing_keeps_partial_positions_and_cached_trials(self):
+        self.base.write_text(json.dumps([self.x]))
         self.insert("domains", [(self.sig, "9.29", 1, '[["K",1,4,1]]'),
                                 (self.sig, "9.29", 2, '[["K",1,5,1]]')])
         self.run_local("--exhaustive", "--chunk-size", "2", "--max-chunks", "1")
@@ -203,6 +220,7 @@ class SurveyTuneTests(unittest.TestCase):
         self.run_local("--exhaustive", "--pack-small", tune=AssertionError("retimed"))
 
     def test_multi_domain_checkpoint_is_atomic_on_insert_failure(self):
+        self.base.write_text(json.dumps([self.x]))
         self.insert("domains", [(self.sig, "9.29", 1, "[]"), (self.sig, "9.29", 2, "[]")])
         self.run_local()  # initialize state
         with closing(sqlite3.connect(self.state)) as db, db:
@@ -215,6 +233,7 @@ class SurveyTuneTests(unittest.TestCase):
             self.assertEqual(db.execute("SELECT count(*) FROM timings WHERE source='cartesian'").fetchone(), (0,))
 
     def test_crash_does_not_advance_position_or_lose_prior_chunks(self):
+        self.base.write_text(json.dumps([self.x]))
         self.insert("domains", [(self.sig, "9.29", 1, '[["K",1,4,1]]')])
         opts = ("--exhaustive", "--chunk-size", "2")
         self.run_local(*opts, "--max-chunks", "1")
@@ -225,6 +244,7 @@ class SurveyTuneTests(unittest.TestCase):
         self.assertTrue(final["summary"]["cartesian"]["complete"])
 
     def test_history_export_precedes_unlimited_cartesian_work(self):
+        self.base.write_text(json.dumps([self.x]))
         self.insert("proposals", [(self.sig, 1, "{}")])
         self.insert("domains", [(self.sig, "9.29", 2, "[]")])
 
@@ -239,6 +259,52 @@ class SurveyTuneTests(unittest.TestCase):
         self.assertFalse(result["summary"]["cartesian"]["complete"])
         self.assertEqual(result["summary"]["cartesian"]["graphs_with_domains"], 1)
         self.assertEqual(result["results"][0]["recipe"]["engine_id"], 1)
+
+    def test_domain_limit_counts_full_inventory_keeps_history_and_resumes_without_retiming(self):
+        self.insert("domains", [(self.sig, "9.29", 1, '[]'), (self.sig, "9.29", 2, '[["K",1,3,1]]'),
+                                (self.other, "9.29", 3, '[["K",1,5,1]]')])
+        self.insert("proposals", [(self.other, 3, '{"K":4}')])
+        opts = ("--exhaustive", "--pack-small", "--chunk-size", "2")
+        c = self.run_local(*opts, "--max-domain-size", "3")["summary"]["cartesian"]
+        self.assertEqual((c["total"], c["visited"], c["domains"], c["complete_domains"]), (9, 4, 3, 2))
+        self.assertEqual((c["scope_total"], c["scope_visited"], c["scope_domains"]), (4, 4, 2))
+        self.assertFalse(c["complete"])
+        self.assertTrue(c["scope_complete"])
+        self.assertEqual(self.calls[0], (self.other, 3, {"K": 4}))
+        self.assertEqual(len(self.calls), 5)
+        c = self.run_local(*opts, "--max-domain-size", "5", "--max-chunks", "1")["summary"]["cartesian"]
+        self.assertEqual((c["visited"], c["scope_visited"], c["new"]), (6, 6, 2))
+        self.assertFalse(c["scope_complete"])
+        c = self.run_local(*opts, "--max-domain-size", "1", tune=AssertionError("retimed"))["summary"]["cartesian"]
+        self.assertEqual((c["visited"], c["scope_visited"]), (6, 1))
+        self.assertTrue(c["scope_complete"])
+        self.assertFalse(c["complete"])
+        c = self.run_local(*opts)["summary"]["cartesian"]
+        self.assertEqual((c["total"], c["visited"], c["new"]), (9, 9, 2))
+        self.assertTrue(c["complete"])
+        self.assertEqual(len(self.calls), 9)
+
+    def test_missing_or_corrupt_domain_inventory_blocks_even_small_sweep(self):
+        self.insert("domains", [(self.sig, "9.29", 1, '[]')])
+        with self.assertRaisesRegex(ValueError, "Missing or incomplete"):
+            self.run_local("--exhaustive")
+        self.insert("domains", [(self.other, "9.29", 5, '[["K",1,5,1]]')])
+        with closing(sqlite3.connect(self.source)) as db, db:
+            db.execute("UPDATE domains SET size='1' WHERE engine_id=5")
+        with self.assertRaisesRegex(ValueError, "Invalid knob domain"):
+            self.run_local("--exhaustive", "--max-domain-size", "1")
+        with closing(sqlite3.connect(self.source)) as db, db:
+            db.execute("DELETE FROM domains WHERE engine_id=5")
+        with self.assertRaisesRegex(ValueError, "Incomplete engine domains"):
+            self.run_local("--exhaustive", "--max-domain-size", "1")
+        self.assertFalse(self.calls)
+
+    def test_domain_limit_is_explicit_and_positive(self):
+        opts = ["survey-tune", "--database", "a", "--baseline", "b", "--output", "c", "--max-domain-size"]
+        with self.assertRaises(SystemExit), redirect_stderr(StringIO()):
+            self.parser.parse_args([*opts, "0"])
+        with self.assertRaisesRegex(ValueError, "requires --exhaustive"):
+            survey._run(self.parser.parse_args([*opts, "50"]))
 
     def test_failed_replay_never_exported_or_retimed(self):
         self.insert("proposals", [(self.sig, 1, "{}")])

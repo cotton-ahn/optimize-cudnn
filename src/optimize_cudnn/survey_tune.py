@@ -19,6 +19,14 @@ from .profiles import write_json
 from .runtime import get_stack, stack_key
 
 
+def _validate_attempt(status, median_ms):
+    if status not in {"ok", "unsupported", "capture_unsupported", "workspace_limit", "workspace_oom",
+                      "quality_failed", "replay_failed"}:
+        raise ValueError(f"Unrecognized timing outcome {status!r}")
+    if status == "ok" and (type(median_ms) not in (int, float) or not math.isfinite(median_ms) or median_ms <= 0):
+        raise ValueError("Invalid measured time")
+
+
 def register(commands):
     from .cli import _positive
 
@@ -42,6 +50,9 @@ def register(commands):
     cmd.add_argument("--probe-engines", action="store_true",
                      help="Try the first setting of every target engine domain, including unlisted engines")
     cmd.add_argument("--exhaustive", action="store_true", help="Then visit every recorded target knob combination")
+    cmd.add_argument("--max-domain-size", type=_positive, metavar="N",
+                     help="With --exhaustive, sweep whole domains of at most N settings. Larger domains "
+                          "remain in the reported total. Increase or omit N to continue the same --state.")
     cmd.add_argument("--pack-small", action="store_true",
                      help="Batch small Cartesian domains of the same graph under one paired measurement")
     cmd.add_argument("--max-chunks", type=int, help="Pause after this many Cartesian chunks. Does not limit history.")
@@ -83,6 +94,37 @@ def _point(axes, position):
     return result
 
 
+def _domain_tasks(survey, signatures, build):
+    """Verify the inventory before counting a sweep, including excluded large domains."""
+    tasks = []
+    for signature in signatures:
+        coverage = survey.execute("SELECT status,engine_count,errors FROM coverage WHERE build=? AND signature=?",
+                                  (build, signature)).fetchone()
+        if not coverage or coverage[0] != "ok" or type(coverage[1]) is not int or coverage[1] < 1:
+            raise ValueError(f"Missing or incomplete knob inventory for {build} {signature}")
+        errors = json.loads(coverage[2])
+        # Some global engine IDs are unavailable for this particular graph.
+        # All other missing domains must block even a size-limited sweep.
+        engines = set()
+        for engine, raw, recorded in survey.execute(
+                "SELECT engine_id,domains,size FROM domains WHERE signature=? AND build=?", (signature, build)):
+            axes = _axes(json.loads(raw))
+            size = math.prod(axis[-1] for axis in axes)
+            if engine in engines or type(engine) is not int or not 0 <= engine < coverage[1] or str(size) != str(recorded):
+                raise ValueError(f"Invalid knob domain for {build} {signature} engine {engine}")
+            engines.add(engine)
+            tasks.append((size, signature, engine, axes))
+        if not engines or not isinstance(errors, dict) or len(engines) + len(errors) != coverage[1]:
+            raise ValueError(f"Incomplete engine domains for {build} {signature}")
+        missing = {f"engine_{i}" for i in range(coverage[1]) if i not in engines}
+        if (errors.keys() != missing
+                or any("CUDNN_STATUS_NOT_SUPPORTED" not in str(message) for message in errors.values())):
+            raise ValueError(f"Incomplete engine domains for {build} {signature}")
+    if not tasks:
+        raise ValueError("No recorded knob domains for this cuDNN build and capture")
+    return sorted(tasks)
+
+
 def _jobs(survey, args, stack):
     jobs = {}
     for row in _capture(args.baseline, target=stack):
@@ -95,18 +137,10 @@ def _jobs(survey, args, stack):
         jobs[signature] = row
     if args.signature and len(jobs) != 1:
         raise ValueError(f"Expected one matching baseline graph, found {len(jobs)}")
-    tasks = set()
+    tasks = []
     if args.exhaustive or args.probe_engines:
-        for signature in jobs:
-            records = survey.execute("SELECT engine_id, domains FROM domains WHERE signature=? AND build=?",
-                                     (signature, stack["cudnn_build"]))
-            for engine, raw in records:
-                axes = _axes(json.loads(raw))
-                size = math.prod(axis[-1] for axis in axes)
-                tasks.add((size, signature, engine, axes))
-        if not tasks:
-            raise ValueError("No recorded knob domains for this cuDNN build and capture")
-    return jobs, sorted(tasks)
+        tasks = _domain_tasks(survey, jobs, stack["cudnn_build"])
+    return jobs, tasks
 
 
 def _initialize(db, identity, jobs):
@@ -174,6 +208,7 @@ def _measure(db, graph, row, keys, source, args, stack):
         failed.update(status="replay_failed", detail=result.get("detail"))
     for key in new:
         trial = trials[key]
+        _validate_attempt(trial["status"], trial.get("median_ms"))
         db.execute("INSERT INTO timings VALUES(?,?,?,?,?,?,?,?,?,?)",
                    (graph, *key, "baseline" if key == baseline else source, trial["status"],
                     trial.get("median_ms"), result["baseline_ms"], trial.get("workspace_bytes"),
@@ -219,7 +254,40 @@ def _position(db, key, size):
     return position
 
 
+def _progress_summary(tasks, positions, limit):
+    """Count the union of committed prefixes. A limited run cannot shrink the denominator."""
+    total = visited = complete_domains = 0
+    scope_total = scope_visited = scope_domains = scope_complete_domains = 0
+    for size, signature, engine, _ in tasks:
+        position = positions.get((signature, engine), 0)
+        total += size
+        visited += position
+        complete_domains += position == size
+        if limit is None or size <= limit:
+            scope_total += size
+            scope_visited += position
+            scope_domains += 1
+            scope_complete_domains += position == size
+    return dict(total=total, visited=visited, complete=bool(total) and total == visited,
+                domains=len(tasks), complete_domains=complete_domains,
+                graphs_with_domains=len({t[1] for t in tasks}), max_domain_size=limit,
+                scope_total=scope_total, scope_visited=scope_visited,
+                scope_complete=bool(scope_total) and scope_total == scope_visited,
+                scope_domains=scope_domains, scope_complete_domains=scope_complete_domains)
+
+
+def _sweep_status(db, ids, tasks, limit):
+    positions = {(sig, engine): _position(db, (ids[sig], engine, _json(axes)), size)
+                 for size, sig, engine, axes in tasks}
+    return _progress_summary(tasks, positions, limit)
+
+
 def _cartesian(db, jobs, ids, tasks, args, stack):
+    inventory = tasks
+    label = "Cartesian"
+    if args.max_domain_size is not None:
+        tasks = [task for task in tasks if task[0] <= args.max_domain_size]
+        label = f"Cartesian scope (domains <= {args.max_domain_size}, full total {sum(t[0] for t in inventory)})"
     goal = sum(t[0] for t in tasks)
     done = chunks = added = 0
     last = perf_counter()
@@ -259,7 +327,7 @@ def _cartesian(db, jobs, ids, tasks, args, stack):
                         db.executemany("INSERT OR REPLACE INTO progress VALUES(?,?,?,?,?)", updates)
                         chunks += 1
                 if perf_counter() - last > 10:
-                    print(f"Cartesian {done}/{goal}, {signature[:12]} packed {len(updates)} domains",
+                    print(f"{label} {done}/{goal}, {signature[:12]} packed {len(updates)} domains",
                           file=sys.stderr, flush=True)
                     last = perf_counter()
         tasks = large
@@ -279,10 +347,10 @@ def _cartesian(db, jobs, ids, tasks, args, stack):
                 db.execute("INSERT OR REPLACE INTO progress VALUES(?,?,?,?,?)", (*key, str(size), str(stop)))
             chunks += 1
             if perf_counter() - last > 10:
-                print(f"Cartesian {done + stop}/{goal}, {signature[:12]} engine {engine}, {stop}/{size}",
+                print(f"{label} {done + stop}/{goal}, {signature[:12]} engine {engine}, {stop}/{size}",
                       file=sys.stderr, flush=True)
                 last = perf_counter()
-    return dict(visited=done, total=goal, chunks=chunks, new=added, complete=done == goal)
+    return dict(_sweep_status(db, ids, inventory, args.max_domain_size), chunks=chunks, new=added)
 
 
 def _export(db, jobs, ids, identity, args, summary):
@@ -373,11 +441,9 @@ def _run_survey(args, stack, frontend):
             summary["run_seconds"] = perf_counter() - start
         if args.exhaustive:
             # Publish history before entering a potentially very long sweep.
-            coverage = dict(domains=len(tasks), graphs_with_domains=len({t[1] for t in tasks}))
-            summary["cartesian"] = dict(coverage, complete=False, total=sum(t[0] for t in tasks))
-            if args.max_chunks is None:
-                _export(db, jobs, ids, identity, args, summary)
-            summary["cartesian"].update(_cartesian(db, jobs, ids, tasks, args, stack))
+            summary["cartesian"] = _sweep_status(db, ids, tasks, args.max_domain_size)
+            _export(db, jobs, ids, identity, args, summary)
+            summary["cartesian"] = _cartesian(db, jobs, ids, tasks, args, stack)
             summary["run_seconds"] = perf_counter() - start
         _export(db, jobs, ids, identity, args, summary)
         print(_json(summary))
@@ -385,6 +451,8 @@ def _run_survey(args, stack, frontend):
 
 
 def _run(args):
+    if args.max_domain_size is not None and not args.exhaustive:
+        raise ValueError("--max-domain-size requires --exhaustive")
     if args.pack_small and not args.exhaustive:
         raise ValueError("--pack-small requires --exhaustive")
     if (args.chunk_size < 1 or args.repeats < 1 or not 0 < args.max_vram_fraction <= 1

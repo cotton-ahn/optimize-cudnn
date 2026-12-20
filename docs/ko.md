@@ -12,6 +12,12 @@ python -m pip install 'optimize-cudnn[bench] @ git+ssh://git@github.com/cotton-a
 
 저장소를 내려받았다면 루트에서 `python -m pip install '.[bench]'`로 설치할 수 있습니다. PyPI에는 아직 배포하지 않았습니다. 패키지 설치만으로 시스템 라이브러리나 다른 Python 프로세스의 동작이 바뀌지는 않습니다.
 
+## 대형 입력과 다중 출발점 탐색
+
+[실험 계획과 재시작 방법](campaign.md)에서 이전 10개 입력의 엔진 후보, 큰 이미지 15개 입력 조건,
+[GPT·ViT·LSTM 비교](sequence.md)를 선택할 수 있습니다. 저장소 루트에서
+`python -m examples.campaign scale --saved`를 실행하면 GPU를 사용하지 않고 계획만 표시합니다.
+
 ## 여러 버전에서 모은 후보를 내 GPU에서 다시 측정하기
 
 0.4.0의 [46개 버전 조사 기록과 압축 DB](benchmarks/history/README.md)에는 MobileNetV3 Small과 U-Net에서 추출한 142개 합성곱 조건이 있습니다. 각 연산에 대해 과거 버전의 추천 순위, PyTorch가 실제 선택한 엔진, 엔진별 조절값 범위를 보관합니다.
