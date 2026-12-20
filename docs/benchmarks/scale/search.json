@@ -1,0 +1,427 @@
+{
+  "covered": 18492,
+  "distinct": 41842,
+  "graphs_with_additions": 402,
+  "operations": 402,
+  "proposal_origins": {
+    "beyond_pair": 17502,
+    "current": 16711,
+    "older_of_pair": 7629
+  },
+  "recommendations": 1399366,
+  "targets": [
+    {
+      "attempts": 10774,
+      "batch": 128,
+      "beyond_pair": 8,
+      "calls": 137,
+      "candidate_ms": 26.17677956254738,
+      "candidate_source": "mobile96",
+      "challenger": [
+        "operator/50pct"
+      ],
+      "comparison_candidates": 58,
+      "default_ms": 26.675948687397977,
+      "default_won": false,
+      "exact_matches": 0,
+      "graphs": 107,
+      "measured_steps": {
+        "pairs": 5,
+        "steps": 8,
+        "warmup": 2
+      },
+      "model": "mobilenet_v3_small",
+      "neural_model_fingerprint": "d939a9871d4ef2105c8e2d9653b8d90169ffbcfc1e5f97e0c658edf25d69f6b5",
+      "no_heuristic": 5,
+      "pixels": 96,
+      "reference_pair": 45,
+      "run": "mobile96",
+      "source_counts": {},
+      "status_counts": {
+        "ok": 9613,
+        "quality_failed": 40,
+        "unsupported": 1115,
+        "workspace_limit": 6
+      },
+      "valid": 9613,
+      "winner": [
+        "operator/50pct"
+      ],
+      "winners": 58
+    },
+    {
+      "attempts": 4594,
+      "batch": 32,
+      "beyond_pair": 13,
+      "calls": 53,
+      "candidate_ms": 62.76278193740836,
+      "candidate_source": "unet160",
+      "challenger": [
+        "all"
+      ],
+      "comparison_candidates": 23,
+      "default_ms": 65.57266987510957,
+      "default_won": false,
+      "exact_matches": 0,
+      "graphs": 44,
+      "measured_steps": {
+        "pairs": 5,
+        "steps": 8,
+        "warmup": 2
+      },
+      "model": "unet",
+      "neural_model_fingerprint": "da369a718deb510a7e5b1a55b54480f413f56a27581a423a17a778869f195daa",
+      "no_heuristic": 0,
+      "pixels": 160,
+      "reference_pair": 10,
+      "run": "unet160",
+      "source_counts": {},
+      "status_counts": {
+        "ok": 4000,
+        "quality_failed": 76,
+        "unsupported": 507,
+        "workspace_limit": 11
+      },
+      "valid": 4000,
+      "winner": [
+        "all"
+      ],
+      "winners": 23
+    },
+    {
+      "attempts": 3210,
+      "batch": 64,
+      "beyond_pair": 11,
+      "calls": 59,
+      "candidate_ms": 12.116308500026207,
+      "candidate_source": "res32",
+      "challenger": [
+        "all"
+      ],
+      "comparison_candidates": 27,
+      "default_ms": 13.377574937521786,
+      "default_won": false,
+      "exact_matches": 0,
+      "graphs": 32,
+      "measured_steps": {
+        "pairs": 5,
+        "steps": 8,
+        "warmup": 2
+      },
+      "model": "resnet18",
+      "neural_model_fingerprint": "fc4c28d9089b86890ee0e348c53e8994e3cbb61da0b53bc80583f6688bc35e15",
+      "no_heuristic": 0,
+      "pixels": 32,
+      "reference_pair": 16,
+      "run": "res32",
+      "source_counts": {},
+      "status_counts": {
+        "ok": 2888,
+        "quality_failed": 1,
+        "unsupported": 319,
+        "workspace_limit": 2
+      },
+      "valid": 2888,
+      "winner": [
+        "all"
+      ],
+      "winners": 27
+    },
+    {
+      "attempts": 3214,
+      "batch": 64,
+      "beyond_pair": 11,
+      "calls": 59,
+      "candidate_ms": 37.432693062328326,
+      "candidate_source": "res64",
+      "challenger": [
+        "all"
+      ],
+      "comparison_candidates": 19,
+      "default_ms": 40.46046381245105,
+      "default_won": false,
+      "exact_matches": 0,
+      "graphs": 32,
+      "measured_steps": {
+        "pairs": 5,
+        "steps": 8,
+        "warmup": 2
+      },
+      "model": "resnet18",
+      "neural_model_fingerprint": "fc4c28d9089b86890ee0e348c53e8994e3cbb61da0b53bc80583f6688bc35e15",
+      "no_heuristic": 0,
+      "pixels": 64,
+      "reference_pair": 8,
+      "run": "res64",
+      "source_counts": {},
+      "status_counts": {
+        "ok": 2842,
+        "quality_failed": 15,
+        "unsupported": 353,
+        "workspace_limit": 4
+      },
+      "valid": 2842,
+      "winner": [
+        "all"
+      ],
+      "winners": 19
+    },
+    {
+      "attempts": 3190,
+      "batch": 64,
+      "beyond_pair": 10,
+      "calls": 59,
+      "candidate_ms": 82.04391193771698,
+      "candidate_source": "res96",
+      "challenger": [
+        "all"
+      ],
+      "comparison_candidates": 21,
+      "default_ms": 86.37147393756095,
+      "default_won": false,
+      "exact_matches": 0,
+      "graphs": 32,
+      "measured_steps": {
+        "pairs": 5,
+        "steps": 8,
+        "warmup": 2
+      },
+      "model": "resnet18",
+      "neural_model_fingerprint": "fc4c28d9089b86890ee0e348c53e8994e3cbb61da0b53bc80583f6688bc35e15",
+      "no_heuristic": 0,
+      "pixels": 96,
+      "reference_pair": 11,
+      "run": "res96",
+      "source_counts": {},
+      "status_counts": {
+        "ok": 2805,
+        "quality_failed": 40,
+        "unsupported": 341,
+        "workspace_limit": 4
+      },
+      "valid": 2805,
+      "winner": [
+        "all"
+      ],
+      "winners": 21
+    },
+    {
+      "attempts": 188,
+      "batch": 32,
+      "beyond_pair": 1,
+      "calls": 2,
+      "candidate_ms": 12.180033312461092,
+      "candidate_source": "vit128",
+      "challenger": [
+        "all",
+        "operator/2"
+      ],
+      "comparison_candidates": 2,
+      "default_ms": 12.22018349994869,
+      "default_won": false,
+      "exact_matches": 0,
+      "graphs": 2,
+      "measured_steps": {
+        "pairs": 5,
+        "steps": 8,
+        "warmup": 2
+      },
+      "model": "vit_tiny",
+      "neural_model_fingerprint": "d1dbdb87b282286ac5e45e2daa60afade5619d2b87424dec09f0fa87da1781a5",
+      "no_heuristic": 0,
+      "pixels": 128,
+      "reference_pair": 1,
+      "run": "vit128",
+      "source_counts": {},
+      "status_counts": {
+        "ok": 158,
+        "unsupported": 30
+      },
+      "valid": 158,
+      "winner": [
+        "all",
+        "operator/2"
+      ],
+      "winners": 2
+    },
+    {
+      "attempts": 3214,
+      "batch": 64,
+      "beyond_pair": 13,
+      "calls": 107,
+      "candidate_ms": 68.75872975001585,
+      "candidate_source": "res64",
+      "challenger": [
+        "all"
+      ],
+      "comparison_candidates": 19,
+      "default_ms": 75.73212318743572,
+      "default_won": false,
+      "exact_matches": 19,
+      "graphs": 32,
+      "measured_steps": {
+        "pairs": 5,
+        "steps": 8,
+        "warmup": 2
+      },
+      "model": "resnet34",
+      "neural_model_fingerprint": "4e076c99c3b0e6a6a464d4e76de4139ad2781e45451000240a4ebcc697da6864",
+      "no_heuristic": 0,
+      "pixels": 64,
+      "reference_pair": 6,
+      "run": "res34",
+      "source_counts": {
+        "mobilenet_v3_small": 137,
+        "resnet18": 67,
+        "unet": 58,
+        "vit_tiny": 2
+      },
+      "status_counts": {
+        "ok": 2842,
+        "quality_failed": 15,
+        "unsupported": 353,
+        "workspace_limit": 4
+      },
+      "valid": 2842,
+      "winner": [
+        "all"
+      ],
+      "winners": 19
+    },
+    {
+      "attempts": 5934,
+      "batch": 64,
+      "beyond_pair": 3,
+      "calls": 77,
+      "candidate_ms": 8.874868312432227,
+      "candidate_source": "squeeze",
+      "challenger": [
+        "all"
+      ],
+      "comparison_candidates": 46,
+      "default_ms": 9.269501187418427,
+      "default_won": false,
+      "exact_matches": 0,
+      "graphs": 53,
+      "measured_steps": {
+        "pairs": 5,
+        "steps": 8,
+        "warmup": 2
+      },
+      "model": "squeezenet1_1",
+      "neural_model_fingerprint": "675adb6c82334fbe083b9f8f678a85d050df2116cd90694ff2cd88ad73a9d9ae",
+      "no_heuristic": 0,
+      "pixels": 96,
+      "reference_pair": 43,
+      "run": "squeeze",
+      "source_counts": {
+        "mobilenet_v3_small": 137,
+        "resnet18": 67,
+        "unet": 58,
+        "vit_tiny": 2
+      },
+      "status_counts": {
+        "ok": 5285,
+        "quality_failed": 7,
+        "replay_failed": 1,
+        "unsupported": 641
+      },
+      "valid": 5285,
+      "winner": [
+        "all"
+      ],
+      "winners": 46
+    },
+    {
+      "attempts": 4686,
+      "batch": 32,
+      "beyond_pair": 6,
+      "calls": 53,
+      "candidate_ms": 24.848663375223623,
+      "candidate_source": "unet96",
+      "challenger": [
+        "all"
+      ],
+      "comparison_candidates": 35,
+      "default_ms": 26.549039750079828,
+      "default_won": false,
+      "exact_matches": 0,
+      "graphs": 44,
+      "measured_steps": {
+        "pairs": 5,
+        "steps": 8,
+        "warmup": 2
+      },
+      "model": "unet",
+      "neural_model_fingerprint": "da369a718deb510a7e5b1a55b54480f413f56a27581a423a17a778869f195daa",
+      "no_heuristic": 0,
+      "pixels": 96,
+      "reference_pair": 29,
+      "run": "unet96",
+      "source_counts": {},
+      "status_counts": {
+        "ok": 4151,
+        "quality_failed": 15,
+        "unsupported": 520
+      },
+      "valid": 4151,
+      "winner": [
+        "all"
+      ],
+      "winners": 35
+    },
+    {
+      "attempts": 10209,
+      "batch": 128,
+      "beyond_pair": 6,
+      "calls": 125,
+      "candidate_ms": 18.826735187531085,
+      "candidate_source": "mobile32",
+      "challenger": [
+        "operator/1"
+      ],
+      "comparison_candidates": 79,
+      "default_ms": 18.853113374916575,
+      "default_won": false,
+      "exact_matches": 0,
+      "graphs": 98,
+      "measured_steps": {
+        "pairs": 5,
+        "steps": 8,
+        "warmup": 2
+      },
+      "model": "mobilenet_v3_small",
+      "neural_model_fingerprint": "d939a9871d4ef2105c8e2d9653b8d90169ffbcfc1e5f97e0c658edf25d69f6b5",
+      "no_heuristic": 5,
+      "pixels": 32,
+      "reference_pair": 68,
+      "run": "mobile32",
+      "source_counts": {},
+      "status_counts": {
+        "ok": 9130,
+        "quality_failed": 1,
+        "unsupported": 1078
+      },
+      "valid": 9130,
+      "winner": [
+        "operator/1"
+      ],
+      "winners": 79
+    }
+  ],
+  "timing_statuses": {
+    "ok": 37140,
+    "ok|workspace_limit": 2,
+    "quality_failed": 195,
+    "replay_failed": 1,
+    "unsupported": 4479,
+    "workspace_limit": 25
+  },
+  "unique_attempts": 41842,
+  "verified_by_origin": {
+    "beyond_pair": 14091,
+    "current": 16620,
+    "older_of_pair": 6431
+  },
+  "verified_unique_timings": 37142
+}

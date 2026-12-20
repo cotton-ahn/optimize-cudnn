@@ -1,12 +1,18 @@
 # RTX 2080 Ti training measurements
 
+[46개 cuDNN 버전과 연산 조건 402개, 입력 크기별 실험과 새 모델 추천 검증](scale/README.md)
+
 [46개 cuDNN 빌드의 추천 목록, 검색용 DB와 3에폭 실험 결과](history/README.md)
 
 This page describes the original whole-workload policy experiments. For the separate 0.3.0 implementation and actual engine substitutions in PyTorch training, see [per-operation replay measurements](replay/README.md).
 
 Run date 2026-12-17. Two 11 GiB RTX 2080 Ti cards, SM 7.5, Linux driver 580.196.07, Python 3.12, PyTorch 2.14.1+cu126, torchvision 0.29.1+cu126 and CUDA 12.6. All 68 full training trials used FP16 autocast, AdamW, two loader workers, three epochs per trial, a held-out test split and a subsequent profiler step. Each configuration used seeds 1729 and 1730. Peak PyTorch reserved memory was 2.45 GiB with an 85% allocator cap. Machine-readable [per-trial results](trials.json) include epoch wall time, CUDA step intervals, quality, VRAM, leading kernel names and engine IDs where captured.
 
-**No candidate met all deployment criteria.** The default remains active. These results are specific to these builds, inputs and short training budget. They do not establish a general ranking of cuDNN releases.
+**The original policy comparisons below kept the default.** These results are specific to these builds, inputs and short training budget. They do not establish a general ranking of cuDNN releases.
+
+The [whole-model tree experiment](tree/README.md) found two U-Net input-gradient replacements that passed all four independent three-epoch comparisons on cuDNN 9.29.0.40. The combined time reduction was 0.85% with unchanged test mIoU.
+
+The [multi-start experiment](forest/README.md) measured 3,790 single and paired substitutions and 1,061 beam decisions. None of the three new combinations tested in full training passed every speed and quality check.
 
 | Experiment | Full trials | What was compared |
 |---|---|---|

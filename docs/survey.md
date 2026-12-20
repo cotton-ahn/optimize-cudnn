@@ -10,7 +10,18 @@ Use this workflow to collect candidate engines from several cuDNN builds, time t
 | Timing state in SQLite | Local measurements, rejected attempts and progress through knob ranges |
 | Exported JSON | Selected settings that passed a second local numerical check |
 
+For an alternative candidate set, rerun `survey-tune` with the same `--state`, a **new** `--output`
+and `--rank 2`. This orders only eligible, rebuilt winners of individual timing chunks.
+An operation with just one verified winner will be absent. Rank 2 can differ from the
+second-lowest raw time. Run a separate [tree search](tree.md) for each export.
+
 Keep the index, timing state and exported files separate. Only the exported JSON goes to `engine-run`.
+
+To enforce a planned matrix, keep the original runtime manifest and pass it to
+`survey-tune --require-runtimes path/to/runtimes.json`. The command checks the
+captured builds and every input signature before timing or exporting winners.
+[Coverage checks](transfer.md) can additionally verify the raw files against
+the index and the measured settings against the entire proposal list.
 
 ## Start with the published index
 

@@ -1,0 +1,1155 @@
+{
+  "builds": {
+    "9.1.0.70": {
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 11215,
+        "B": 11215,
+        "FALLBACK": 2249
+      },
+      "sha256": "f51bc2df457c3302ac3cc60996706cbb10df5d9ea5452399050c12e3bcb91f8a",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 18001,
+      "verified": 402
+    },
+    "9.1.1.17": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 11215,
+        "B": 11215,
+        "FALLBACK": 2249
+      },
+      "sha256": "82b88e01dc7d2ae679d8cb32b5c676701304590394258377f619065f2d1bc5e5",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 18001,
+      "verified": 402
+    },
+    "9.10.0.56": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14584,
+        "B": 14584,
+        "FALLBACK": 1847
+      },
+      "sha256": "6b1e3da4fe8e1cebe800ccedcb598ca18f0377bebe49c9e8519bff177977d43b",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 19882,
+      "verified": 402
+    },
+    "9.10.1.4": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14584,
+        "B": 14584,
+        "FALLBACK": 1847
+      },
+      "sha256": "8dd5735f567fdf72aa0a38c071775748829324861639fa80d2c69f4811943354",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 19882,
+      "verified": 402
+    },
+    "9.10.2.21": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14584,
+        "B": 14584,
+        "FALLBACK": 1847
+      },
+      "sha256": "3921abef594988aaaef0f97b3fa3d7d50712b97dae3ffd7b8be39716815cd0e2",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 19882,
+      "verified": 402
+    },
+    "9.11.0.98": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14584,
+        "B": 14584,
+        "FALLBACK": 1847
+      },
+      "sha256": "6843fe278a9284728ff7f7d92d77c2da66cb35cb9b5579c6cb6eac99e6534b77",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 20268,
+      "verified": 402
+    },
+    "9.11.1.4": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14584,
+        "B": 14584,
+        "FALLBACK": 1847
+      },
+      "sha256": "105df44171ae9e3196bdf3c86a32a4f56e34bff5a301355d6d733de9651b6aa2",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 20268,
+      "verified": 402
+    },
+    "9.12.0.46": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14584,
+        "B": 14584,
+        "FALLBACK": 1847
+      },
+      "sha256": "b1e61b4ef617549c3c2c663183beab6c76f7e32d55a93e233b65c4850d686fdd",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 20268,
+      "verified": 402
+    },
+    "9.13.0.50": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14584,
+        "B": 14584,
+        "FALLBACK": 1847
+      },
+      "sha256": "0049562e6b25a24f77ef1937daa6280453bc99195ac09a30f898e8b3bdaa3b2f",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 20268,
+      "verified": 402
+    },
+    "9.13.1.26": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14584,
+        "B": 14584,
+        "FALLBACK": 1847
+      },
+      "sha256": "c48792de087faacd8bb32f88448557931edbd074a2cc79be6b828982af03bd88",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 20268,
+      "verified": 402
+    },
+    "9.14.0.64": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14584,
+        "B": 14584,
+        "FALLBACK": 1847
+      },
+      "sha256": "253a363b7c2226b8b2d45eeae017b23adb23384a09e50afae21df4ea9e2475e5",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 21347,
+      "verified": 402
+    },
+    "9.15.0.57": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14584,
+        "B": 14584,
+        "FALLBACK": 1847
+      },
+      "sha256": "1560b15a77be50e1107821cffb8f68424d494517acee18dbf4eb0377e3a5799b",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 21347,
+      "verified": 402
+    },
+    "9.15.1.9": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14584,
+        "B": 14584,
+        "FALLBACK": 1847
+      },
+      "sha256": "ea162a3df02920b2a6a5dfa9046b5aac3040b5366d9a7e8dc422172fbe16d002",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 21347,
+      "verified": 402
+    },
+    "9.16.0.29": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14584,
+        "B": 14584,
+        "FALLBACK": 1847
+      },
+      "sha256": "73286bf3d8b7c142e5e5c0cc47a1e218f8dfed7dca9dd63586122f4de4bab77e",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 21347,
+      "verified": 402
+    },
+    "9.17.0.29": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14584,
+        "B": 14584,
+        "FALLBACK": 1847
+      },
+      "sha256": "3638296f6b2fe84d56a8ea22fb0e7e9d69c9c151dd3f570a8a6e0cc0e27b29a3",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 21347,
+      "verified": 402
+    },
+    "9.17.1.4": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14584,
+        "B": 14584,
+        "FALLBACK": 1847
+      },
+      "sha256": "d38616140f0de3904452692bb5651cea1af55af91cd8116370c7b0802f544f02",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 21347,
+      "verified": 402
+    },
+    "9.18.0.77": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14584,
+        "B": 14584,
+        "FALLBACK": 1847
+      },
+      "sha256": "178243bcc54852958ba2534f072f9867f70a2bbead0a5ccd6c42d49e04b0fda1",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 21347,
+      "verified": 402
+    },
+    "9.18.1.3": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14584,
+        "B": 14584,
+        "FALLBACK": 1847
+      },
+      "sha256": "396aae4b714a1b56c640c7ad1c88b1df8e9a913075b7083b252803af7cb30196",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 21347,
+      "verified": 402
+    },
+    "9.19.0.56": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14584,
+        "B": 14584,
+        "FALLBACK": 1847
+      },
+      "sha256": "065ba7f3b4839e9abc574553fd81e44c904ea568be9461733757097404580562",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 21347,
+      "verified": 402
+    },
+    "9.2.0.82": {
+      "first_choice_changes": {
+        "A": 247,
+        "B": 247,
+        "FALLBACK": 5
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 13633,
+        "B": 13633,
+        "FALLBACK": 2178
+      },
+      "sha256": "5d8b0bbc1fab1e50b5f4a033e1405ecbfa69787ce8bef033516826110a763d15",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 18011,
+      "verified": 402
+    },
+    "9.2.1.18": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 13633,
+        "B": 13633,
+        "FALLBACK": 2178
+      },
+      "sha256": "7c777d6555c17bc9aab21a4e6e9a0cce307893b7b025ac515f954633f7c37836",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 18011,
+      "verified": 402
+    },
+    "9.20.0.48": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14584,
+        "B": 14584,
+        "FALLBACK": 1847
+      },
+      "sha256": "2851c3a006fd1648f1ca551eb1e268cefc7db4814a949a07578649380e85f7d1",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 21347,
+      "verified": 402
+    },
+    "9.21.0.82": {
+      "first_choice_changes": {
+        "A": 257,
+        "B": 257,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14509,
+        "B": 14509,
+        "FALLBACK": 1702
+      },
+      "sha256": "fc543c49390dcf8a33a5263207aea783360cd7453da4afc6f610f1d92a9cce77",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 22342,
+      "verified": 402
+    },
+    "9.21.1.3": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14509,
+        "B": 14509,
+        "FALLBACK": 1702
+      },
+      "sha256": "b363c23f8afedf0b312daf57e6cbda5872ebd0c8968809ae80556c4b300ecc83",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 22342,
+      "verified": 402
+    },
+    "9.22.0.52": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14509,
+        "B": 14509,
+        "FALLBACK": 1702
+      },
+      "sha256": "aa5445c8f88bb00f99d7d42dfaa54214aec9e1d2858870cccdc84f763de84b28",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 22342,
+      "verified": 402
+    },
+    "9.23.0.39": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14509,
+        "B": 14509,
+        "FALLBACK": 1702
+      },
+      "sha256": "a7290127be471c522d9a9cd8a6868f9b7f91a0eba2b2dd26cc6e557bbb2f00a4",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 22342,
+      "verified": 402
+    },
+    "9.23.1.3": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14509,
+        "B": 14509,
+        "FALLBACK": 1702
+      },
+      "sha256": "6c578e02554844f660a832e02ed727d8dea0908b8a5b314e69d6c4645124893a",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 22342,
+      "verified": 402
+    },
+    "9.23.2.1": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14509,
+        "B": 14509,
+        "FALLBACK": 1702
+      },
+      "sha256": "36694dc2fb9038299e93967c047711bb043fd8fa560a482adfe66b3f7dbea49e",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 22342,
+      "verified": 402
+    },
+    "9.24.0.43": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14509,
+        "B": 14509,
+        "FALLBACK": 1702
+      },
+      "sha256": "25156c8c6a627c0be291fe9d7919fc605471c3b275f33e1aa2772261ff993f4c",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 22342,
+      "verified": 402
+    },
+    "9.24.1.1": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14509,
+        "B": 14509,
+        "FALLBACK": 1702
+      },
+      "sha256": "eeda00f83ef32d0b7a30289966ea3a824f9536f5c29664ab5f4efc2d63540999",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 22342,
+      "verified": 402
+    },
+    "9.25.1.1": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14509,
+        "B": 14509,
+        "FALLBACK": 1702
+      },
+      "sha256": "0bb77ed44380faba9d6754bed33e9934ec22249afca8960fcb4defe3d3776019",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 22342,
+      "verified": 402
+    },
+    "9.26.0.51": {
+      "first_choice_changes": {
+        "A": 23,
+        "B": 23,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14137,
+        "B": 14137,
+        "FALLBACK": 1867
+      },
+      "sha256": "dbd6291e24bf6433b2afa66fb378a0c0a4bf8c030d62fd01b9b9217a71863bb7",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 22342,
+      "verified": 402
+    },
+    "9.26.1.1": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14137,
+        "B": 14137,
+        "FALLBACK": 1867
+      },
+      "sha256": "dc8af4119c4096d3d91b9be02145f818e0834b44155f15eeca4989fea84da06c",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 22342,
+      "verified": 402
+    },
+    "9.27.0.42": {
+      "first_choice_changes": {
+        "A": 260,
+        "B": 260,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14280,
+        "B": 14280,
+        "FALLBACK": 1500
+      },
+      "sha256": "9add4a2ac682da419f9496e7b7eb43a071fce9cc9e9fb20c65c6d29fd8e2131b",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 22258,
+      "verified": 402
+    },
+    "9.28.0.42": {
+      "first_choice_changes": {
+        "A": 33,
+        "B": 33,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 15203,
+        "B": 15203,
+        "FALLBACK": 1555
+      },
+      "sha256": "6def54f0fba243e7df4eb7608cd9df1c07adec9c7a9be46023dc6ab7f99e906b",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 20550,
+      "verified": 402
+    },
+    "9.28.1.4": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 15203,
+        "B": 15203,
+        "FALLBACK": 1555
+      },
+      "sha256": "458104be4c61168139abc8571969282ad24c7936b913775086f40e132af9641d",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 20550,
+      "verified": 402
+    },
+    "9.29.0.40": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 15203,
+        "B": 15203,
+        "FALLBACK": 1555
+      },
+      "sha256": "733e7a4f639cb0512b6d0f69f5334b080bd843da950a634714566e6dbbd7884b",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 21756,
+      "verified": 402
+    },
+    "9.3.0.75": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 13633,
+        "B": 13633,
+        "FALLBACK": 2178
+      },
+      "sha256": "aedfe65f76ebb042cf5258b2a51ac774d34ccb000e98b3747797bb5987b98b90",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 18011,
+      "verified": 402
+    },
+    "9.4.0.58": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 13633,
+        "B": 13633,
+        "FALLBACK": 2178
+      },
+      "sha256": "fcfe32baf0ebeffdcb5af99bba9b086d20418477dffdaeb0a624395b47c4c01c",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 18011,
+      "verified": 402
+    },
+    "9.5.0.50": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 13633,
+        "B": 13633,
+        "FALLBACK": 2178
+      },
+      "sha256": "9764a8afdfb7ecb2527ffb82a015501da9798805ed7706e5c602ae9636c65301",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 18011,
+      "verified": 402
+    },
+    "9.5.1.17": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 13633,
+        "B": 13633,
+        "FALLBACK": 2178
+      },
+      "sha256": "9548da3be5932ea04312aa63796d26269289aecaad2dcbbb5455448e769f518b",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 18011,
+      "verified": 402
+    },
+    "9.6.0.74": {
+      "first_choice_changes": {
+        "A": 258,
+        "B": 258,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14133,
+        "B": 14133,
+        "FALLBACK": 1847
+      },
+      "sha256": "3bab813d0e2fa4ea258cdd7138f91fda1262a251178ee126e77040525984feee",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 18011,
+      "verified": 402
+    },
+    "9.7.0.66": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14133,
+        "B": 14133,
+        "FALLBACK": 1847
+      },
+      "sha256": "2a0daac15271dd02c782a13a9faca7d69b22655ad8c9dd096defc0b62b459711",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 19756,
+      "verified": 402
+    },
+    "9.7.1.26": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14133,
+        "B": 14133,
+        "FALLBACK": 1847
+      },
+      "sha256": "ca9cce9d01d450db7b3ba9f66c9d10159f7eda5fa0ccea90645639361dbaf6f1",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 19756,
+      "verified": 402
+    },
+    "9.8.0.87": {
+      "first_choice_changes": {
+        "A": 277,
+        "B": 277,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14584,
+        "B": 14584,
+        "FALLBACK": 1847
+      },
+      "sha256": "48a9493c3eb05acdd3b75e721bb063a1d3f01bbef8ed97ea3901825114bd4ac8",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 19746,
+      "verified": 402
+    },
+    "9.9.0.52": {
+      "first_choice_changes": {
+        "A": 0,
+        "B": 0,
+        "FALLBACK": 0
+      },
+      "invalid": 0,
+      "missing": 0,
+      "proposals": {
+        "A": 14584,
+        "B": 14584,
+        "FALLBACK": 1847
+      },
+      "sha256": "987187dee443f8a9ed995b432d55669cccaee978bb6873464c67f6ac963aef11",
+      "status": "ok",
+      "unexpected": 0,
+      "unsupported_engine_domains": 19746,
+      "verified": 402
+    }
+  },
+  "complete": true,
+  "database": {
+    "builds": 46,
+    "complete": true,
+    "graphs": 402,
+    "missing_builds": [],
+    "unexpected_builds": [],
+    "unverified_builds": [],
+    "verified_builds": [
+      "9.1.0.70",
+      "9.1.1.17",
+      "9.2.0.82",
+      "9.2.1.18",
+      "9.3.0.75",
+      "9.4.0.58",
+      "9.5.0.50",
+      "9.5.1.17",
+      "9.6.0.74",
+      "9.7.0.66",
+      "9.7.1.26",
+      "9.8.0.87",
+      "9.9.0.52",
+      "9.10.0.56",
+      "9.10.1.4",
+      "9.10.2.21",
+      "9.11.0.98",
+      "9.11.1.4",
+      "9.12.0.46",
+      "9.13.0.50",
+      "9.13.1.26",
+      "9.14.0.64",
+      "9.15.0.57",
+      "9.15.1.9",
+      "9.16.0.29",
+      "9.17.0.29",
+      "9.17.1.4",
+      "9.18.0.77",
+      "9.18.1.3",
+      "9.19.0.56",
+      "9.20.0.48",
+      "9.21.0.82",
+      "9.21.1.3",
+      "9.22.0.52",
+      "9.23.0.39",
+      "9.23.1.3",
+      "9.23.2.1",
+      "9.24.0.43",
+      "9.24.1.1",
+      "9.25.1.1",
+      "9.26.0.51",
+      "9.26.1.1",
+      "9.27.0.42",
+      "9.28.0.42",
+      "9.28.1.4",
+      "9.29.0.40"
+    ]
+  },
+  "expected_builds": [
+    "9.1.0.70",
+    "9.1.1.17",
+    "9.2.0.82",
+    "9.2.1.18",
+    "9.3.0.75",
+    "9.4.0.58",
+    "9.5.0.50",
+    "9.5.1.17",
+    "9.6.0.74",
+    "9.7.0.66",
+    "9.7.1.26",
+    "9.8.0.87",
+    "9.9.0.52",
+    "9.10.0.56",
+    "9.10.1.4",
+    "9.10.2.21",
+    "9.11.0.98",
+    "9.11.1.4",
+    "9.12.0.46",
+    "9.13.0.50",
+    "9.13.1.26",
+    "9.14.0.64",
+    "9.15.0.57",
+    "9.15.1.9",
+    "9.16.0.29",
+    "9.17.0.29",
+    "9.17.1.4",
+    "9.18.0.77",
+    "9.18.1.3",
+    "9.19.0.56",
+    "9.20.0.48",
+    "9.21.0.82",
+    "9.21.1.3",
+    "9.22.0.52",
+    "9.23.0.39",
+    "9.23.1.3",
+    "9.23.2.1",
+    "9.24.0.43",
+    "9.24.1.1",
+    "9.25.1.1",
+    "9.26.0.51",
+    "9.26.1.1",
+    "9.27.0.42",
+    "9.28.0.42",
+    "9.28.1.4",
+    "9.29.0.40"
+  ],
+  "expected_cells": 18492,
+  "graphs": 402,
+  "inputs": [
+    {
+      "batch_size": 128,
+      "expected_cells": 4508,
+      "graphs": 98,
+      "input": 0,
+      "model": "mobilenet_v3_small",
+      "shape": [
+        32,
+        32
+      ],
+      "verified_cells": 4508
+    },
+    {
+      "batch_size": 128,
+      "expected_cells": 4922,
+      "graphs": 107,
+      "input": 1,
+      "model": "mobilenet_v3_small",
+      "shape": [
+        96,
+        96
+      ],
+      "verified_cells": 4922
+    },
+    {
+      "batch_size": 64,
+      "expected_cells": 1472,
+      "graphs": 32,
+      "input": 2,
+      "model": "resnet18",
+      "shape": [
+        32,
+        32
+      ],
+      "verified_cells": 1472
+    },
+    {
+      "batch_size": 64,
+      "expected_cells": 1472,
+      "graphs": 32,
+      "input": 3,
+      "model": "resnet34",
+      "shape": [
+        64,
+        64
+      ],
+      "verified_cells": 1472
+    },
+    {
+      "batch_size": 64,
+      "expected_cells": 1472,
+      "graphs": 32,
+      "input": 4,
+      "model": "resnet18",
+      "shape": [
+        64,
+        64
+      ],
+      "verified_cells": 1472
+    },
+    {
+      "batch_size": 64,
+      "expected_cells": 1472,
+      "graphs": 32,
+      "input": 5,
+      "model": "resnet18",
+      "shape": [
+        96,
+        96
+      ],
+      "verified_cells": 1472
+    },
+    {
+      "batch_size": 64,
+      "expected_cells": 2438,
+      "graphs": 53,
+      "input": 6,
+      "model": "squeezenet1_1",
+      "shape": [
+        96,
+        96
+      ],
+      "verified_cells": 2438
+    },
+    {
+      "batch_size": 32,
+      "expected_cells": 2024,
+      "graphs": 44,
+      "input": 7,
+      "model": "unet",
+      "shape": [
+        160,
+        160
+      ],
+      "verified_cells": 2024
+    },
+    {
+      "batch_size": 32,
+      "expected_cells": 2024,
+      "graphs": 44,
+      "input": 8,
+      "model": "unet",
+      "shape": [
+        96,
+        96
+      ],
+      "verified_cells": 2024
+    },
+    {
+      "batch_size": 32,
+      "expected_cells": 92,
+      "graphs": 2,
+      "input": 9,
+      "model": "vit_tiny",
+      "shape": [
+        128,
+        128
+      ],
+      "verified_cells": 92
+    }
+  ],
+  "invalid_builds": [],
+  "missing_builds": [],
+  "partial_builds": [],
+  "unexpected_builds": [],
+  "verified_builds": [
+    "9.1.0.70",
+    "9.1.1.17",
+    "9.2.0.82",
+    "9.2.1.18",
+    "9.3.0.75",
+    "9.4.0.58",
+    "9.5.0.50",
+    "9.5.1.17",
+    "9.6.0.74",
+    "9.7.0.66",
+    "9.7.1.26",
+    "9.8.0.87",
+    "9.9.0.52",
+    "9.10.0.56",
+    "9.10.1.4",
+    "9.10.2.21",
+    "9.11.0.98",
+    "9.11.1.4",
+    "9.12.0.46",
+    "9.13.0.50",
+    "9.13.1.26",
+    "9.14.0.64",
+    "9.15.0.57",
+    "9.15.1.9",
+    "9.16.0.29",
+    "9.17.0.29",
+    "9.17.1.4",
+    "9.18.0.77",
+    "9.18.1.3",
+    "9.19.0.56",
+    "9.20.0.48",
+    "9.21.0.82",
+    "9.21.1.3",
+    "9.22.0.52",
+    "9.23.0.39",
+    "9.23.1.3",
+    "9.23.2.1",
+    "9.24.0.43",
+    "9.24.1.1",
+    "9.25.1.1",
+    "9.26.0.51",
+    "9.26.1.1",
+    "9.27.0.42",
+    "9.28.0.42",
+    "9.28.1.4",
+    "9.29.0.40"
+  ],
+  "verified_cells": 18492
+}

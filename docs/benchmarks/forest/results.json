@@ -1,0 +1,7019 @@
+{
+  "transfer": [
+    {
+      "held_out": "mobilenet_v3_small",
+      "train": 630,
+      "test": 3160,
+      "mean_abs_log_error": 0.009609785763404063,
+      "constant_error": 0.0098688214195985,
+      "direction_accuracy": 0.49936708860759493,
+      "constant_accuracy": 0.49936708860759493,
+      "correlation": 0.01789125112500536
+    },
+    {
+      "held_out": "unet",
+      "train": 3160,
+      "test": 630,
+      "mean_abs_log_error": 0.006236922771132848,
+      "constant_error": 0.004326943085636989,
+      "direction_accuracy": 0.5222222222222223,
+      "constant_accuracy": 0.19047619047619047,
+      "correlation": 0.12798864071601848
+    }
+  ],
+  "experiments": {
+    "unet": {
+      "workload": {
+        "batch_size": 32,
+        "cache_dir": null,
+        "cuda_step_timing": false,
+        "data_dir": "data",
+        "device": "cuda:0",
+        "download": false,
+        "engine_trace": false,
+        "epochs": 3,
+        "eval_limit": null,
+        "max_vram_fraction": 0.85,
+        "model": "unet",
+        "plugin": null,
+        "policy": "default",
+        "precision": "fp16",
+        "profile": true,
+        "seed": 1729,
+        "shape": [
+          96,
+          96
+        ],
+        "trace_dir": null,
+        "train_limit": null,
+        "trials": 4,
+        "workers": 2
+      },
+      "search": {
+        "forest": {
+          "group_size": 8,
+          "max_swaps": 2,
+          "names": null,
+          "prior_path": "docs/benchmarks/tree/unet-validated.json",
+          "seed": 1729
+        },
+        "pairs": 1,
+        "passes": 1,
+        "recheck": 0,
+        "steps": 1,
+        "warmup": 1,
+        "width": 2
+      },
+      "summary": {
+        "all_ms": 24.99630674992659,
+        "candidate_ms": 24.99630674992659,
+        "default_ms": 26.6673982505381,
+        "default_won": false,
+        "disputed_forks": 265,
+        "eligible": 35,
+        "finalists": 34,
+        "forks": 350,
+        "matched": 35,
+        "roots": [
+          {
+            "kept": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                16,
+                17,
+                18,
+                21,
+                22,
+                23,
+                25,
+                27,
+                29,
+                33,
+                34
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                16,
+                17,
+                18,
+                21,
+                22,
+                23,
+                25,
+                27,
+                31,
+                33,
+                34
+              ]
+            ],
+            "root": "default"
+          },
+          {
+            "kept": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                8,
+                9,
+                10,
+                11,
+                12,
+                15,
+                16,
+                17,
+                18,
+                20,
+                21,
+                25,
+                26,
+                27,
+                29,
+                32,
+                34
+              ],
+              [
+                0,
+                1,
+                2,
+                4,
+                5,
+                6,
+                8,
+                9,
+                10,
+                11,
+                12,
+                15,
+                16,
+                17,
+                18,
+                20,
+                21,
+                25,
+                26,
+                27,
+                29,
+                32,
+                34
+              ]
+            ],
+            "root": "all"
+          },
+          {
+            "kept": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                12,
+                13,
+                14,
+                15,
+                16,
+                18,
+                19,
+                21,
+                22,
+                24,
+                25,
+                26,
+                27,
+                31,
+                32,
+                34
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                12,
+                13,
+                14,
+                15,
+                16,
+                18,
+                19,
+                21,
+                22,
+                24,
+                25,
+                26,
+                27,
+                34
+              ]
+            ],
+            "root": "forward"
+          },
+          {
+            "kept": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                7,
+                9,
+                10,
+                11,
+                13,
+                15,
+                20,
+                21,
+                22,
+                23,
+                25,
+                26,
+                31,
+                32
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                7,
+                9,
+                10,
+                11,
+                13,
+                15,
+                20,
+                21,
+                22,
+                23,
+                25,
+                26,
+                31,
+                32,
+                34
+              ]
+            ],
+            "root": "dgrad"
+          },
+          {
+            "kept": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                7,
+                10,
+                12,
+                13,
+                14,
+                17,
+                20,
+                21,
+                22,
+                23,
+                26,
+                27,
+                28,
+                29,
+                30
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                7,
+                10,
+                12,
+                13,
+                14,
+                17,
+                20,
+                21,
+                22,
+                23,
+                26,
+                27,
+                28,
+                29,
+                30,
+                33
+              ]
+            ],
+            "root": "wgrad"
+          },
+          {
+            "kept": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                10,
+                11,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                23,
+                26,
+                27,
+                29,
+                33,
+                34
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                10,
+                11,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                23,
+                26,
+                27,
+                31,
+                32
+              ]
+            ],
+            "root": "top10"
+          },
+          {
+            "kept": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                12,
+                15,
+                18,
+                19,
+                20,
+                22,
+                23,
+                24,
+                25,
+                27,
+                28,
+                30,
+                31,
+                33,
+                34
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                12,
+                15,
+                18,
+                19,
+                20,
+                22,
+                23,
+                24,
+                25,
+                27,
+                28,
+                30,
+                31,
+                33,
+                34
+              ]
+            ],
+            "root": "random20"
+          },
+          {
+            "kept": [
+              [
+                0,
+                1,
+                2,
+                3,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                14,
+                15,
+                17,
+                20,
+                22,
+                23,
+                24,
+                25,
+                26,
+                28,
+                29,
+                30,
+                31,
+                34
+              ],
+              [
+                0,
+                1,
+                2,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                14,
+                15,
+                17,
+                20,
+                22,
+                23,
+                24,
+                25,
+                26,
+                28,
+                29,
+                30,
+                31,
+                34
+              ]
+            ],
+            "root": "random50"
+          },
+          {
+            "kept": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8,
+                10,
+                11,
+                12,
+                13,
+                15,
+                16,
+                19,
+                21,
+                22,
+                24,
+                25,
+                26,
+                33
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                10,
+                11,
+                12,
+                13,
+                15,
+                16,
+                19,
+                21,
+                22,
+                24,
+                25,
+                26,
+                27,
+                33
+              ]
+            ],
+            "root": "random80"
+          },
+          {
+            "kept": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                11,
+                12,
+                14,
+                15,
+                17,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                28,
+                30,
+                31,
+                32,
+                34
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                11,
+                12,
+                14,
+                15,
+                17,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                28,
+                30,
+                31
+              ]
+            ],
+            "root": "prior"
+          }
+        ],
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "sparse": [
+          {
+            "kept": [
+              [
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            "measured": 35,
+            "swaps": 1
+          },
+          {
+            "kept": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                7
+              ]
+            ],
+            "measured": 595,
+            "swaps": 2
+          }
+        ],
+        "step_speedup": 1.066853536297574
+      },
+      "operations": [
+        {
+          "baseline": {
+            "engineId": 62,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 1
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.3323479890823364,
+          "candidate_ms": 0.11473599821329117,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 16,
+          "knobs": {
+            "TILE_SIZE": 2
+          },
+          "signature": "fc6486fc75019431370478591d6921fbc84ecf14f264c384f184030af8b663da",
+          "tensors": {
+            "X": [
+              32,
+              32,
+              96,
+              96
+            ],
+            "dW": [
+              2,
+              32,
+              1,
+              1
+            ],
+            "dY": [
+              32,
+              2,
+              96,
+              96
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 28,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_IDX_MODE": 1,
+              "CUDNN_KNOB_TYPE_REDUCTION_MODE": 0,
+              "CUDNN_KNOB_TYPE_SPECFILT": 0,
+              "CUDNN_KNOB_TYPE_SPLIT_K_BUF": 34,
+              "CUDNN_KNOB_TYPE_SPLIT_K_SLC": 35,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 0,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 17
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.5742999911308289,
+          "candidate_ms": 0.42398399114608765,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 28,
+          "knobs": {
+            "IDX_MODE": 1,
+            "REDUCTION_MODE": 1,
+            "SPECFILT": 0,
+            "SPLIT_K_BUF": 33,
+            "SPLIT_K_SLC": 34,
+            "STAGES": 0,
+            "TILEK": 0,
+            "TILE_SIZE": 17
+          },
+          "signature": "c4e7c4471d996f823bcde15b5013127c0c46ac60dee69c85d8129f1e3fb8eded",
+          "tensors": {
+            "X": [
+              32,
+              32,
+              96,
+              96
+            ],
+            "dW": [
+              32,
+              32,
+              3,
+              3
+            ],
+            "dY": [
+              32,
+              32,
+              96,
+              96
+            ]
+          },
+          "workspace_bytes": 39930303
+        },
+        {
+          "baseline": {
+            "engineId": 18,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_IDX_MODE": 0,
+              "CUDNN_KNOB_TYPE_SPECFILT": 0,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 0,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 3
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.3985759913921356,
+          "candidate_ms": 0.2845599949359894,
+          "direction": "CONV_FORWARD",
+          "engine_id": 18,
+          "knobs": {
+            "IDX_MODE": 0,
+            "SPECFILT": 0,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 5
+          },
+          "signature": "53272e7e9c6019d27ae31eb47c2d861630e2e9e96bdefa510241f085ebe7a195",
+          "tensors": {
+            "W": [
+              128,
+              256,
+              3,
+              3
+            ],
+            "X": [
+              32,
+              256,
+              24,
+              24
+            ],
+            "Y": [
+              32,
+              128,
+              24,
+              24
+            ]
+          },
+          "workspace_bytes": 14745616
+        },
+        {
+          "baseline": {
+            "engineId": 9,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_EDGE": 1,
+              "CUDNN_KNOB_TYPE_KBLOCK": 3,
+              "CUDNN_KNOB_TYPE_LDGA": 3,
+              "CUDNN_KNOB_TYPE_LDGB": 2,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 3
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.21682800352573395,
+          "candidate_ms": 0.1120079979300499,
+          "direction": "CONV_FORWARD",
+          "engine_id": 34,
+          "knobs": {
+            "EDGE": 0,
+            "KBLOCK": 1,
+            "LDGA": 0,
+            "LDGB": 0,
+            "SLICED": 0,
+            "TILE_SIZE": 1
+          },
+          "signature": "7490eabbc2dc14d46b5ae677b32d0983edf6fe3a864803adbd70ea59c59511fb",
+          "tensors": {
+            "W": [
+              64,
+              32,
+              2,
+              2
+            ],
+            "X": [
+              32,
+              32,
+              96,
+              96
+            ],
+            "Y": [
+              32,
+              64,
+              48,
+              48
+            ]
+          },
+          "workspace_bytes": 13952
+        },
+        {
+          "baseline": {
+            "engineId": 28,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_IDX_MODE": 1,
+              "CUDNN_KNOB_TYPE_REDUCTION_MODE": 0,
+              "CUDNN_KNOB_TYPE_SPECFILT": 0,
+              "CUDNN_KNOB_TYPE_SPLIT_K_BUF": 4,
+              "CUDNN_KNOB_TYPE_SPLIT_K_SLC": 5,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 1,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 5
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.2542800009250641,
+          "candidate_ms": 0.1528960019350052,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 28,
+          "knobs": {
+            "IDX_MODE": 1,
+            "REDUCTION_MODE": 0,
+            "SPECFILT": 0,
+            "SPLIT_K_BUF": 12,
+            "SPLIT_K_SLC": 13,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 8
+          },
+          "signature": "9d4071e5bc4670f02f00aa2574802b8a9eaa12d5b471fc2dc964c72dfe2115fd",
+          "tensors": {
+            "X": [
+              32,
+              32,
+              48,
+              48
+            ],
+            "dW": [
+              64,
+              32,
+              3,
+              3
+            ],
+            "dY": [
+              32,
+              64,
+              48,
+              48
+            ]
+          },
+          "workspace_bytes": 15078019
+        },
+        {
+          "baseline": {
+            "engineId": 28,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_IDX_MODE": 1,
+              "CUDNN_KNOB_TYPE_REDUCTION_MODE": 0,
+              "CUDNN_KNOB_TYPE_SPECFILT": 0,
+              "CUDNN_KNOB_TYPE_SPLIT_K_BUF": 31,
+              "CUDNN_KNOB_TYPE_SPLIT_K_SLC": 32,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 0,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 17
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.7124360203742981,
+          "candidate_ms": 0.6295040249824524,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 28,
+          "knobs": {
+            "IDX_MODE": 1,
+            "REDUCTION_MODE": 1,
+            "SPECFILT": 0,
+            "SPLIT_K_BUF": 39,
+            "SPLIT_K_SLC": 40,
+            "STAGES": 0,
+            "TILEK": 0,
+            "TILE_SIZE": 17
+          },
+          "signature": "e8c9e1249817adad470805fbfb0895aa35c3312dcce7c8eec5c7597da866133d",
+          "tensors": {
+            "X": [
+              32,
+              64,
+              96,
+              96
+            ],
+            "dW": [
+              32,
+              64,
+              3,
+              3
+            ],
+            "dY": [
+              32,
+              32,
+              96,
+              96
+            ]
+          },
+          "workspace_bytes": 60494479
+        },
+        {
+          "baseline": {
+            "engineId": 14,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_EDGE": 1,
+              "CUDNN_KNOB_TYPE_KBLOCK": 3,
+              "CUDNN_KNOB_TYPE_LDGA": 3,
+              "CUDNN_KNOB_TYPE_LDGB": 2,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 4
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.5271360278129578,
+          "candidate_ms": 0.464819997549057,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 39,
+          "knobs": {
+            "STAGES": 0,
+            "TILEK": 0,
+            "TILE_SIZE": 4
+          },
+          "signature": "368df596dbae0731c3c4cbe5c61c525e552f16ad44e7df1914eea068b2bcd370",
+          "tensors": {
+            "W": [
+              32,
+              64,
+              3,
+              3
+            ],
+            "dX": [
+              32,
+              64,
+              96,
+              96
+            ],
+            "dY": [
+              32,
+              32,
+              96,
+              96
+            ]
+          },
+          "workspace_bytes": 56659984
+        },
+        {
+          "baseline": {
+            "engineId": 28,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_IDX_MODE": 1,
+              "CUDNN_KNOB_TYPE_REDUCTION_MODE": 0,
+              "CUDNN_KNOB_TYPE_SPECFILT": 0,
+              "CUDNN_KNOB_TYPE_SPLIT_K_BUF": 4,
+              "CUDNN_KNOB_TYPE_SPLIT_K_SLC": 5,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 1,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 5
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.2747879922389984,
+          "candidate_ms": 0.21771599352359772,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 28,
+          "knobs": {
+            "IDX_MODE": 1,
+            "REDUCTION_MODE": 0,
+            "SPECFILT": 0,
+            "SPLIT_K_BUF": 29,
+            "SPLIT_K_SLC": 30,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 5
+          },
+          "signature": "da05ff50df4769585229bc016eca3b452feefe5bc50dab5b1ef2f6716acd7a70",
+          "tensors": {
+            "X": [
+              32,
+              64,
+              48,
+              48
+            ],
+            "dW": [
+              64,
+              64,
+              3,
+              3
+            ],
+            "dY": [
+              32,
+              64,
+              48,
+              48
+            ]
+          },
+          "workspace_bytes": 23225575
+        },
+        {
+          "baseline": {
+            "engineId": 9,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_EDGE": 1,
+              "CUDNN_KNOB_TYPE_KBLOCK": 3,
+              "CUDNN_KNOB_TYPE_LDGA": 3,
+              "CUDNN_KNOB_TYPE_LDGB": 2,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 4
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.16818800568580627,
+          "candidate_ms": 0.12367600202560425,
+          "direction": "CONV_FORWARD",
+          "engine_id": 18,
+          "knobs": {
+            "IDX_MODE": 0,
+            "SPECFILT": 0,
+            "STAGES": 0,
+            "TILEK": 0,
+            "TILE_SIZE": 1
+          },
+          "signature": "6ca9bced67380fc98430439cf56a032098b2b835a34a4cdba325dd75324a2a0f",
+          "tensors": {
+            "W": [
+              64,
+              32,
+              3,
+              3
+            ],
+            "X": [
+              32,
+              32,
+              48,
+              48
+            ],
+            "Y": [
+              32,
+              64,
+              48,
+              48
+            ]
+          },
+          "workspace_bytes": 14192656
+        },
+        {
+          "baseline": {
+            "engineId": 9,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_EDGE": 1,
+              "CUDNN_KNOB_TYPE_KBLOCK": 3,
+              "CUDNN_KNOB_TYPE_LDGA": 3,
+              "CUDNN_KNOB_TYPE_LDGB": 2,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 3
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.13407200574874878,
+          "candidate_ms": 0.09597200155258179,
+          "direction": "CONV_FORWARD",
+          "engine_id": 18,
+          "knobs": {
+            "IDX_MODE": 1,
+            "SPECFILT": 0,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 5
+          },
+          "signature": "6af214869661106ab76a9f6672f6b9dd3df1b683bb4119f5b8b4b2950fbcdc6f",
+          "tensors": {
+            "W": [
+              128,
+              64,
+              2,
+              2
+            ],
+            "X": [
+              32,
+              64,
+              48,
+              48
+            ],
+            "Y": [
+              32,
+              128,
+              24,
+              24
+            ]
+          },
+          "workspace_bytes": 14221328
+        },
+        {
+          "baseline": {
+            "engineId": 28,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_IDX_MODE": 1,
+              "CUDNN_KNOB_TYPE_REDUCTION_MODE": 0,
+              "CUDNN_KNOB_TYPE_SPECFILT": 0,
+              "CUDNN_KNOB_TYPE_SPLIT_K_BUF": -1,
+              "CUDNN_KNOB_TYPE_SPLIT_K_SLC": 36,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 1,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 1
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.20089200139045715,
+          "candidate_ms": 0.16371199488639832,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 28,
+          "knobs": {
+            "IDX_MODE": 1,
+            "REDUCTION_MODE": 0,
+            "SPECFILT": 0,
+            "SPLIT_K_BUF": -1,
+            "SPLIT_K_SLC": 7,
+            "STAGES": 0,
+            "TILEK": 0,
+            "TILE_SIZE": 1
+          },
+          "signature": "ce5b44a95392022965e74eba0b9e85131f8696dbb9cb12d440d8692fc9d6dc1d",
+          "tensors": {
+            "X": [
+              32,
+              128,
+              24,
+              24
+            ],
+            "dW": [
+              128,
+              128,
+              3,
+              3
+            ],
+            "dY": [
+              32,
+              128,
+              24,
+              24
+            ]
+          },
+          "workspace_bytes": 10322239
+        },
+        {
+          "baseline": {
+            "engineId": 30,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_SPECFILT": 0,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 0,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 4
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.12478800117969513,
+          "candidate_ms": 0.09625600278377533,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 30,
+          "knobs": {
+            "SPECFILT": 0,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 5
+          },
+          "signature": "35e7f70d6c211162bd50d2f6fb677b0ee13cb5cd3ac1b0446a0637fa2d20dd8c",
+          "tensors": {
+            "W": [
+              128,
+              64,
+              3,
+              3
+            ],
+            "dX": [
+              32,
+              64,
+              24,
+              24
+            ],
+            "dY": [
+              32,
+              128,
+              24,
+              24
+            ]
+          },
+          "workspace_bytes": 7225360
+        },
+        {
+          "baseline": {
+            "engineId": 18,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_IDX_MODE": 0,
+              "CUDNN_KNOB_TYPE_SPECFILT": 0,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 0,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.11084800213575363,
+          "candidate_ms": 0.08243200182914734,
+          "direction": "CONV_FORWARD",
+          "engine_id": 18,
+          "knobs": {
+            "IDX_MODE": 0,
+            "SPECFILT": 0,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 5
+          },
+          "signature": "24454c0a74ba0dbf37b2d5d56c68ca57a3848a6b9a120503ea3f865d24dce090",
+          "tensors": {
+            "W": [
+              256,
+              128,
+              3,
+              3
+            ],
+            "X": [
+              32,
+              128,
+              12,
+              12
+            ],
+            "Y": [
+              32,
+              256,
+              12,
+              12
+            ]
+          },
+          "workspace_bytes": 4128784
+        },
+        {
+          "baseline": {
+            "engineId": 28,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_IDX_MODE": 1,
+              "CUDNN_KNOB_TYPE_REDUCTION_MODE": 1,
+              "CUDNN_KNOB_TYPE_SPECFILT": 0,
+              "CUDNN_KNOB_TYPE_SPLIT_K_BUF": 2,
+              "CUDNN_KNOB_TYPE_SPLIT_K_SLC": 3,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 1,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 8
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.13370800018310547,
+          "candidate_ms": 0.10557200014591217,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 28,
+          "knobs": {
+            "IDX_MODE": 1,
+            "REDUCTION_MODE": 0,
+            "SPECFILT": 0,
+            "SPLIT_K_BUF": 10,
+            "SPLIT_K_SLC": 11,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 5
+          },
+          "signature": "04f7291ac80744eb2982af9193e99cd942c6a8e484dc535f832412791d1d694f",
+          "tensors": {
+            "X": [
+              32,
+              64,
+              24,
+              24
+            ],
+            "dW": [
+              128,
+              64,
+              3,
+              3
+            ],
+            "dY": [
+              32,
+              128,
+              24,
+              24
+            ]
+          },
+          "workspace_bytes": 10175431
+        },
+        {
+          "baseline": {
+            "engineId": 42,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_SPLIT_K_BUF": -1,
+              "CUDNN_KNOB_TYPE_SPLIT_K_SLC": 128,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 0,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.11653999984264374,
+          "candidate_ms": 0.0890439972281456,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 31,
+          "knobs": {
+            "REDUCTION_MODE": 0,
+            "SPECFILT": 0,
+            "SPLIT_K_BUF": -1,
+            "SPLIT_K_SLC": 128,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 5
+          },
+          "signature": "9c7936c3215d8aecca8c7c9ad69646900a30acc684abf6619db474a4fa198ea8",
+          "tensors": {
+            "W": [
+              256,
+              128,
+              3,
+              3
+            ],
+            "dX": [
+              32,
+              128,
+              12,
+              12
+            ],
+            "dY": [
+              32,
+              256,
+              12,
+              12
+            ]
+          },
+          "workspace_bytes": 6489391
+        },
+        {
+          "baseline": {
+            "engineId": 28,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_IDX_MODE": 1,
+              "CUDNN_KNOB_TYPE_REDUCTION_MODE": 0,
+              "CUDNN_KNOB_TYPE_SPECFILT": 0,
+              "CUDNN_KNOB_TYPE_SPLIT_K_BUF": -1,
+              "CUDNN_KNOB_TYPE_SPLIT_K_SLC": 4,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 1,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 8
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.11453600227832794,
+          "candidate_ms": 0.09036800265312195,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 28,
+          "knobs": {
+            "IDX_MODE": 1,
+            "REDUCTION_MODE": 0,
+            "SPECFILT": 0,
+            "SPLIT_K_BUF": -1,
+            "SPLIT_K_SLC": 5,
+            "STAGES": 0,
+            "TILEK": 0,
+            "TILE_SIZE": 7
+          },
+          "signature": "52020f1d4a3ce57196eab7a4836f7090dff9c0fbd4dcd4546c14f8a4995c4f2d",
+          "tensors": {
+            "X": [
+              32,
+              128,
+              12,
+              12
+            ],
+            "dW": [
+              256,
+              128,
+              3,
+              3
+            ],
+            "dY": [
+              32,
+              256,
+              12,
+              12
+            ]
+          },
+          "workspace_bytes": 5308879
+        },
+        {
+          "baseline": {
+            "engineId": 18,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_IDX_MODE": 0,
+              "CUDNN_KNOB_TYPE_SPECFILT": 0,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 0,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.17762799561023712,
+          "candidate_ms": 0.15864400565624237,
+          "direction": "CONV_FORWARD",
+          "engine_id": 18,
+          "knobs": {
+            "IDX_MODE": 0,
+            "SPECFILT": 0,
+            "STAGES": 0,
+            "TILEK": 0,
+            "TILE_SIZE": 1
+          },
+          "signature": "08a0f6ab40297798c745e6f7a47ba56173fad46afa429a1fb93a1de7df4fc5c8",
+          "tensors": {
+            "W": [
+              128,
+              128,
+              3,
+              3
+            ],
+            "X": [
+              32,
+              128,
+              24,
+              24
+            ],
+            "Y": [
+              32,
+              128,
+              24,
+              24
+            ]
+          },
+          "workspace_bytes": 9732112
+        },
+        {
+          "baseline": {
+            "engineId": 31,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_REDUCTION_MODE": 0,
+              "CUDNN_KNOB_TYPE_SPECFILT": 0,
+              "CUDNN_KNOB_TYPE_SPLIT_K_BUF": -1,
+              "CUDNN_KNOB_TYPE_SPLIT_K_SLC": 128,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 0,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.168380007147789,
+          "candidate_ms": 0.150176003575325,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 48,
+          "knobs": {
+            "SPLIT_K_BUF": -1,
+            "SPLIT_K_SLC": 128,
+            "STAGES": 0,
+            "TILEK": 0,
+            "TILE_SIZE": 7
+          },
+          "signature": "25b6a48684992f69f44d73d064be37a9002aa7f2a71e1fe51ea11a7f62527fbb",
+          "tensors": {
+            "W": [
+              256,
+              256,
+              3,
+              3
+            ],
+            "dX": [
+              32,
+              256,
+              12,
+              12
+            ],
+            "dY": [
+              32,
+              256,
+              12,
+              12
+            ]
+          },
+          "workspace_bytes": 10750159
+        },
+        {
+          "baseline": {
+            "engineId": 28,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_IDX_MODE": 1,
+              "CUDNN_KNOB_TYPE_REDUCTION_MODE": 0,
+              "CUDNN_KNOB_TYPE_SPECFILT": 0,
+              "CUDNN_KNOB_TYPE_SPLIT_K_BUF": 19,
+              "CUDNN_KNOB_TYPE_SPLIT_K_SLC": 20,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 0,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 1
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.12444400042295456,
+          "candidate_ms": 0.10668399930000305,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 28,
+          "knobs": {
+            "IDX_MODE": 1,
+            "REDUCTION_MODE": 0,
+            "SPECFILT": 0,
+            "SPLIT_K_BUF": 11,
+            "SPLIT_K_SLC": 12,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 5
+          },
+          "signature": "f3764fee505cc4772997fdc46f615c1e67d57c96c260aa1af3ed1487c8558f1e",
+          "tensors": {
+            "X": [
+              32,
+              64,
+              48,
+              48
+            ],
+            "dW": [
+              128,
+              64,
+              2,
+              2
+            ],
+            "dY": [
+              32,
+              128,
+              24,
+              24
+            ]
+          },
+          "workspace_bytes": 15663663
+        },
+        {
+          "baseline": {
+            "engineId": 28,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_IDX_MODE": 1,
+              "CUDNN_KNOB_TYPE_REDUCTION_MODE": 0,
+              "CUDNN_KNOB_TYPE_SPECFILT": 0,
+              "CUDNN_KNOB_TYPE_SPLIT_K_BUF": -1,
+              "CUDNN_KNOB_TYPE_SPLIT_K_SLC": 32,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 1,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 5
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.3696640133857727,
+          "candidate_ms": 0.3531239926815033,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 28,
+          "knobs": {
+            "IDX_MODE": 1,
+            "REDUCTION_MODE": 0,
+            "SPECFILT": 0,
+            "SPLIT_K_BUF": 10,
+            "SPLIT_K_SLC": 11,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 5
+          },
+          "signature": "17af204d097811f44c7c3bd6cc1874d5d5c643ab4668f08e6cdda807a6ce15a8",
+          "tensors": {
+            "X": [
+              32,
+              128,
+              48,
+              48
+            ],
+            "dW": [
+              64,
+              128,
+              3,
+              3
+            ],
+            "dY": [
+              32,
+              64,
+              48,
+              48
+            ]
+          },
+          "workspace_bytes": 31409095
+        },
+        {
+          "baseline": {
+            "engineId": 28,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_IDX_MODE": 1,
+              "CUDNN_KNOB_TYPE_REDUCTION_MODE": 1,
+              "CUDNN_KNOB_TYPE_SPECFILT": 0,
+              "CUDNN_KNOB_TYPE_SPLIT_K_BUF": -1,
+              "CUDNN_KNOB_TYPE_SPLIT_K_SLC": 5,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 0,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 7
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.30616798996925354,
+          "candidate_ms": 0.28979599475860596,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 28,
+          "knobs": {
+            "IDX_MODE": 1,
+            "REDUCTION_MODE": 0,
+            "SPECFILT": 0,
+            "SPLIT_K_BUF": -1,
+            "SPLIT_K_SLC": 9,
+            "STAGES": 0,
+            "TILEK": 0,
+            "TILE_SIZE": 7
+          },
+          "signature": "8bf76fede7a7d7a9f6cbdbc901a3b65e4e96623b878a5926670f991ff71bf74a",
+          "tensors": {
+            "X": [
+              32,
+              256,
+              24,
+              24
+            ],
+            "dW": [
+              128,
+              256,
+              3,
+              3
+            ],
+            "dY": [
+              32,
+              128,
+              24,
+              24
+            ]
+          },
+          "workspace_bytes": 15925711
+        },
+        {
+          "baseline": {
+            "engineId": 30,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_EDGE": 1,
+              "CUDNN_KNOB_TYPE_KBLOCK": 0,
+              "CUDNN_KNOB_TYPE_LDGA": 0,
+              "CUDNN_KNOB_TYPE_LDGB": 0,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 2
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.0942320004105568,
+          "candidate_ms": 0.07902400195598602,
+          "direction": "CONV_FORWARD",
+          "engine_id": 34,
+          "knobs": {
+            "EDGE": 1,
+            "KBLOCK": 0,
+            "LDGA": 0,
+            "LDGB": 0,
+            "SLICED": 0,
+            "TILE_SIZE": 2
+          },
+          "signature": "463fc26a25f0a125f6d6b4ceec5cfc1396433e5204da6b54f90f13ed4809f73a",
+          "tensors": {
+            "W": [
+              32,
+              3,
+              3,
+              3
+            ],
+            "X": [
+              32,
+              3,
+              96,
+              96
+            ],
+            "Y": [
+              32,
+              32,
+              96,
+              96
+            ]
+          },
+          "workspace_bytes": 55424
+        },
+        {
+          "baseline": {
+            "engineId": 30,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_SPECFILT": 0,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 0,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.1756719946861267,
+          "candidate_ms": 0.16053199768066406,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 39,
+          "knobs": {
+            "STAGES": 0,
+            "TILEK": 0,
+            "TILE_SIZE": 7
+          },
+          "signature": "1eb1c4411a350eae9323f99ba1a55b56e016f189e2f73e070b1184393c92cb26",
+          "tensors": {
+            "W": [
+              128,
+              128,
+              3,
+              3
+            ],
+            "dX": [
+              32,
+              128,
+              24,
+              24
+            ],
+            "dY": [
+              32,
+              128,
+              24,
+              24
+            ]
+          },
+          "workspace_bytes": 9732112
+        },
+        {
+          "baseline": {
+            "engineId": 19,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_IDX_MODE": 0,
+              "CUDNN_KNOB_TYPE_REDUCTION_MODE": 0,
+              "CUDNN_KNOB_TYPE_SPECFILT": 0,
+              "CUDNN_KNOB_TYPE_SPLIT_K_BUF": -1,
+              "CUDNN_KNOB_TYPE_SPLIT_K_SLC": 128,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 0,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.16767999529838562,
+          "candidate_ms": 0.1531040072441101,
+          "direction": "CONV_FORWARD",
+          "engine_id": 19,
+          "knobs": {
+            "IDX_MODE": 0,
+            "REDUCTION_MODE": 0,
+            "SPECFILT": 0,
+            "SPLIT_K_BUF": -1,
+            "SPLIT_K_SLC": 128,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 5
+          },
+          "signature": "073144386b9026fb47bfef417fbe265cf282e228188569e6fba53d333e520e0d",
+          "tensors": {
+            "W": [
+              256,
+              256,
+              3,
+              3
+            ],
+            "X": [
+              32,
+              256,
+              12,
+              12
+            ],
+            "Y": [
+              32,
+              256,
+              12,
+              12
+            ]
+          },
+          "workspace_bytes": 10619311
+        },
+        {
+          "baseline": {
+            "engineId": 18,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_IDX_MODE": 0,
+              "CUDNN_KNOB_TYPE_SPECFILT": 0,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 0,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 4
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.3476479947566986,
+          "candidate_ms": 0.3343360126018524,
+          "direction": "CONV_FORWARD",
+          "engine_id": 18,
+          "knobs": {
+            "IDX_MODE": 0,
+            "SPECFILT": 0,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 5
+          },
+          "signature": "6b32b28567ebdb3049ee2ccbd81d41a5c6a284bbf296d9560b56b607890940be",
+          "tensors": {
+            "W": [
+              64,
+              128,
+              3,
+              3
+            ],
+            "X": [
+              32,
+              128,
+              48,
+              48
+            ],
+            "Y": [
+              32,
+              64,
+              48,
+              48
+            ]
+          },
+          "workspace_bytes": 28459024
+        },
+        {
+          "baseline": {
+            "engineId": 18,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_IDX_MODE": 0,
+              "CUDNN_KNOB_TYPE_SPECFILT": 0,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 0,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 4
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.20697200298309326,
+          "candidate_ms": 0.19379200041294098,
+          "direction": "CONV_FORWARD",
+          "engine_id": 18,
+          "knobs": {
+            "IDX_MODE": 0,
+            "SPECFILT": 0,
+            "STAGES": 0,
+            "TILEK": 0,
+            "TILE_SIZE": 1
+          },
+          "signature": "834b68f7d46096f4ffeea5c2f4449e8b45fe55eb0c16f3cbcd216ed667ed7276",
+          "tensors": {
+            "W": [
+              64,
+              64,
+              3,
+              3
+            ],
+            "X": [
+              32,
+              64,
+              48,
+              48
+            ],
+            "Y": [
+              32,
+              64,
+              48,
+              48
+            ]
+          },
+          "workspace_bytes": 18948112
+        },
+        {
+          "baseline": {
+            "engineId": 18,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_IDX_MODE": 0,
+              "CUDNN_KNOB_TYPE_SPECFILT": 0,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 0,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.10453200340270996,
+          "candidate_ms": 0.09387999773025513,
+          "direction": "CONV_FORWARD",
+          "engine_id": 18,
+          "knobs": {
+            "IDX_MODE": 0,
+            "SPECFILT": 0,
+            "STAGES": 0,
+            "TILEK": 0,
+            "TILE_SIZE": 1
+          },
+          "signature": "746dca78d0b18e5d458c45e9890d892b9cd4ad579def041ecdad214596f4fde2",
+          "tensors": {
+            "W": [
+              128,
+              64,
+              3,
+              3
+            ],
+            "X": [
+              32,
+              64,
+              24,
+              24
+            ],
+            "Y": [
+              32,
+              128,
+              24,
+              24
+            ]
+          },
+          "workspace_bytes": 7225360
+        },
+        {
+          "baseline": {
+            "engineId": 28,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_IDX_MODE": 1,
+              "CUDNN_KNOB_TYPE_REDUCTION_MODE": 1,
+              "CUDNN_KNOB_TYPE_SPECFILT": 0,
+              "CUDNN_KNOB_TYPE_SPLIT_K_BUF": 36,
+              "CUDNN_KNOB_TYPE_SPLIT_K_SLC": 37,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 1,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 5
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.19474400579929352,
+          "candidate_ms": 0.18585599958896637,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 28,
+          "knobs": {
+            "IDX_MODE": 1,
+            "REDUCTION_MODE": 0,
+            "SPECFILT": 0,
+            "SPLIT_K_BUF": 16,
+            "SPLIT_K_SLC": 17,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 8
+          },
+          "signature": "d26133318fb47943404e8b9671ded9d4bf6d3d89a000d6d9ecaff4bc94bf5ec0",
+          "tensors": {
+            "X": [
+              32,
+              32,
+              96,
+              96
+            ],
+            "dW": [
+              64,
+              32,
+              2,
+              2
+            ],
+            "dY": [
+              32,
+              64,
+              48,
+              48
+            ]
+          },
+          "workspace_bytes": 28852671
+        },
+        {
+          "baseline": {
+            "engineId": 28,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_IDX_MODE": 1,
+              "CUDNN_KNOB_TYPE_REDUCTION_MODE": 0,
+              "CUDNN_KNOB_TYPE_SPECFILT": 0,
+              "CUDNN_KNOB_TYPE_SPLIT_K_BUF": -1,
+              "CUDNN_KNOB_TYPE_SPLIT_K_SLC": 3,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 1,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 8
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.0791039988398552,
+          "candidate_ms": 0.0719280019402504,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 28,
+          "knobs": {
+            "IDX_MODE": 1,
+            "REDUCTION_MODE": 0,
+            "SPECFILT": 0,
+            "SPLIT_K_BUF": 3,
+            "SPLIT_K_SLC": 4,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 1
+          },
+          "signature": "ee1c3d7416955368e3416dd3cfb88869fbf16ab98e21554e063ea92c72d95edb",
+          "tensors": {
+            "X": [
+              32,
+              128,
+              24,
+              24
+            ],
+            "dW": [
+              256,
+              128,
+              2,
+              2
+            ],
+            "dY": [
+              32,
+              256,
+              12,
+              12
+            ]
+          },
+          "workspace_bytes": 8913327
+        },
+        {
+          "baseline": {
+            "engineId": 30,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_SPECFILT": 0,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 0,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.28142398595809937,
+          "candidate_ms": 0.27663999795913696,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 39,
+          "knobs": {
+            "STAGES": 0,
+            "TILEK": 0,
+            "TILE_SIZE": 7
+          },
+          "signature": "e4128f7c6c6a09414ac25b6d904335587ec4cafef6fa6c1cae2a0345adb113fb",
+          "tensors": {
+            "W": [
+              128,
+              256,
+              3,
+              3
+            ],
+            "dX": [
+              32,
+              256,
+              24,
+              24
+            ],
+            "dY": [
+              32,
+              128,
+              24,
+              24
+            ]
+          },
+          "workspace_bytes": 14745616
+        },
+        {
+          "baseline": {
+            "engineId": 39,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 0,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.08059599995613098,
+          "candidate_ms": 0.0764160007238388,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 39,
+          "knobs": {
+            "STAGES": 0,
+            "TILEK": 0,
+            "TILE_SIZE": 7
+          },
+          "signature": "2a7fc263c353cbf35683cda7dd07373ed8af2f32ea29552a4cfd846bb5af6530",
+          "tensors": {
+            "W": [
+              256,
+              128,
+              2,
+              2
+            ],
+            "dX": [
+              32,
+              128,
+              24,
+              24
+            ],
+            "dY": [
+              32,
+              256,
+              12,
+              12
+            ]
+          },
+          "workspace_bytes": 7340048
+        },
+        {
+          "baseline": {
+            "engineId": 30,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_SPECFILT": 0,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 0,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 4
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.20787200331687927,
+          "candidate_ms": 0.20470400154590607,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 39,
+          "knobs": {
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 5
+          },
+          "signature": "8d61c02b892d3e888e0df908176122152941db924110e88317583fe780de14b1",
+          "tensors": {
+            "W": [
+              64,
+              64,
+              3,
+              3
+            ],
+            "dX": [
+              32,
+              64,
+              48,
+              48
+            ],
+            "dY": [
+              32,
+              64,
+              48,
+              48
+            ]
+          },
+          "workspace_bytes": 18948112
+        },
+        {
+          "baseline": {
+            "engineId": 39,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 0,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 7
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.19840000569820404,
+          "candidate_ms": 0.19661200046539307,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 39,
+          "knobs": {
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 5
+          },
+          "signature": "f7c77573d954bd8aaf514a5d2b28b184153bf3623a448914888cc9dee579cd27",
+          "tensors": {
+            "W": [
+              64,
+              32,
+              2,
+              2
+            ],
+            "dX": [
+              32,
+              32,
+              96,
+              96
+            ],
+            "dY": [
+              32,
+              64,
+              48,
+              48
+            ]
+          },
+          "workspace_bytes": 28327952
+        },
+        {
+          "baseline": {
+            "engineId": 18,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_IDX_MODE": 0,
+              "CUDNN_KNOB_TYPE_SPECFILT": 0,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 1,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 5
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.06784000247716904,
+          "candidate_ms": 0.06635600328445435,
+          "direction": "CONV_FORWARD",
+          "engine_id": 18,
+          "knobs": {
+            "IDX_MODE": 1,
+            "SPECFILT": 0,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 5
+          },
+          "signature": "26e560dcad6fc437138c4ca7d4256422c0fb0d9b0c24fad0025509e73a45bee2",
+          "tensors": {
+            "W": [
+              256,
+              128,
+              2,
+              2
+            ],
+            "X": [
+              32,
+              128,
+              24,
+              24
+            ],
+            "Y": [
+              32,
+              256,
+              12,
+              12
+            ]
+          },
+          "workspace_bytes": 7340048
+        },
+        {
+          "baseline": {
+            "engineId": 58,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 1
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.04093199968338013,
+          "candidate_ms": 0.04076400026679039,
+          "direction": "CONV_FORWARD",
+          "engine_id": 58,
+          "knobs": {
+            "WORKSPACE": 0
+          },
+          "signature": "0ffc040222a54202d4e8344abd5e3db116d645b8bbf0400a2683ef1be20a1be0",
+          "tensors": {
+            "W": [
+              2,
+              32,
+              1,
+              1
+            ],
+            "X": [
+              32,
+              32,
+              96,
+              96
+            ],
+            "Y": [
+              32,
+              2,
+              96,
+              96
+            ]
+          },
+          "workspace_bytes": 0
+        }
+      ],
+      "training": {
+        "trained": {
+          "status": "keep_default",
+          "challenger_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "training": [
+            {
+              "baseline_epochs": [
+                3.6962586150002608,
+                3.133252570001787,
+                3.135294175997842
+              ],
+              "baseline_metric": 0.7383600473403931,
+              "candidate_epochs": [
+                3.892293550001341,
+                2.9400391569979547,
+                2.941604976000235
+              ],
+              "candidate_metric": 0.7245582342147827,
+              "executions": 16128,
+              "failures": 0,
+              "first_arm": "baseline",
+              "metric": "mean_iou",
+              "reasons": [
+                "test_quality"
+              ],
+              "seed": 1743,
+              "speedup": 1.0195282274341024
+            },
+            {
+              "baseline_epochs": [
+                3.6764895079977578,
+                3.1130682330003765,
+                3.1176826169976266
+              ],
+              "baseline_metric": 0.7370980381965637,
+              "candidate_epochs": [
+                3.843191921001562,
+                2.9402019160006603,
+                2.9398133180002333
+              ],
+              "candidate_metric": 0.736950159072876,
+              "executions": 16128,
+              "failures": 0,
+              "first_arm": "candidate",
+              "metric": "mean_iou",
+              "reasons": [],
+              "seed": 1744,
+              "speedup": 1.0189272119846406
+            },
+            {
+              "baseline_epochs": [
+                3.662296286998753,
+                3.1086120489999303,
+                3.1139582250034437
+              ],
+              "baseline_metric": 0.7503701448440552,
+              "candidate_epochs": [
+                3.85137378500076,
+                2.930991114997596,
+                2.933004416998301
+              ],
+              "candidate_metric": 0.7486894726753235,
+              "executions": 16128,
+              "failures": 0,
+              "first_arm": "candidate",
+              "metric": "mean_iou",
+              "reasons": [],
+              "seed": 1745,
+              "speedup": 1.017446299618167
+            },
+            {
+              "baseline_epochs": [
+                3.673999669001205,
+                3.11253878700154,
+                3.1115259819998755
+              ],
+              "baseline_metric": 0.7501838207244873,
+              "candidate_epochs": [
+                3.870224985999812,
+                2.9411477809990174,
+                2.941272955002205
+              ],
+              "candidate_metric": 0.7453759908676147,
+              "executions": 16128,
+              "failures": 0,
+              "first_arm": "baseline",
+              "metric": "mean_iou",
+              "reasons": [],
+              "seed": 1746,
+              "speedup": 1.0149106939949162
+            }
+          ],
+          "all_epochs": {
+            "baseline_seconds": 39.6549767180004,
+            "candidate_seconds": 38.96515987699968,
+            "time_change_pct": -1.7395467053384905
+          },
+          "after_first_epoch": {
+            "baseline_seconds": 24.94593263900242,
+            "candidate_seconds": 23.508075634996203,
+            "time_change_pct": -5.763893556571864
+          }
+        },
+        "second": {
+          "status": "keep_default",
+          "challenger_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            16,
+            17,
+            18,
+            21,
+            22,
+            23,
+            25,
+            27,
+            31,
+            33,
+            34
+          ],
+          "training": [
+            {
+              "baseline_epochs": [
+                3.6714676869996765,
+                3.107831918001466,
+                3.1063957740007027
+              ],
+              "baseline_metric": 0.7383600473403931,
+              "candidate_epochs": [
+                3.818961897002737,
+                2.94936036999934,
+                2.9554784549982287
+              ],
+              "candidate_metric": 0.7305473685264587,
+              "executions": 12098,
+              "failures": 0,
+              "first_arm": "baseline",
+              "metric": "mean_iou",
+              "reasons": [],
+              "seed": 1743,
+              "speedup": 1.0166493186800147
+            },
+            {
+              "baseline_epochs": [
+                3.680088684999646,
+                3.1115442519985663,
+                3.117321803998493
+              ],
+              "baseline_metric": 0.7370980381965637,
+              "candidate_epochs": [
+                3.8263942199992016,
+                2.9470238979993155,
+                2.9490397199988365
+              ],
+              "candidate_metric": 0.7309338450431824,
+              "executions": 12098,
+              "failures": 0,
+              "first_arm": "candidate",
+              "metric": "mean_iou",
+              "reasons": [],
+              "seed": 1744,
+              "speedup": 1.0191820737211617
+            },
+            {
+              "baseline_epochs": [
+                3.6874248829990393,
+                3.1160690409997187,
+                3.120615034000366
+              ],
+              "baseline_metric": 0.7503701448440552,
+              "candidate_epochs": [
+                3.837119709001854,
+                2.954747176001547,
+                2.9585635360017477
+              ],
+              "candidate_metric": 0.7548186779022217,
+              "executions": 12098,
+              "failures": 0,
+              "first_arm": "candidate",
+              "metric": "mean_iou",
+              "reasons": [],
+              "seed": 1745,
+              "speedup": 1.017812396939916
+            },
+            {
+              "baseline_epochs": [
+                3.692248806000862,
+                3.1227857089979807,
+                3.123905032996845
+              ],
+              "baseline_metric": 0.7501838207244873,
+              "candidate_epochs": [
+                3.8621720070004812,
+                2.9607536219991744,
+                2.9618005820011604
+              ],
+              "candidate_metric": 0.7369048595428467,
+              "executions": 12098,
+              "failures": 0,
+              "first_arm": "baseline",
+              "metric": "mean_iou",
+              "reasons": [
+                "test_quality"
+              ],
+              "seed": 1746,
+              "speedup": 1.0157606185057577
+            }
+          ],
+          "all_epochs": {
+            "baseline_seconds": 39.65769862599336,
+            "candidate_seconds": 38.981415192003624,
+            "time_change_pct": -1.7053017633919754
+          },
+          "after_first_epoch": {
+            "baseline_seconds": 24.92646856499414,
+            "candidate_seconds": 23.63676735899935,
+            "time_change_pct": -5.174022957291269
+          }
+        }
+      }
+    },
+    "mobile": {
+      "workload": {
+        "batch_size": 128,
+        "cache_dir": null,
+        "cuda_step_timing": false,
+        "data_dir": "data",
+        "device": "cuda:0",
+        "download": false,
+        "engine_trace": false,
+        "epochs": 3,
+        "eval_limit": null,
+        "max_vram_fraction": 0.85,
+        "model": "mobilenet_v3_small",
+        "plugin": null,
+        "policy": "default",
+        "precision": "fp16",
+        "profile": true,
+        "seed": 1729,
+        "shape": [
+          32,
+          32
+        ],
+        "trace_dir": null,
+        "train_limit": null,
+        "trials": 4,
+        "workers": 2
+      },
+      "search": {
+        "forest": {
+          "group_size": 8,
+          "max_swaps": 2,
+          "names": null,
+          "prior_path": null,
+          "seed": 1729
+        },
+        "pairs": 1,
+        "passes": 1,
+        "recheck": 0,
+        "steps": 1,
+        "warmup": 1,
+        "width": 2
+      },
+      "summary": {
+        "all_ms": 19.476067250252527,
+        "candidate_ms": 18.829577500582673,
+        "default_ms": 19.296836249850458,
+        "default_won": false,
+        "disputed_forks": 573,
+        "eligible": 79,
+        "finalists": 31,
+        "forks": 711,
+        "matched": 79,
+        "roots": [
+          {
+            "kept": [
+              [
+                0,
+                1,
+                2,
+                3,
+                7,
+                8,
+                10,
+                11,
+                14,
+                15,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                27,
+                28,
+                31,
+                32,
+                34,
+                36,
+                37,
+                40,
+                41,
+                42,
+                43,
+                45,
+                46,
+                47,
+                48,
+                50,
+                51,
+                52,
+                54,
+                59,
+                60,
+                61,
+                63,
+                64,
+                65,
+                67,
+                68,
+                69,
+                72,
+                73,
+                76,
+                78
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                7,
+                8,
+                10,
+                11,
+                14,
+                15,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                27,
+                28,
+                31,
+                32,
+                34,
+                36,
+                37,
+                40,
+                41,
+                42,
+                43,
+                45,
+                46,
+                47,
+                48,
+                50,
+                51,
+                52,
+                54,
+                59,
+                60,
+                61,
+                63,
+                64,
+                65,
+                67,
+                68,
+                69,
+                72,
+                73,
+                75
+              ]
+            ],
+            "root": "default"
+          },
+          {
+            "kept": [
+              [
+                0,
+                7,
+                8,
+                12,
+                13,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                23,
+                25,
+                27,
+                28,
+                29,
+                30,
+                32,
+                35,
+                36,
+                38,
+                40,
+                42,
+                43,
+                44,
+                56,
+                57,
+                60,
+                61,
+                63,
+                65,
+                70,
+                72,
+                73,
+                74,
+                76,
+                77
+              ],
+              [
+                7,
+                8,
+                12,
+                13,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                23,
+                25,
+                27,
+                28,
+                29,
+                30,
+                32,
+                35,
+                36,
+                38,
+                40,
+                42,
+                43,
+                44,
+                56,
+                57,
+                60,
+                61,
+                63,
+                65,
+                70,
+                72,
+                73,
+                74,
+                76,
+                77
+              ]
+            ],
+            "root": "all"
+          },
+          {
+            "kept": [
+              [
+                0,
+                1,
+                2,
+                5,
+                9,
+                13,
+                14,
+                16,
+                20,
+                23,
+                27,
+                30,
+                31,
+                32,
+                34,
+                35,
+                41,
+                42,
+                43,
+                44,
+                50,
+                51,
+                53,
+                54,
+                55,
+                56,
+                58,
+                59,
+                62,
+                65,
+                68,
+                70,
+                71,
+                73,
+                75,
+                77,
+                78
+              ],
+              [
+                0,
+                1,
+                2,
+                5,
+                9,
+                13,
+                14,
+                16,
+                20,
+                23,
+                27,
+                30,
+                31,
+                32,
+                34,
+                35,
+                41,
+                42,
+                43,
+                44,
+                50,
+                51,
+                53,
+                54,
+                55,
+                56,
+                58,
+                59,
+                62,
+                65,
+                68,
+                70,
+                71,
+                73,
+                75,
+                78
+              ]
+            ],
+            "root": "forward"
+          },
+          {
+            "kept": [
+              [
+                0,
+                2,
+                4,
+                5,
+                6,
+                8,
+                11,
+                14,
+                15,
+                16,
+                18,
+                19,
+                20,
+                21,
+                23,
+                24,
+                39,
+                43,
+                47,
+                50,
+                51,
+                52,
+                53,
+                54,
+                55,
+                56,
+                57,
+                59,
+                61,
+                62,
+                65,
+                68,
+                69,
+                70,
+                73,
+                74,
+                75,
+                77,
+                78
+              ],
+              [
+                0,
+                2,
+                4,
+                5,
+                6,
+                8,
+                11,
+                14,
+                15,
+                16,
+                18,
+                19,
+                20,
+                21,
+                23,
+                24,
+                39,
+                43,
+                47,
+                50,
+                51,
+                52,
+                53,
+                54,
+                55,
+                56,
+                57,
+                59,
+                61,
+                62,
+                65,
+                68,
+                69,
+                70,
+                73,
+                74,
+                75,
+                77
+              ]
+            ],
+            "root": "dgrad"
+          },
+          {
+            "kept": [
+              [
+                0,
+                1,
+                3,
+                4,
+                5,
+                6,
+                9,
+                10,
+                11,
+                14,
+                15,
+                16,
+                19,
+                20,
+                22,
+                23,
+                25,
+                28,
+                30,
+                33,
+                36,
+                38,
+                39,
+                41,
+                42,
+                43,
+                52,
+                54,
+                57,
+                58,
+                59,
+                60,
+                61,
+                64,
+                65,
+                66,
+                67,
+                68,
+                70,
+                71,
+                72,
+                76
+              ],
+              [
+                0,
+                1,
+                3,
+                4,
+                5,
+                6,
+                9,
+                10,
+                11,
+                14,
+                15,
+                16,
+                19,
+                20,
+                22,
+                23,
+                25,
+                28,
+                30,
+                33,
+                36,
+                38,
+                39,
+                41,
+                42,
+                43,
+                52,
+                54,
+                57,
+                58,
+                59,
+                60,
+                61,
+                64,
+                65,
+                66,
+                67,
+                68,
+                70,
+                71,
+                72,
+                76,
+                77,
+                78
+              ]
+            ],
+            "root": "wgrad"
+          },
+          {
+            "kept": [
+              [
+                0,
+                3,
+                5,
+                7,
+                8,
+                9,
+                10,
+                12,
+                13,
+                17,
+                18,
+                22,
+                23,
+                24,
+                26,
+                28,
+                29,
+                31,
+                34,
+                35,
+                37,
+                42,
+                46,
+                47,
+                48,
+                51,
+                56,
+                59,
+                61,
+                62,
+                63,
+                64,
+                65,
+                66,
+                67,
+                70,
+                73,
+                74,
+                75,
+                76,
+                77
+              ],
+              [
+                0,
+                3,
+                5,
+                7,
+                8,
+                9,
+                10,
+                12,
+                13,
+                17,
+                18,
+                22,
+                23,
+                24,
+                26,
+                28,
+                29,
+                31,
+                34,
+                35,
+                37,
+                42,
+                46,
+                47,
+                48,
+                51,
+                56,
+                59,
+                61,
+                62,
+                63,
+                64,
+                65,
+                66,
+                67,
+                70,
+                72,
+                73,
+                74,
+                75,
+                77
+              ]
+            ],
+            "root": "top10"
+          },
+          {
+            "kept": [
+              [
+                2,
+                3,
+                5,
+                12,
+                16,
+                19,
+                20,
+                22,
+                24,
+                25,
+                27,
+                28,
+                29,
+                32,
+                37,
+                38,
+                39,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                50,
+                51,
+                54,
+                55,
+                60,
+                61,
+                63,
+                71,
+                73,
+                76,
+                77
+              ],
+              [
+                2,
+                3,
+                5,
+                12,
+                16,
+                19,
+                20,
+                22,
+                24,
+                25,
+                27,
+                28,
+                29,
+                32,
+                35,
+                37,
+                38,
+                39,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                50,
+                51,
+                54,
+                55,
+                60,
+                61,
+                63,
+                71,
+                73,
+                76,
+                77
+              ]
+            ],
+            "root": "random20"
+          },
+          {
+            "kept": [
+              [
+                1,
+                2,
+                4,
+                5,
+                7,
+                11,
+                13,
+                14,
+                17,
+                22,
+                23,
+                27,
+                28,
+                30,
+                32,
+                34,
+                35,
+                38,
+                39,
+                40,
+                42,
+                43,
+                54,
+                57,
+                58,
+                65,
+                70,
+                73,
+                75,
+                76,
+                77,
+                78
+              ],
+              [
+                1,
+                2,
+                4,
+                5,
+                7,
+                9,
+                11,
+                13,
+                14,
+                17,
+                22,
+                23,
+                27,
+                28,
+                30,
+                32,
+                34,
+                35,
+                38,
+                39,
+                40,
+                42,
+                43,
+                54,
+                57,
+                58,
+                65,
+                70,
+                73,
+                75,
+                76,
+                77,
+                78
+              ]
+            ],
+            "root": "random50"
+          },
+          {
+            "kept": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                9,
+                12,
+                14,
+                16,
+                17,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                31,
+                34,
+                35,
+                38,
+                41,
+                42,
+                43,
+                44,
+                48,
+                49,
+                51,
+                54,
+                56,
+                57,
+                59,
+                60,
+                63,
+                66,
+                67,
+                69,
+                70,
+                71,
+                72,
+                73,
+                75,
+                77,
+                78
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                9,
+                12,
+                14,
+                16,
+                17,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                31,
+                34,
+                35,
+                38,
+                41,
+                42,
+                43,
+                44,
+                48,
+                49,
+                51,
+                54,
+                56,
+                57,
+                59,
+                60,
+                63,
+                66,
+                67,
+                69,
+                70,
+                71,
+                72,
+                73,
+                75,
+                77,
+                78
+              ]
+            ],
+            "root": "random80"
+          }
+        ],
+        "selected": [
+          0,
+          3,
+          5,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          17,
+          18,
+          22,
+          23,
+          24,
+          26,
+          28,
+          29,
+          31,
+          34,
+          35,
+          37,
+          42,
+          46,
+          47,
+          48,
+          51,
+          56,
+          59,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          70,
+          73,
+          74,
+          75,
+          76,
+          77
+        ],
+        "sparse": [
+          {
+            "kept": [
+              [
+                5
+              ],
+              [
+                2
+              ]
+            ],
+            "measured": 79,
+            "swaps": 1
+          },
+          {
+            "kept": [
+              [
+                45,
+                46
+              ],
+              [
+                41,
+                53
+              ]
+            ],
+            "measured": 3081,
+            "swaps": 2
+          }
+        ],
+        "step_speedup": 1.0248151478307639
+      },
+      "operations": [
+        {
+          "baseline": {
+            "engineId": 62,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.11897999793291092,
+          "candidate_ms": 0.017920000478625298,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 27,
+          "knobs": {
+            "IDX_MODE": 1,
+            "SPECFILT": 1,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 8
+          },
+          "signature": "91f8b61eb41eb3a6f3371f34bad1626347d60144a8aa845812c5aa11330bfd69",
+          "tensors": {
+            "X": [
+              128,
+              576,
+              2,
+              2
+            ],
+            "dW": [
+              96,
+              576,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              96,
+              2,
+              2
+            ]
+          },
+          "workspace_bytes": 688144
+        },
+        {
+          "baseline": {
+            "engineId": 54,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_LDGA": 1,
+              "CUDNN_KNOB_TYPE_LDGC": 2,
+              "CUDNN_KNOB_TYPE_REDUCTION_MODE": 0,
+              "CUDNN_KNOB_TYPE_SPLIT_K_BUF": 10,
+              "CUDNN_KNOB_TYPE_SPLIT_K_SLC": 11,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 1,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 14
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.11507199704647064,
+          "candidate_ms": 0.02821199968457222,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 62,
+          "knobs": {
+            "WORKSPACE": 0
+          },
+          "signature": "f7f5ac2784c61bd320ef7ceb322321325fe564ab25e460c34b8caf8496be34d4",
+          "tensors": {
+            "X": [
+              128,
+              16,
+              16,
+              16
+            ],
+            "dW": [
+              72,
+              16,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              72,
+              16,
+              16
+            ]
+          },
+          "workspace_bytes": 589824
+        },
+        {
+          "baseline": {
+            "engineId": 0,
+            "knobChoices": {},
+            "smVersion": 750
+          },
+          "baseline_ms": 0.06169600039720535,
+          "candidate_ms": 0.017907999455928802,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 54,
+          "knobs": {
+            "LDGA": 1,
+            "LDGC": 2,
+            "REDUCTION_MODE": 0,
+            "SPLIT_K_BUF": 8,
+            "SPLIT_K_SLC": 9,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 14
+          },
+          "signature": "98e558bea836cf03d632dfdbdc5225601ad4847d00fd1eda19c74376526efdcf",
+          "tensors": {
+            "X": [
+              128,
+              240,
+              4,
+              4
+            ],
+            "dW": [
+              40,
+              240,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              40,
+              4,
+              4
+            ]
+          },
+          "workspace_bytes": 1540703
+        },
+        {
+          "baseline": {
+            "engineId": 63,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.048895999789237976,
+          "candidate_ms": 0.019071999937295914,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 30,
+          "knobs": {
+            "SPECFILT": 0,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 8
+          },
+          "signature": "4052c74b869396698cd87035e659d58a81a4fe2ba984a1140e7a988c2895542d",
+          "tensors": {
+            "W": [
+              576,
+              96,
+              1,
+              1
+            ],
+            "dX": [
+              128,
+              96,
+              2,
+              2
+            ],
+            "dY": [
+              128,
+              576,
+              2,
+              2
+            ]
+          },
+          "workspace_bytes": 688144
+        },
+        {
+          "baseline": {
+            "engineId": 0,
+            "knobChoices": {},
+            "smVersion": 750
+          },
+          "baseline_ms": 0.028836000710725784,
+          "candidate_ms": 0.011227999813854694,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 62,
+          "knobs": {
+            "WORKSPACE": 2
+          },
+          "signature": "ee3075a16d77489a2b82181b2913ae6543feaa199785e5272f6b52249657f0c9",
+          "tensors": {
+            "X": [
+              128,
+              96,
+              4,
+              4
+            ],
+            "dW": [
+              40,
+              96,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              40,
+              4,
+              4
+            ]
+          },
+          "workspace_bytes": 1966080
+        },
+        {
+          "baseline": {
+            "engineId": 61,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_SPLIT_K_BUF": 20,
+              "CUDNN_KNOB_TYPE_SPLIT_K_SLC": 40,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 3
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.02969600073993206,
+          "candidate_ms": 0.012107999995350838,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 19,
+          "knobs": {
+            "TILE_SIZE": 0
+          },
+          "signature": "9a1d23ef524d8bf2871a54f767c91adbf72e9e3d284ad7b0413525c45bf7cf76",
+          "tensors": {
+            "X": [
+              128,
+              88,
+              8,
+              8
+            ],
+            "dW": [
+              88,
+              1,
+              3,
+              3
+            ],
+            "dY": [
+              128,
+              88,
+              8,
+              8
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 58,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.03455999866127968,
+          "candidate_ms": 0.017448000609874725,
+          "direction": "CONV_FORWARD",
+          "engine_id": 50,
+          "knobs": {
+            "LDGA": 3,
+            "LDGC": 2,
+            "STAGES": 0,
+            "TILEK": 0,
+            "TILE_SIZE": 15
+          },
+          "signature": "8cde7d366c0fe1573728d9bc8f5bf641a39e1355e8b6bee4a37c941eb9094503",
+          "tensors": {
+            "W": [
+              576,
+              96,
+              1,
+              1
+            ],
+            "X": [
+              128,
+              96,
+              2,
+              2
+            ],
+            "Y": [
+              128,
+              576,
+              2,
+              2
+            ]
+          },
+          "workspace_bytes": 688144
+        },
+        {
+          "baseline": {
+            "engineId": 28,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_IDX_MODE": 1,
+              "CUDNN_KNOB_TYPE_REDUCTION_MODE": 0,
+              "CUDNN_KNOB_TYPE_SPECFILT": 0,
+              "CUDNN_KNOB_TYPE_SPLIT_K_BUF": 1,
+              "CUDNN_KNOB_TYPE_SPLIT_K_SLC": 2,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 1,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 1
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.03550399839878082,
+          "candidate_ms": 0.019328000023961067,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 62,
+          "knobs": {
+            "WORKSPACE": 0
+          },
+          "signature": "d6bddc76c8d34692e5818fbf6b71c504c8470c7dd368a914a327a00092d7169d",
+          "tensors": {
+            "X": [
+              128,
+              40,
+              4,
+              4
+            ],
+            "dW": [
+              240,
+              40,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              240,
+              4,
+              4
+            ]
+          },
+          "workspace_bytes": 4915200
+        },
+        {
+          "baseline": {
+            "engineId": 28,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_IDX_MODE": 1,
+              "CUDNN_KNOB_TYPE_REDUCTION_MODE": 0,
+              "CUDNN_KNOB_TYPE_SPECFILT": 0,
+              "CUDNN_KNOB_TYPE_SPLIT_K_BUF": 1,
+              "CUDNN_KNOB_TYPE_SPLIT_K_SLC": 2,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 1,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 1
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.03535600006580353,
+          "candidate_ms": 0.019200000911951065,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 28,
+          "knobs": {
+            "IDX_MODE": 1,
+            "REDUCTION_MODE": 0,
+            "SPECFILT": 0,
+            "SPLIT_K_BUF": 5,
+            "SPLIT_K_SLC": 6,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 8
+          },
+          "signature": "12b3fd1432cf31a57df498a772b25692deedd56f43acf42a437b30908e148cae",
+          "tensors": {
+            "X": [
+              128,
+              48,
+              4,
+              4
+            ],
+            "dW": [
+              288,
+              48,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              288,
+              4,
+              4
+            ]
+          },
+          "workspace_bytes": 1786271
+        },
+        {
+          "baseline": {
+            "engineId": 34,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_EDGE": 1,
+              "CUDNN_KNOB_TYPE_KBLOCK": 0,
+              "CUDNN_KNOB_TYPE_LDGA": 0,
+              "CUDNN_KNOB_TYPE_LDGB": 0,
+              "CUDNN_KNOB_TYPE_SLICED": 0,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 2
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.04565199837088585,
+          "candidate_ms": 0.0329120010137558,
+          "direction": "CONV_FORWARD",
+          "engine_id": 30,
+          "knobs": {
+            "EDGE": 1,
+            "KBLOCK": 0,
+            "LDGA": 0,
+            "LDGB": 0,
+            "TILE_SIZE": 2
+          },
+          "signature": "7d8946d5005c06eb3a4b34e6a36051c32b61a6c5cece09953251bc07d897ab30",
+          "tensors": {
+            "W": [
+              16,
+              3,
+              3,
+              3
+            ],
+            "X": [
+              128,
+              3,
+              32,
+              32
+            ],
+            "Y": [
+              128,
+              16,
+              32,
+              32
+            ]
+          },
+          "workspace_bytes": 6272
+        },
+        {
+          "baseline": {
+            "engineId": 28,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 4,
+              "CUDNN_KNOB_TYPE_USE_TEX": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.024795999750494957,
+          "candidate_ms": 0.013567999936640263,
+          "direction": "CONV_FORWARD",
+          "engine_id": 58,
+          "knobs": {
+            "WORKSPACE": 1
+          },
+          "signature": "da049a8d60f571ece4ba43a4e0c4094315d4b75792d0450c739b8fa83d966e21",
+          "tensors": {
+            "W": [
+              72,
+              16,
+              1,
+              1
+            ],
+            "X": [
+              128,
+              16,
+              16,
+              16
+            ],
+            "Y": [
+              128,
+              72,
+              16,
+              16
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 39,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 0,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.02354400046169758,
+          "candidate_ms": 0.014336000196635723,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 30,
+          "knobs": {
+            "SPECFILT": 0,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 8
+          },
+          "signature": "8cfb0c82d5aebc04720a8f4d53ba498bc009bf71745a6e374608802c7071fc24",
+          "tensors": {
+            "W": [
+              288,
+              48,
+              1,
+              1
+            ],
+            "dX": [
+              128,
+              48,
+              4,
+              4
+            ],
+            "dY": [
+              128,
+              288,
+              4,
+              4
+            ]
+          },
+          "workspace_bytes": 1376272
+        },
+        {
+          "baseline": {
+            "engineId": 54,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_LDGA": 0,
+              "CUDNN_KNOB_TYPE_LDGC": 1,
+              "CUDNN_KNOB_TYPE_REDUCTION_MODE": 1,
+              "CUDNN_KNOB_TYPE_SPLIT_K_BUF": 115,
+              "CUDNN_KNOB_TYPE_SPLIT_K_SLC": 116,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 1,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 12
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.09136000275611877,
+          "candidate_ms": 0.08218400180339813,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 16,
+          "knobs": {
+            "TILE_SIZE": 1
+          },
+          "signature": "e85a1ba8c846700d9ec87957221ac77ace09665b87c6afba54339257772e4f6f",
+          "tensors": {
+            "X": [
+              128,
+              3,
+              32,
+              32
+            ],
+            "dW": [
+              16,
+              3,
+              3,
+              3
+            ],
+            "dY": [
+              128,
+              16,
+              32,
+              32
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 39,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 0,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.021891999989748,
+          "candidate_ms": 0.012799999676644802,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 30,
+          "knobs": {
+            "SPECFILT": 1,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 5
+          },
+          "signature": "da7bac319ea14ea6a6cfa622a8592272374a84d02c3446499280970321455122",
+          "tensors": {
+            "W": [
+              240,
+              40,
+              1,
+              1
+            ],
+            "dX": [
+              128,
+              40,
+              4,
+              4
+            ],
+            "dY": [
+              128,
+              240,
+              4,
+              4
+            ]
+          },
+          "workspace_bytes": 1146896
+        },
+        {
+          "baseline": {
+            "engineId": 58,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.018379999324679375,
+          "candidate_ms": 0.010324000380933285,
+          "direction": "CONV_FORWARD",
+          "engine_id": 28,
+          "knobs": {
+            "TILE_SIZE": 4,
+            "USE_TEX": 0
+          },
+          "signature": "c5bb09e76d70c7a7fdcaa3efc8146d6230fcfa5bfce64acd860e3d66f4deec15",
+          "tensors": {
+            "W": [
+              144,
+              48,
+              1,
+              1
+            ],
+            "X": [
+              128,
+              48,
+              4,
+              4
+            ],
+            "Y": [
+              128,
+              144,
+              4,
+              4
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 63,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 1
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.019711999222636223,
+          "candidate_ms": 0.012823999859392643,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 39,
+          "knobs": {
+            "STAGES": 0,
+            "TILEK": 0,
+            "TILE_SIZE": 2
+          },
+          "signature": "b2c519d149303f415eea0f87c5015d2293a3346b7829d9e75a27d4103c59f4c5",
+          "tensors": {
+            "W": [
+              96,
+              288,
+              1,
+              1
+            ],
+            "dX": [
+              128,
+              288,
+              2,
+              2
+            ],
+            "dY": [
+              128,
+              96,
+              2,
+              2
+            ]
+          },
+          "workspace_bytes": 393232
+        },
+        {
+          "baseline": {
+            "engineId": 58,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.017664000391960144,
+          "candidate_ms": 0.01142400037497282,
+          "direction": "CONV_FORWARD",
+          "engine_id": 18,
+          "knobs": {
+            "IDX_MODE": 0,
+            "SPECFILT": 1,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 8
+          },
+          "signature": "f728a50458d51a027cb27d19dec4f74d2724941a70baa82f8e4d2f6e3b392900",
+          "tensors": {
+            "W": [
+              48,
+              144,
+              1,
+              1
+            ],
+            "X": [
+              128,
+              144,
+              4,
+              4
+            ],
+            "Y": [
+              128,
+              48,
+              4,
+              4
+            ]
+          },
+          "workspace_bytes": 786448
+        },
+        {
+          "baseline": {
+            "engineId": 63,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 1
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.017187999561429024,
+          "candidate_ms": 0.010999999940395355,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 39,
+          "knobs": {
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 5
+          },
+          "signature": "3ef10e11ef23959e3e182823055821dacec9f516428381d6186655942af22454",
+          "tensors": {
+            "W": [
+              48,
+              144,
+              1,
+              1
+            ],
+            "dX": [
+              128,
+              144,
+              4,
+              4
+            ],
+            "dY": [
+              128,
+              48,
+              4,
+              4
+            ]
+          },
+          "workspace_bytes": 786448
+        },
+        {
+          "baseline": {
+            "engineId": 63,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 1
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.016551999375224113,
+          "candidate_ms": 0.010975999757647514,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 39,
+          "knobs": {
+            "STAGES": 0,
+            "TILEK": 0,
+            "TILE_SIZE": 2
+          },
+          "signature": "ddf51b9017b35fae37bd2c2c6e5195bd4d3103fdfcb68940ab311d41ca7b4858",
+          "tensors": {
+            "W": [
+              144,
+              48,
+              1,
+              1
+            ],
+            "dX": [
+              128,
+              48,
+              4,
+              4
+            ],
+            "dY": [
+              128,
+              144,
+              4,
+              4
+            ]
+          },
+          "workspace_bytes": 786448
+        },
+        {
+          "baseline": {
+            "engineId": 63,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 1
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.017152000218629837,
+          "candidate_ms": 0.011660000309348106,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 12,
+          "knobs": {
+            "EDGE": 0,
+            "KBLOCK": 3,
+            "LDGA": 3,
+            "LDGB": 2,
+            "TILE_SIZE": 0
+          },
+          "signature": "6567a4b89e69c516111f1c78ebe4492b172e8d07dc1ffae572773820e16bfdee",
+          "tensors": {
+            "W": [
+              40,
+              240,
+              1,
+              1
+            ],
+            "dX": [
+              128,
+              240,
+              4,
+              4
+            ],
+            "dY": [
+              128,
+              40,
+              4,
+              4
+            ]
+          },
+          "workspace_bytes": 2432
+        },
+        {
+          "baseline": {
+            "engineId": 27,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_IDX_MODE": 1,
+              "CUDNN_KNOB_TYPE_SPECFILT": 1,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 0,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 7
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.022784000262618065,
+          "candidate_ms": 0.017403999343514442,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 27,
+          "knobs": {
+            "IDX_MODE": 1,
+            "SPECFILT": 1,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 8
+          },
+          "signature": "1c2e488bee878b1855b931381175dcafa682e91d3f0ef2d355616e39df10d0c5",
+          "tensors": {
+            "X": [
+              128,
+              96,
+              2,
+              2
+            ],
+            "dW": [
+              576,
+              96,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              576,
+              2,
+              2
+            ]
+          },
+          "workspace_bytes": 688144
+        },
+        {
+          "baseline": {
+            "engineId": 58,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.015359999611973763,
+          "candidate_ms": 0.010235999710857868,
+          "direction": "CONV_FORWARD",
+          "engine_id": 50,
+          "knobs": {
+            "LDGA": 3,
+            "LDGC": 2,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 15
+          },
+          "signature": "8b006aab878f75a384e7e66e9214a1f96a927538a7e00a5f3041e8d4e34417f9",
+          "tensors": {
+            "W": [
+              48,
+              120,
+              1,
+              1
+            ],
+            "X": [
+              128,
+              120,
+              4,
+              4
+            ],
+            "Y": [
+              128,
+              48,
+              4,
+              4
+            ]
+          },
+          "workspace_bytes": 688144
+        },
+        {
+          "baseline": {
+            "engineId": 63,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 1
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.014387999661266804,
+          "candidate_ms": 0.009936000220477581,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 39,
+          "knobs": {
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 5
+          },
+          "signature": "1486026dc31c0c14970d85573ad3efa74ded7fad08c93e25c01b8c6189ba842d",
+          "tensors": {
+            "W": [
+              120,
+              40,
+              1,
+              1
+            ],
+            "dX": [
+              128,
+              40,
+              4,
+              4
+            ],
+            "dY": [
+              128,
+              120,
+              4,
+              4
+            ]
+          },
+          "workspace_bytes": 655376
+        },
+        {
+          "baseline": {
+            "engineId": 14,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_EDGE": 1,
+              "CUDNN_KNOB_TYPE_KBLOCK": 3,
+              "CUDNN_KNOB_TYPE_LDGA": 3,
+              "CUDNN_KNOB_TYPE_LDGB": 2,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 4
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.02099199965596199,
+          "candidate_ms": 0.017416000366210938,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 39,
+          "knobs": {
+            "STAGES": 0,
+            "TILEK": 0,
+            "TILE_SIZE": 7
+          },
+          "signature": "483d6338e7f44138932c91be2d5f1f04f61b70c73111a46282e0410d52f130a9",
+          "tensors": {
+            "W": [
+              96,
+              576,
+              1,
+              1
+            ],
+            "dX": [
+              128,
+              576,
+              2,
+              2
+            ],
+            "dY": [
+              128,
+              96,
+              2,
+              2
+            ]
+          },
+          "workspace_bytes": 688144
+        },
+        {
+          "baseline": {
+            "engineId": 13,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_EDGE": 0,
+              "CUDNN_KNOB_TYPE_KBLOCK": 3,
+              "CUDNN_KNOB_TYPE_LDGA": 3,
+              "CUDNN_KNOB_TYPE_LDGB": 2,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 3
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.01408000010997057,
+          "candidate_ms": 0.010780000127851963,
+          "direction": "CONV_FORWARD",
+          "engine_id": 30,
+          "knobs": {
+            "EDGE": 0,
+            "KBLOCK": 1,
+            "LDGA": 0,
+            "LDGB": 0,
+            "TILE_SIZE": 1
+          },
+          "signature": "666fc80bc36a1c305c48ab7c8bd5d61849ef843e86bc13e723dd40a757eab4ac",
+          "tensors": {
+            "W": [
+              240,
+              40,
+              1,
+              1
+            ],
+            "X": [
+              128,
+              40,
+              4,
+              4
+            ],
+            "Y": [
+              128,
+              240,
+              4,
+              4
+            ]
+          },
+          "workspace_bytes": 128
+        },
+        {
+          "baseline": {
+            "engineId": 28,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 4,
+              "CUDNN_KNOB_TYPE_USE_TEX": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.01105200033634901,
+          "candidate_ms": 0.007788000162690878,
+          "direction": "CONV_FORWARD",
+          "engine_id": 58,
+          "knobs": {
+            "WORKSPACE": 0
+          },
+          "signature": "ed9e5c56daccfd51e4a906c132200d3cf6b58b9af3d06d5b664a7cd9b02bcff9",
+          "tensors": {
+            "W": [
+              96,
+              24,
+              1,
+              1
+            ],
+            "X": [
+              128,
+              24,
+              8,
+              8
+            ],
+            "Y": [
+              128,
+              96,
+              8,
+              8
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 58,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.012124000117182732,
+          "candidate_ms": 0.008956000208854675,
+          "direction": "CONV_FORWARD",
+          "engine_id": 1,
+          "knobs": {
+            "TILE_SIZE": 3,
+            "USE_TEX": 0
+          },
+          "signature": "bc6f0807021f8a682694b7debd2a6650a99546279242a0500bca3b23ac4cb904",
+          "tensors": {
+            "W": [
+              40,
+              96,
+              1,
+              1
+            ],
+            "X": [
+              128,
+              96,
+              4,
+              4
+            ],
+            "Y": [
+              128,
+              40,
+              4,
+              4
+            ]
+          },
+          "workspace_bytes": 384
+        },
+        {
+          "baseline": {
+            "engineId": 28,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 4,
+              "CUDNN_KNOB_TYPE_USE_TEX": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.010863999836146832,
+          "candidate_ms": 0.007763999979943037,
+          "direction": "CONV_FORWARD",
+          "engine_id": 58,
+          "knobs": {
+            "WORKSPACE": 2
+          },
+          "signature": "082944f4f628a7ee3b3d0095f559d23b01e2362ced7a1843c8543947461c9cf7",
+          "tensors": {
+            "W": [
+              88,
+              24,
+              1,
+              1
+            ],
+            "X": [
+              128,
+              24,
+              8,
+              8
+            ],
+            "Y": [
+              128,
+              88,
+              8,
+              8
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 58,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 2
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.012032000347971916,
+          "candidate_ms": 0.009348000399768353,
+          "direction": "CONV_FORWARD",
+          "engine_id": 28,
+          "knobs": {
+            "TILE_SIZE": 4,
+            "USE_TEX": 0
+          },
+          "signature": "179b580fd754a87d720eead6a2c77df66e775073a45bdbeccad386c714354a9e",
+          "tensors": {
+            "W": [
+              24,
+              72,
+              1,
+              1
+            ],
+            "X": [
+              128,
+              72,
+              8,
+              8
+            ],
+            "Y": [
+              128,
+              24,
+              8,
+              8
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 58,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.010808000341057777,
+          "candidate_ms": 0.0081599997356534,
+          "direction": "CONV_FORWARD",
+          "engine_id": 28,
+          "knobs": {
+            "TILE_SIZE": 4,
+            "USE_TEX": 0
+          },
+          "signature": "f04f9c468035ec612100ebe4c2251d537d756514ac846757a66cad01ddb3901a",
+          "tensors": {
+            "W": [
+              120,
+              40,
+              1,
+              1
+            ],
+            "X": [
+              128,
+              40,
+              4,
+              4
+            ],
+            "Y": [
+              128,
+              120,
+              4,
+              4
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 27,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_IDX_MODE": 1,
+              "CUDNN_KNOB_TYPE_SPECFILT": 0,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 1,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 5
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.016367999836802483,
+          "candidate_ms": 0.013811999931931496,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 27,
+          "knobs": {
+            "IDX_MODE": 1,
+            "SPECFILT": 1,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 8
+          },
+          "signature": "d0f23b25fc5a8d36dc9db38570dcad43a21a75a9cc7b819f9193d33e26000c9a",
+          "tensors": {
+            "X": [
+              128,
+              288,
+              2,
+              2
+            ],
+            "dW": [
+              96,
+              288,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              96,
+              2,
+              2
+            ]
+          },
+          "workspace_bytes": 393232
+        },
+        {
+          "baseline": {
+            "engineId": 13,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_EDGE": 0,
+              "CUDNN_KNOB_TYPE_KBLOCK": 3,
+              "CUDNN_KNOB_TYPE_LDGA": 3,
+              "CUDNN_KNOB_TYPE_LDGB": 2,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 3
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.017128000035881996,
+          "candidate_ms": 0.015143999829888344,
+          "direction": "CONV_FORWARD",
+          "engine_id": 50,
+          "knobs": {
+            "LDGA": 2,
+            "LDGC": 2,
+            "STAGES": 0,
+            "TILEK": 2,
+            "TILE_SIZE": 2
+          },
+          "signature": "4116449a9afa3105d488859d3cb2e32d8d159df664bce752868158bf6fbf6769",
+          "tensors": {
+            "W": [
+              288,
+              48,
+              1,
+              1
+            ],
+            "X": [
+              128,
+              48,
+              4,
+              4
+            ],
+            "Y": [
+              128,
+              288,
+              4,
+              4
+            ]
+          },
+          "workspace_bytes": 1376272
+        },
+        {
+          "baseline": {
+            "engineId": 30,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_SPECFILT": 1,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 1,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 5
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.004071999806910753,
+          "candidate_ms": 0.0024800000246614218,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 63,
+          "knobs": {
+            "WORKSPACE": 2
+          },
+          "signature": "0ff378ccb6269fd64b6c3ebcdeaf8ec4f7435792fe2049b4012ab22cdf1821c4",
+          "tensors": {
+            "W": [
+              64,
+              240,
+              1,
+              1
+            ],
+            "dX": [
+              128,
+              240,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              64,
+              1,
+              1
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 62,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 2
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.017503999173641205,
+          "candidate_ms": 0.015912000089883804,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 36,
+          "knobs": {
+            "KBLOCK": 3,
+            "SPLIT_K": 11,
+            "TILE_SIZE": 5
+          },
+          "signature": "7649622a4f276e303939aa84f2d69732796caf064a172c3f5b2c7898506e5272",
+          "tensors": {
+            "X": [
+              128,
+              48,
+              4,
+              4
+            ],
+            "dW": [
+              144,
+              48,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              144,
+              4,
+              4
+            ]
+          },
+          "workspace_bytes": 1090704
+        },
+        {
+          "baseline": {
+            "engineId": 50,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_LDGA": 3,
+              "CUDNN_KNOB_TYPE_LDGC": 2,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 1,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 2
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.016316000372171402,
+          "candidate_ms": 0.014779999852180481,
+          "direction": "CONV_FORWARD",
+          "engine_id": 50,
+          "knobs": {
+            "LDGA": 3,
+            "LDGC": 2,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 15
+          },
+          "signature": "dc1b115e5b96a54bb804700f8ad2df5ee0b267ea604e90b23b64d524973d7fbe",
+          "tensors": {
+            "W": [
+              96,
+              288,
+              1,
+              1
+            ],
+            "X": [
+              128,
+              288,
+              2,
+              2
+            ],
+            "Y": [
+              128,
+              96,
+              2,
+              2
+            ]
+          },
+          "workspace_bytes": 393232
+        },
+        {
+          "baseline": {
+            "engineId": 50,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_LDGA": 3,
+              "CUDNN_KNOB_TYPE_LDGC": 2,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 1,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 2
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.01759199984371662,
+          "candidate_ms": 0.016171999275684357,
+          "direction": "CONV_FORWARD",
+          "engine_id": 50,
+          "knobs": {
+            "LDGA": 2,
+            "LDGC": 1,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 15
+          },
+          "signature": "86ec38a2402534f5df7fda57240b78f7f1537222d863c351f6026b9e5e8325d4",
+          "tensors": {
+            "W": [
+              40,
+              240,
+              1,
+              1
+            ],
+            "X": [
+              128,
+              240,
+              4,
+              4
+            ],
+            "Y": [
+              128,
+              40,
+              4,
+              4
+            ]
+          },
+          "workspace_bytes": 1146896
+        },
+        {
+          "baseline": {
+            "engineId": 62,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 2
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.01746400073170662,
+          "candidate_ms": 0.016184000298380852,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 54,
+          "knobs": {
+            "LDGA": 0,
+            "LDGC": 1,
+            "REDUCTION_MODE": 0,
+            "SPLIT_K_BUF": 8,
+            "SPLIT_K_SLC": 9,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 11
+          },
+          "signature": "cba5875d65b14503ee684472a572802dbf68f13ded092673075aa09100df0e07",
+          "tensors": {
+            "X": [
+              128,
+              144,
+              4,
+              4
+            ],
+            "dW": [
+              48,
+              144,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              48,
+              4,
+              4
+            ]
+          },
+          "workspace_bytes": 1082167
+        },
+        {
+          "baseline": {
+            "engineId": 58,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 2
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.012032000347971916,
+          "candidate_ms": 0.01077600009739399,
+          "direction": "CONV_FORWARD",
+          "engine_id": 28,
+          "knobs": {
+            "TILE_SIZE": 4,
+            "USE_TEX": 0
+          },
+          "signature": "c1ad6984566582ba234dc5fa759894407dc830b3662f04ff89a978532ea4764c",
+          "tensors": {
+            "W": [
+              24,
+              88,
+              1,
+              1
+            ],
+            "X": [
+              128,
+              88,
+              8,
+              8
+            ],
+            "Y": [
+              128,
+              24,
+              8,
+              8
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 50,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_LDGA": 2,
+              "CUDNN_KNOB_TYPE_LDGC": 0,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 0,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 15
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.0030159999150782824,
+          "candidate_ms": 0.0017920000245794654,
+          "direction": "CONV_FORWARD",
+          "engine_id": 80,
+          "knobs": {
+            "KERNEL_CFG": 0,
+            "SPLIT_K_SLC": 1
+          },
+          "signature": "b93b4c106222c5c2cceda1876bb4dadad7dd9b2bc974cf84da6b7254eb3a4c13",
+          "tensors": {
+            "W": [
+              8,
+              16,
+              1,
+              1
+            ],
+            "X": [
+              128,
+              16,
+              1,
+              1
+            ],
+            "Y": [
+              128,
+              8,
+              1,
+              1
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 53,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_LDGA": 0,
+              "CUDNN_KNOB_TYPE_LDGC": 1,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 1,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 11
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.004035999998450279,
+          "candidate_ms": 0.003083999967202544,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 27,
+          "knobs": {
+            "IDX_MODE": 1,
+            "SPECFILT": 1,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 8
+          },
+          "signature": "4c16a8b5fd8275ff629d8ed6773df45581d0e1a8463f4447b9a18f88b0fc08d6",
+          "tensors": {
+            "X": [
+              128,
+              240,
+              1,
+              1
+            ],
+            "dW": [
+              64,
+              240,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              64,
+              1,
+              1
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 51,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_LDGA": 1,
+              "CUDNN_KNOB_TYPE_LDGC": 2,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 1,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 14
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.0038560000248253345,
+          "candidate_ms": 0.0030239999759942293,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 27,
+          "knobs": {
+            "IDX_MODE": 1,
+            "SPECFILT": 1,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 8
+          },
+          "signature": "dca2f49ab847ba0c6f11df1a7c421eaa3a16a843b64808fa9ed6478a66f2b14a",
+          "tensors": {
+            "X": [
+              128,
+              120,
+              1,
+              1
+            ],
+            "dW": [
+              32,
+              120,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              32,
+              1,
+              1
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 51,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_LDGA": 1,
+              "CUDNN_KNOB_TYPE_LDGC": 2,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 1,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 14
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.0038399999029934406,
+          "candidate_ms": 0.003043999895453453,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 27,
+          "knobs": {
+            "IDX_MODE": 1,
+            "SPECFILT": 1,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 8
+          },
+          "signature": "792352f7816c52b062b1df61597432dbfa89dc00e39fa92104448f12d3e3e780",
+          "tensors": {
+            "X": [
+              128,
+              144,
+              1,
+              1
+            ],
+            "dW": [
+              40,
+              144,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              40,
+              1,
+              1
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 51,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_LDGA": 1,
+              "CUDNN_KNOB_TYPE_LDGC": 2,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 1,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 11
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.0038320000749081373,
+          "candidate_ms": 0.0030720001086592674,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 27,
+          "knobs": {
+            "IDX_MODE": 1,
+            "SPECFILT": 1,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 8
+          },
+          "signature": "dafd75977942b22071b9eb7d3c15d4ed498610306132e3c9da6d106e4955f109",
+          "tensors": {
+            "X": [
+              128,
+              40,
+              1,
+              1
+            ],
+            "dW": [
+              144,
+              40,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              144,
+              1,
+              1
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 50,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_LDGA": 1,
+              "CUDNN_KNOB_TYPE_LDGC": 2,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 0,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 15
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.0023040000814944506,
+          "candidate_ms": 0.0016240000259131193,
+          "direction": "CONV_FORWARD",
+          "engine_id": 80,
+          "knobs": {
+            "KERNEL_CFG": 0,
+            "SPLIT_K_SLC": 1
+          },
+          "signature": "315e96ce690a7aa9b537d264d9fd676bf5e8ac849539116962912e686f66e8e9",
+          "tensors": {
+            "W": [
+              16,
+              8,
+              1,
+              1
+            ],
+            "X": [
+              128,
+              8,
+              1,
+              1
+            ],
+            "Y": [
+              128,
+              16,
+              1,
+              1
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 27,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_IDX_MODE": 1,
+              "CUDNN_KNOB_TYPE_SPECFILT": 1,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 1,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 5
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.00381199992261827,
+          "candidate_ms": 0.003143999958410859,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 27,
+          "knobs": {
+            "IDX_MODE": 1,
+            "SPECFILT": 1,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 8
+          },
+          "signature": "022004ebb5653988e1f3974f24c233580c2ea456a11d9ba89053eb0bcaa12179",
+          "tensors": {
+            "X": [
+              128,
+              72,
+              1,
+              1
+            ],
+            "dW": [
+              288,
+              72,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              288,
+              1,
+              1
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 63,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 1
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.009975999593734741,
+          "candidate_ms": 0.009391999803483486,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 39,
+          "knobs": {
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 5
+          },
+          "signature": "357dacc9f5fa5af938ddc8a58d95a0086bd05e4829632561808fee0548d9d322",
+          "tensors": {
+            "W": [
+              40,
+              96,
+              1,
+              1
+            ],
+            "dX": [
+              128,
+              96,
+              4,
+              4
+            ],
+            "dY": [
+              128,
+              40,
+              4,
+              4
+            ]
+          },
+          "workspace_bytes": 557072
+        },
+        {
+          "baseline": {
+            "engineId": 63,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 1
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.0023360000923275948,
+          "candidate_ms": 0.0017920000245794654,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 84,
+          "knobs": {
+            "KERNEL_CFG": 0,
+            "SPLIT_K_SLC": 1
+          },
+          "signature": "7b53f2dbf40273999d6095309cb9864be4fee612d91ff51052d5cbd08b3effda",
+          "tensors": {
+            "W": [
+              8,
+              16,
+              1,
+              1
+            ],
+            "dX": [
+              128,
+              16,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              8,
+              1,
+              1
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 30,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_SPECFILT": 1,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 1,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 5
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.005191999953240156,
+          "candidate_ms": 0.004699999932199717,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 39,
+          "knobs": {
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 8
+          },
+          "signature": "ee0c8a90dccf88a31e069864f88d39427aeee76fee0b344b056b436e4bf55359",
+          "tensors": {
+            "W": [
+              144,
+              576,
+              1,
+              1
+            ],
+            "dX": [
+              128,
+              576,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              144,
+              1,
+              1
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 63,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 1
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.012260000221431255,
+          "candidate_ms": 0.01190400030463934,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 39,
+          "knobs": {
+            "STAGES": 0,
+            "TILEK": 0,
+            "TILE_SIZE": 2
+          },
+          "signature": "a9fe61755a2b7ba88596b3afc8a737a653f8cfaa2169e9b37035cdc386e187b5",
+          "tensors": {
+            "W": [
+              88,
+              24,
+              1,
+              1
+            ],
+            "dX": [
+              128,
+              24,
+              8,
+              8
+            ],
+            "dY": [
+              128,
+              88,
+              8,
+              8
+            ]
+          },
+          "workspace_bytes": 1835024
+        },
+        {
+          "baseline": {
+            "engineId": 27,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_IDX_MODE": 1,
+              "CUDNN_KNOB_TYPE_SPECFILT": 0,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 1,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 8
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.0033279999624937773,
+          "candidate_ms": 0.0030720001086592674,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 27,
+          "knobs": {
+            "IDX_MODE": 1,
+            "SPECFILT": 1,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 8
+          },
+          "signature": "724c7ed6829491f1ba7764128b5272bce1ca17b89ed4938766fac8daac1d5313",
+          "tensors": {
+            "X": [
+              128,
+              64,
+              1,
+              1
+            ],
+            "dW": [
+              240,
+              64,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              240,
+              1,
+              1
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 63,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 1
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.0023040000814944506,
+          "candidate_ms": 0.0020719999447464943,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 84,
+          "knobs": {
+            "KERNEL_CFG": 0,
+            "SPLIT_K_SLC": 1
+          },
+          "signature": "e4b00c009e01fbc4a4304184a98c3852a5573856b76bbd5633830a1c74a8ea1c",
+          "tensors": {
+            "W": [
+              16,
+              8,
+              1,
+              1
+            ],
+            "dX": [
+              128,
+              8,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              16,
+              1,
+              1
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 27,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_IDX_MODE": 1,
+              "CUDNN_KNOB_TYPE_SPECFILT": 0,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 1,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 8
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.003776000114157796,
+          "candidate_ms": 0.0035639998968690634,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 27,
+          "knobs": {
+            "IDX_MODE": 1,
+            "SPECFILT": 1,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 8
+          },
+          "signature": "90f0cdef950c2e22dcc4e6a59f3187341d90c1d1e4c1db8e9757c16835bfc533",
+          "tensors": {
+            "X": [
+              128,
+              144,
+              1,
+              1
+            ],
+            "dW": [
+              576,
+              144,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              576,
+              1,
+              1
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 58,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 1
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.002259999979287386,
+          "candidate_ms": 0.002047999994829297,
+          "direction": "CONV_FORWARD",
+          "engine_id": 80,
+          "knobs": {
+            "KERNEL_CFG": 0,
+            "SPLIT_K_SLC": 1
+          },
+          "signature": "635730f814e9319eff52fd1b8b1477e3d03767c7bd683fd45b62bd1b148cd1e5",
+          "tensors": {
+            "W": [
+              96,
+              24,
+              1,
+              1
+            ],
+            "X": [
+              128,
+              24,
+              1,
+              1
+            ],
+            "Y": [
+              128,
+              96,
+              1,
+              1
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 63,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.0025919999461621046,
+          "candidate_ms": 0.002383999992161989,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 63,
+          "knobs": {
+            "WORKSPACE": 1
+          },
+          "signature": "5200977fa13f61b29a02fb2e42319fb24dff21ccc0a1038161124270748aeddc",
+          "tensors": {
+            "W": [
+              40,
+              144,
+              1,
+              1
+            ],
+            "dX": [
+              128,
+              144,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              40,
+              1,
+              1
+            ]
+          },
+          "workspace_bytes": 184576
+        },
+        {
+          "baseline": {
+            "engineId": 50,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_LDGA": 3,
+              "CUDNN_KNOB_TYPE_LDGC": 2,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 0,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 15
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.0025679999962449074,
+          "candidate_ms": 0.002368000103160739,
+          "direction": "CONV_FORWARD",
+          "engine_id": 58,
+          "knobs": {
+            "WORKSPACE": 0
+          },
+          "signature": "97278592ef31b8904743582754c03ebc698c5eb52e2b7defdbe4d52889366d83",
+          "tensors": {
+            "W": [
+              120,
+              32,
+              1,
+              1
+            ],
+            "X": [
+              128,
+              32,
+              1,
+              1
+            ],
+            "Y": [
+              128,
+              120,
+              1,
+              1
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 58,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 1
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.004927999805659056,
+          "candidate_ms": 0.004736000206321478,
+          "direction": "CONV_FORWARD",
+          "engine_id": 18,
+          "knobs": {
+            "IDX_MODE": 0,
+            "SPECFILT": 1,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 8
+          },
+          "signature": "fb5d870e0ec1a96e69f8f1c19c5fd627583463151d83f74b92353e4426685704",
+          "tensors": {
+            "W": [
+              576,
+              144,
+              1,
+              1
+            ],
+            "X": [
+              128,
+              144,
+              1,
+              1
+            ],
+            "Y": [
+              128,
+              576,
+              1,
+              1
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 63,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 1
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.0031399999279528856,
+          "candidate_ms": 0.002951999893411994,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 63,
+          "knobs": {
+            "WORKSPACE": 0
+          },
+          "signature": "733dfb2714ca327e04cd0a6c3c4eca7e2abc416b2da4ef8a9e44e6435fcc30d2",
+          "tensors": {
+            "W": [
+              240,
+              64,
+              1,
+              1
+            ],
+            "dX": [
+              128,
+              64,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              240,
+              1,
+              1
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 63,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 1
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.009983999654650688,
+          "candidate_ms": 0.009836000390350819,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 39,
+          "knobs": {
+            "STAGES": 0,
+            "TILEK": 0,
+            "TILE_SIZE": 2
+          },
+          "signature": "3202c4321baa32c536f3c663d0eeabc989d11ed7076a24b40ecacd6d7ada1949",
+          "tensors": {
+            "W": [
+              48,
+              120,
+              1,
+              1
+            ],
+            "dX": [
+              128,
+              120,
+              4,
+              4
+            ],
+            "dY": [
+              128,
+              48,
+              4,
+              4
+            ]
+          },
+          "workspace_bytes": 688144
+        },
+        {
+          "baseline": {
+            "engineId": 58,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.0029559999238699675,
+          "candidate_ms": 0.002816000021994114,
+          "direction": "CONV_FORWARD",
+          "engine_id": 58,
+          "knobs": {
+            "WORKSPACE": 1
+          },
+          "signature": "960d59c9dce56faaf83ca5795051f46106d76e4c6205d8c54420d25a6d7fabb3",
+          "tensors": {
+            "W": [
+              64,
+              240,
+              1,
+              1
+            ],
+            "X": [
+              128,
+              240,
+              1,
+              1
+            ],
+            "Y": [
+              128,
+              64,
+              1,
+              1
+            ]
+          },
+          "workspace_bytes": 131328
+        },
+        {
+          "baseline": {
+            "engineId": 27,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_IDX_MODE": 1,
+              "CUDNN_KNOB_TYPE_SPECFILT": 1,
+              "CUDNN_KNOB_TYPE_STAGES": 0,
+              "CUDNN_KNOB_TYPE_TILEK": 1,
+              "CUDNN_KNOB_TYPE_TILE_SIZE": 5
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.003903999924659729,
+          "candidate_ms": 0.0037799999117851257,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 27,
+          "knobs": {
+            "IDX_MODE": 1,
+            "SPECFILT": 1,
+            "STAGES": 0,
+            "TILEK": 1,
+            "TILE_SIZE": 8
+          },
+          "signature": "d5083ca9366f7b18c11f6566ce4dfbef2e3dd473135128d2e8e5892fbcf1a34f",
+          "tensors": {
+            "X": [
+              128,
+              576,
+              1,
+              1
+            ],
+            "dW": [
+              144,
+              576,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              144,
+              1,
+              1
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 58,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.0025480000767856836,
+          "candidate_ms": 0.002428000094369054,
+          "direction": "CONV_FORWARD",
+          "engine_id": 58,
+          "knobs": {
+            "WORKSPACE": 1
+          },
+          "signature": "27544a93ab0169ad048ed62a1987a5747bb2393a81188724e28d863462b0b7dc",
+          "tensors": {
+            "W": [
+              32,
+              120,
+              1,
+              1
+            ],
+            "X": [
+              128,
+              120,
+              1,
+              1
+            ],
+            "Y": [
+              128,
+              32,
+              1,
+              1
+            ]
+          },
+          "workspace_bytes": 65792
+        },
+        {
+          "baseline": {
+            "engineId": 58,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 1
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.002471999963745475,
+          "candidate_ms": 0.0023719999007880688,
+          "direction": "CONV_FORWARD",
+          "engine_id": 58,
+          "knobs": {
+            "WORKSPACE": 0
+          },
+          "signature": "0df49f8c1f3a529ecfbf8ec56c8714efb41b955dfeab71305dc761ec76d1a3c8",
+          "tensors": {
+            "W": [
+              144,
+              40,
+              1,
+              1
+            ],
+            "X": [
+              128,
+              40,
+              1,
+              1
+            ],
+            "Y": [
+              128,
+              144,
+              1,
+              1
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 58,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 2
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.004763999953866005,
+          "candidate_ms": 0.004679999779909849,
+          "direction": "CONV_FORWARD",
+          "engine_id": 58,
+          "knobs": {
+            "WORKSPACE": 1
+          },
+          "signature": "319e36ad89d2f36218c313859274ad493853ef286a5be9d097e9fc94ac9ca00a",
+          "tensors": {
+            "W": [
+              144,
+              576,
+              1,
+              1
+            ],
+            "X": [
+              128,
+              576,
+              1,
+              1
+            ],
+            "Y": [
+              128,
+              144,
+              1,
+              1
+            ]
+          },
+          "workspace_bytes": 184576
+        },
+        {
+          "baseline": {
+            "engineId": 63,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 1
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.007840000092983246,
+          "candidate_ms": 0.0077599999494850636,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 63,
+          "knobs": {
+            "WORKSPACE": 2
+          },
+          "signature": "0841adff710a9e9a0c86d767c042a9768c101dde7ed94d26a7670bb975f93ac0",
+          "tensors": {
+            "W": [
+              24,
+              72,
+              1,
+              1
+            ],
+            "dX": [
+              128,
+              72,
+              8,
+              8
+            ],
+            "dY": [
+              128,
+              24,
+              8,
+              8
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 62,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.013700000010430813,
+          "candidate_ms": 0.013643999584019184,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 62,
+          "knobs": {
+            "WORKSPACE": 1
+          },
+          "signature": "0b64ce9a8e1a9d6fb892173034322672c3966e57a87148d4ff0af30360a5385f",
+          "tensors": {
+            "X": [
+              128,
+              24,
+              8,
+              8
+            ],
+            "dW": [
+              88,
+              24,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              88,
+              8,
+              8
+            ]
+          },
+          "workspace_bytes": 1081344
+        },
+        {
+          "baseline": {
+            "engineId": 58,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 2
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.0028959999326616526,
+          "candidate_ms": 0.002839999971911311,
+          "direction": "CONV_FORWARD",
+          "engine_id": 58,
+          "knobs": {
+            "WORKSPACE": 1
+          },
+          "signature": "52b87b745971339722bf0300b993dc10d4bb72b8ed53ee835e7382d77f1f6514",
+          "tensors": {
+            "W": [
+              288,
+              72,
+              1,
+              1
+            ],
+            "X": [
+              128,
+              72,
+              1,
+              1
+            ],
+            "Y": [
+              128,
+              288,
+              1,
+              1
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 63,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 1
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.012032000347971916,
+          "candidate_ms": 0.011979999952018261,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 39,
+          "knobs": {
+            "STAGES": 0,
+            "TILEK": 0,
+            "TILE_SIZE": 2
+          },
+          "signature": "b9dbe16632580bc8ad7560e439ce4e073f4dcc92bf859d87eb6997cf09ac922c",
+          "tensors": {
+            "W": [
+              96,
+              24,
+              1,
+              1
+            ],
+            "dX": [
+              128,
+              24,
+              8,
+              8
+            ],
+            "dY": [
+              128,
+              96,
+              8,
+              8
+            ]
+          },
+          "workspace_bytes": 1966096
+        },
+        {
+          "baseline": {
+            "engineId": 58,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.0023560000117868185,
+          "candidate_ms": 0.0023040000814944506,
+          "direction": "CONV_FORWARD",
+          "engine_id": 58,
+          "knobs": {
+            "WORKSPACE": 2
+          },
+          "signature": "68220ddad3a7d4686c2507c720af217c2dc7d8c48b323af4707bb08cc9286d27",
+          "tensors": {
+            "W": [
+              240,
+              64,
+              1,
+              1
+            ],
+            "X": [
+              128,
+              64,
+              1,
+              1
+            ],
+            "Y": [
+              128,
+              240,
+              1,
+              1
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 58,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.0036720000207424164,
+          "candidate_ms": 0.0036279999185353518,
+          "direction": "CONV_FORWARD",
+          "engine_id": 58,
+          "knobs": {
+            "WORKSPACE": 1
+          },
+          "signature": "633dbcc94979389daa6e298c941704e2eea752009620a4afdf7a59bdbd8bac05",
+          "tensors": {
+            "W": [
+              72,
+              288,
+              1,
+              1
+            ],
+            "X": [
+              128,
+              288,
+              1,
+              1
+            ],
+            "Y": [
+              128,
+              72,
+              1,
+              1
+            ]
+          },
+          "workspace_bytes": 92416
+        },
+        {
+          "baseline": {
+            "engineId": 62,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 2
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.01155999954789877,
+          "candidate_ms": 0.01152000017464161,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 62,
+          "knobs": {
+            "WORKSPACE": 1
+          },
+          "signature": "64bfbe690469e0a2c53cb1003c01f045583d3b99670db9cc1c46ee217972339a",
+          "tensors": {
+            "X": [
+              128,
+              120,
+              4,
+              4
+            ],
+            "dW": [
+              48,
+              120,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              48,
+              4,
+              4
+            ]
+          },
+          "workspace_bytes": 2949120
+        },
+        {
+          "baseline": {
+            "engineId": 62,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 1
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.0264040008187294,
+          "candidate_ms": 0.026372000575065613,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 62,
+          "knobs": {
+            "WORKSPACE": 2
+          },
+          "signature": "0063d959428b69ad939ba9db802c3eb4244bffece5bac4e0cf3b334802872992",
+          "tensors": {
+            "X": [
+              128,
+              16,
+              16,
+              16
+            ],
+            "dW": [
+              16,
+              16,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              16,
+              16,
+              16
+            ]
+          },
+          "workspace_bytes": 131072
+        },
+        {
+          "baseline": {
+            "engineId": 62,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 2
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.01152000017464161,
+          "candidate_ms": 0.011491999961435795,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 62,
+          "knobs": {
+            "WORKSPACE": 0
+          },
+          "signature": "ccb307d4396840431dca565d3efdc834468fac14da13f6f05f6869c409f7c038",
+          "tensors": {
+            "X": [
+              128,
+              40,
+              4,
+              4
+            ],
+            "dW": [
+              120,
+              40,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              120,
+              4,
+              4
+            ]
+          },
+          "workspace_bytes": 2457600
+        },
+        {
+          "baseline": {
+            "engineId": 63,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.020708000287413597,
+          "candidate_ms": 0.020684000104665756,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 63,
+          "knobs": {
+            "WORKSPACE": 1
+          },
+          "signature": "8f55438cb682d7511a18da2cb5249f77e138c50482a216ad110f3da85158cc58",
+          "tensors": {
+            "W": [
+              72,
+              16,
+              1,
+              1
+            ],
+            "dX": [
+              128,
+              16,
+              16,
+              16
+            ],
+            "dY": [
+              128,
+              72,
+              16,
+              16
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 63,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 1
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.007860000245273113,
+          "candidate_ms": 0.007836000062525272,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 63,
+          "knobs": {
+            "WORKSPACE": 2
+          },
+          "signature": "92474902fb5f08c3f368b72f67b27cf786d10647216219a437c5c7bde16b9c9a",
+          "tensors": {
+            "W": [
+              24,
+              88,
+              1,
+              1
+            ],
+            "dX": [
+              128,
+              88,
+              8,
+              8
+            ],
+            "dY": [
+              128,
+              24,
+              8,
+              8
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 63,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.0023719999007880688,
+          "candidate_ms": 0.002351999981328845,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 63,
+          "knobs": {
+            "WORKSPACE": 2
+          },
+          "signature": "cb24362a2e78b654feff67c8385e0d8e01d9dce8a5978e1232cb127834fe3fa6",
+          "tensors": {
+            "W": [
+              96,
+              24,
+              1,
+              1
+            ],
+            "dX": [
+              128,
+              24,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              96,
+              1,
+              1
+            ]
+          },
+          "workspace_bytes": 37120
+        },
+        {
+          "baseline": {
+            "engineId": 62,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.013563999906182289,
+          "candidate_ms": 0.013547999784350395,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 62,
+          "knobs": {
+            "WORKSPACE": 2
+          },
+          "signature": "101f123b28f4b958464bc57e30d66bfbfd258fd1b08c00373e2b727d54c88495",
+          "tensors": {
+            "X": [
+              128,
+              24,
+              8,
+              8
+            ],
+            "dW": [
+              96,
+              24,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              96,
+              8,
+              8
+            ]
+          },
+          "workspace_bytes": 1179648
+        },
+        {
+          "baseline": {
+            "engineId": 62,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.013580000028014183,
+          "candidate_ms": 0.013567999936640263,
+          "direction": "CONV_BWD_FILTER",
+          "engine_id": 62,
+          "knobs": {
+            "WORKSPACE": 2
+          },
+          "signature": "0f0a6eff6d04f6dc061a4bbe3690ea7c3e04f3aac3f6a9dd2f09fcc498dd6568",
+          "tensors": {
+            "X": [
+              128,
+              88,
+              8,
+              8
+            ],
+            "dW": [
+              24,
+              88,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              24,
+              8,
+              8
+            ]
+          },
+          "workspace_bytes": 1081344
+        },
+        {
+          "baseline": {
+            "engineId": 63,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 1
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.0023240000009536743,
+          "candidate_ms": 0.0023159999400377274,
+          "direction": "CONV_BWD_DATA",
+          "engine_id": 63,
+          "knobs": {
+            "WORKSPACE": 0
+          },
+          "signature": "1bdbf45e064e32aaa68e22dd7b1f9d8f0dcf26224cfe162f519c71021e7acd28",
+          "tensors": {
+            "W": [
+              24,
+              96,
+              1,
+              1
+            ],
+            "dX": [
+              128,
+              96,
+              1,
+              1
+            ],
+            "dY": [
+              128,
+              24,
+              1,
+              1
+            ]
+          },
+          "workspace_bytes": 0
+        },
+        {
+          "baseline": {
+            "engineId": 58,
+            "knobChoices": {
+              "CUDNN_KNOB_TYPE_WORKSPACE": 0
+            },
+            "smVersion": 750
+          },
+          "baseline_ms": 0.0023240000009536743,
+          "candidate_ms": 0.002319999970495701,
+          "direction": "CONV_FORWARD",
+          "engine_id": 58,
+          "knobs": {
+            "WORKSPACE": 2
+          },
+          "signature": "8882ba51c75ace5d617e1552e4d15e092beade6ea635017e5c678f24abaf67a2",
+          "tensors": {
+            "W": [
+              24,
+              96,
+              1,
+              1
+            ],
+            "X": [
+              128,
+              96,
+              1,
+              1
+            ],
+            "Y": [
+              128,
+              24,
+              1,
+              1
+            ]
+          },
+          "workspace_bytes": 37120
+        }
+      ],
+      "training": {
+        "trained": {
+          "status": "keep_default",
+          "challenger_indices": [
+            0,
+            3,
+            5,
+            7,
+            8,
+            9,
+            10,
+            12,
+            13,
+            17,
+            18,
+            22,
+            23,
+            24,
+            26,
+            28,
+            29,
+            31,
+            34,
+            35,
+            37,
+            42,
+            46,
+            47,
+            48,
+            51,
+            56,
+            59,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            70,
+            73,
+            74,
+            75,
+            76,
+            77
+          ],
+          "training": [
+            {
+              "baseline_epochs": [
+                9.037485335000383,
+                8.013235321999673,
+                8.20738337199873
+              ],
+              "baseline_metric": 0.2709,
+              "candidate_epochs": [
+                9.670707258999755,
+                7.933059128001332,
+                8.117804215999058
+              ],
+              "candidate_metric": 0.2555,
+              "executions": 65809,
+              "failures": 0,
+              "first_arm": "baseline",
+              "metric": "accuracy",
+              "reasons": [
+                "training_speed",
+                "test_quality"
+              ],
+              "seed": 1743,
+              "speedup": 0.9819814045901497
+            },
+            {
+              "baseline_epochs": [
+                8.49149895699884,
+                7.624267466002493,
+                7.61213382799906
+              ],
+              "baseline_metric": 0.257,
+              "candidate_epochs": [
+                9.529722920000495,
+                7.6444483539999055,
+                7.704087869002251
+              ],
+              "candidate_metric": 0.2686,
+              "executions": 65809,
+              "failures": 0,
+              "first_arm": "candidate",
+              "metric": "accuracy",
+              "reasons": [
+                "training_speed"
+              ],
+              "seed": 1744,
+              "speedup": 0.9537604747426304
+            },
+            {
+              "baseline_epochs": [
+                8.56704073599758,
+                7.733563826997852,
+                7.681325082998228
+              ],
+              "baseline_metric": 0.2561,
+              "candidate_epochs": [
+                9.215096193998761,
+                7.592082018996734,
+                7.555046309000318
+              ],
+              "candidate_metric": 0.2578,
+              "executions": 65809,
+              "failures": 0,
+              "first_arm": "candidate",
+              "metric": "accuracy",
+              "reasons": [
+                "training_speed"
+              ],
+              "seed": 1745,
+              "speedup": 0.9843899773742419
+            },
+            {
+              "baseline_epochs": [
+                8.298950978998619,
+                7.440972194999631,
+                7.470675274002133
+              ],
+              "baseline_metric": 0.2636,
+              "candidate_epochs": [
+                9.35323034099929,
+                7.4317170009999245,
+                7.403960044000996
+              ],
+              "candidate_metric": 0.2749,
+              "executions": 65809,
+              "failures": 0,
+              "first_arm": "baseline",
+              "metric": "accuracy",
+              "reasons": [
+                "training_speed"
+              ],
+              "seed": 1746,
+              "speedup": 0.9595554721679557
+            }
+          ],
+          "all_epochs": {
+            "baseline_seconds": 96.17853237399322,
+            "candidate_seconds": 99.15096165399882,
+            "time_change_pct": 3.0905329979950436
+          },
+          "after_first_epoch": {
+            "baseline_seconds": 61.7835563669978,
+            "candidate_seconds": 61.38220494000052,
+            "time_change_pct": -0.649608812761171
+          }
+        }
+      }
+    }
+  },
+  "stack": {
+    "arch": "x86_64",
+    "cuda": "12.6",
+    "cudnn": 92900,
+    "cudnn_build": "9.29.0.40",
+    "cudnn_compile": [
+      9,
+      10,
+      2
+    ],
+    "cudnn_runtime": [
+      9,
+      29,
+      0
+    ],
+    "device_type": "cuda",
+    "driver": "580.196.07",
+    "driver_api": 13000,
+    "gpu": {
+      "capability": [
+        7,
+        5
+      ],
+      "memory_bytes": 11346575360,
+      "name": "NVIDIA GeForce RTX 2080 Ti"
+    },
+    "platform": "linux",
+    "settings": {
+      "cudnn_allow_tf32": true,
+      "cudnn_benchmark": false,
+      "cudnn_benchmark_limit": 10,
+      "cudnn_depthwise_kernel": "auto",
+      "cudnn_deterministic": false,
+      "cudnn_enabled": true,
+      "cudnn_fp32_precision": "none",
+      "cudnn_v8_disabled": "",
+      "cudnn_v8_lru_limit": "",
+      "cudnn_workspace_limit": "",
+      "deterministic_algorithms": false,
+      "float32_matmul_precision": "highest",
+      "sdpa_cudnn": true,
+      "sdpa_efficient": true,
+      "sdpa_flash": true,
+      "sdpa_math": true
+    },
+    "torch": "2.14.1+cu126"
+  }
+}

@@ -36,7 +36,21 @@ optimize-cudnn engine-run --engine-db runs/mobile-check/validated.json --stats r
 
 마지막 명령의 `train.py`에 실제 학습 파일을 지정합니다. 커스텀 모델도 해당 연산의 크기, 메모리 배치, 정밀도, 연산 방향, 합성곱 속성과 실행 환경 등이 맞으면 재사용할 수 있습니다. 일치하지 않는 연산은 PyTorch 기본 경로로 진행합니다. `used.json`의 `executions`와 `failures`로 실제 교체 횟수와 실패 횟수를 확인하세요. `validated.json`의 `summary.status`가 `keep_default`라면 교체할 설정이 없으므로 기존 학습 명령을 사용하세요.
 
-### 0.5.0의 엔진 선별 기준
+### 모델 전체 학습 시간으로 엔진 조합 고르기
+
+[여러 cuDNN 버전의 누락 검사와 새 모델 추천](transfer.md)에서 연산별 추천과 실제 학습 기록을
+별도 DB에 모으고 처음 보는 모델에서 검증하는 방법을 설명합니다.
+
+`engine-validate --strategy tree`로 [트리 탐색](tree.md)을 실행할 수 있습니다.
+기본 설정과 모든 후보를 켠 조합에서 시작해, 매 분기에서 연산 조건 하나를 바꾼 조합과 유지한 조합을 비교합니다.
+`--strategy forest`는 여러 출발점에서 독립적으로 탐색하고 한 곳과 두 곳을 바꾸는 조합을 전부 잽니다.
+`--strategy sparse --max-swaps 3`은 한 곳, 두 곳, 세 곳을 교체하는 조합만 전수조사합니다.
+SSH에서는 `python examples/search_status.py runs/my-search`로 저장된 진행 상황을 볼 수 있습니다.
+비교하는 시간은 모델의 순전파, 역전파, 가중치 갱신을 합친 시간입니다.
+개별 호출과 레이어의 5% 기준을 건너뜁니다. 마지막에 3에폭 학습으로 속도와 테스트 성능을 확인합니다.
+`engine-ablate`로 다른 교체들을 고정하고 연산 하나씩 켰을 때와 껐을 때의 차이를 다시 잴 수 있습니다.
+
+### 기본 방식인 `--strategy screen`의 엔진 선별 기준
 
 1. `survey-tune`과 `engine-tune`은 같은 연산을 CUDA Graph에 여러 번 기록해 GPU에서 연속 실행합니다. 세 묶음의 호출당 시간 중앙값을 비교하고 일반 실행과 그래프 재실행 모두 수치를 검사합니다. 그래프 캡처를 지원하지 않는 설정은 `capture_unsupported`로 기록합니다. 이전 버전의 측정 캐시는 GPU 시간에 호출 대기가 섞일 수 있어 재사용하지 않습니다. 과거 버전의 추천 DB는 계속 쓸 수 있습니다.
 2. `engine-validate`는 실제 PyTorch 호출에서 기존 설정 A와 교체 설정 B를 ABBA와 BAAB 순서로 번갈아 측정합니다. 기본 6라운드 중 4회 이상 두 타이머에서 모두 빨라야 하고, GPU 이벤트 시간과 동기화된 실제 경과 시간 각각의 속도비 중앙값이 1.05 이상이어야 합니다.

@@ -1,0 +1,1106 @@
+{
+  "mobile": {
+    "config": {
+      "batch_size": 128,
+      "cache_dir": null,
+      "cuda_step_timing": false,
+      "data_dir": "data",
+      "device": "cuda:0",
+      "download": false,
+      "engine_trace": false,
+      "epochs": 3,
+      "eval_limit": null,
+      "max_vram_fraction": 0.85,
+      "model": "mobilenet_v3_small",
+      "plugin": null,
+      "policy": "default",
+      "precision": "fp16",
+      "profile": true,
+      "seed": 1729,
+      "shape": [
+        32,
+        32
+      ],
+      "trace_dir": null,
+      "train_limit": null,
+      "trials": 4,
+      "workers": 2
+    },
+    "search": {
+      "pairs": 1,
+      "passes": 2,
+      "steps": 6,
+      "warmup": 2,
+      "width": 3,
+      "recheck": 0
+    },
+    "winner": "keep_default",
+    "pairs": [
+      {
+        "baseline_epochs": [
+          16.19151771417819,
+          15.209590088808909,
+          15.206882998114452
+        ],
+        "baseline_metric": 0.2638,
+        "candidate_epochs": [
+          17.621964880032465,
+          14.991690536029637,
+          13.070867836941034
+        ],
+        "candidate_metric": 0.2567,
+        "executions": 124670,
+        "failures": 0,
+        "first_arm": "baseline",
+        "metric": "accuracy",
+        "reasons": [],
+        "seed": 1729,
+        "speedup": 1.0202140130254662
+      },
+      {
+        "baseline_epochs": [
+          16.392454802058637,
+          14.729654524940997,
+          15.303852858953178
+        ],
+        "baseline_metric": 0.2729,
+        "candidate_epochs": [
+          17.721686801873147,
+          14.474899033084512,
+          14.513897633878514
+        ],
+        "candidate_metric": 0.2744,
+        "executions": 124670,
+        "failures": 0,
+        "first_arm": "candidate",
+        "metric": "accuracy",
+        "reasons": [
+          "training_speed"
+        ],
+        "seed": 1730,
+        "speedup": 0.9939088345537425
+      },
+      {
+        "baseline_epochs": [
+          16.003339944873005,
+          14.861292071873322,
+          15.299766056006774
+        ],
+        "baseline_metric": 0.2638,
+        "candidate_epochs": [
+          16.482752554118633,
+          14.389545136829838,
+          15.02420294098556
+        ],
+        "candidate_metric": 0.2656,
+        "executions": 124670,
+        "failures": 0,
+        "first_arm": "candidate",
+        "metric": "accuracy",
+        "reasons": [],
+        "seed": 1731,
+        "speedup": 1.0058369905576783
+      },
+      {
+        "baseline_epochs": [
+          15.846736473962665,
+          14.81736106891185,
+          15.458186340983957
+        ],
+        "baseline_metric": 0.2676,
+        "candidate_epochs": [
+          16.9958897838369,
+          13.313202488934621,
+          15.320697847986594
+        ],
+        "candidate_metric": 0.2453,
+        "executions": 124670,
+        "failures": 0,
+        "first_arm": "baseline",
+        "metric": "accuracy",
+        "reasons": [
+          "test_quality"
+        ],
+        "seed": 1732,
+        "speedup": 1.0107932506767396
+      }
+    ],
+    "summary": {
+      "all_ms": 39.175153496519975,
+      "candidate_ms": 39.175153496519975,
+      "default_ms": 38.97138507454656,
+      "default_won": true,
+      "eligible": 79,
+      "forks": 158,
+      "matched": 79,
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78
+      ],
+      "step_speedup": 0.9947985290729872
+    },
+    "end": [
+      {
+        "n": 0,
+        "ms": 38.97138507454656,
+        "chosen": false
+      },
+      {
+        "n": 42,
+        "ms": 40.48980770555015,
+        "chosen": false
+      },
+      {
+        "n": 42,
+        "ms": 40.46382658028354,
+        "chosen": false
+      },
+      {
+        "n": 44,
+        "ms": 39.42847046225021,
+        "chosen": false
+      },
+      {
+        "n": 79,
+        "ms": 39.175153496519975,
+        "chosen": true
+      }
+    ]
+  },
+  "unet": {
+    "config": {
+      "batch_size": 32,
+      "cache_dir": null,
+      "cuda_step_timing": false,
+      "data_dir": "data",
+      "device": "cuda:0",
+      "download": false,
+      "engine_trace": false,
+      "epochs": 3,
+      "eval_limit": null,
+      "max_vram_fraction": 0.85,
+      "model": "unet",
+      "plugin": null,
+      "policy": "default",
+      "precision": "fp16",
+      "profile": true,
+      "seed": 1729,
+      "shape": [
+        96,
+        96
+      ],
+      "trace_dir": null,
+      "train_limit": null,
+      "trials": 4,
+      "workers": 2
+    },
+    "search": {
+      "pairs": 1,
+      "passes": 2,
+      "steps": 6,
+      "warmup": 2,
+      "width": 3,
+      "recheck": 0
+    },
+    "winner": "keep_default",
+    "pairs": [
+      {
+        "baseline_epochs": [
+          3.8532841471023858,
+          3.4114722330123186,
+          3.341281147208065
+        ],
+        "baseline_metric": 0.7275880575180054,
+        "candidate_epochs": [
+          4.032788801006973,
+          3.2106117291841656,
+          3.1013960489071906
+        ],
+        "candidate_metric": 0.7339711785316467,
+        "executions": 16128,
+        "failures": 0,
+        "first_arm": "baseline",
+        "metric": "mean_iou",
+        "reasons": [],
+        "seed": 1729,
+        "speedup": 1.0252533673549733
+      },
+      {
+        "baseline_epochs": [
+          3.9918796089477837,
+          3.281759839039296,
+          3.3785601309500635
+        ],
+        "baseline_metric": 0.7073912620544434,
+        "candidate_epochs": [
+          4.267272893106565,
+          3.258315122919157,
+          3.2500034188851714
+        ],
+        "candidate_metric": 0.7176693677902222,
+        "executions": 16128,
+        "failures": 0,
+        "first_arm": "candidate",
+        "metric": "mean_iou",
+        "reasons": [
+          "training_speed"
+        ],
+        "seed": 1730,
+        "speedup": 0.9885489481742985
+      },
+      {
+        "baseline_epochs": [
+          3.8312777730170637,
+          3.4108642048668116,
+          3.361918626120314
+        ],
+        "baseline_metric": 0.760299563407898,
+        "candidate_epochs": [
+          4.233754154993221,
+          3.0850306230131537,
+          3.2400346868671477
+        ],
+        "candidate_metric": 0.7575470209121704,
+        "executions": 16128,
+        "failures": 0,
+        "first_arm": "candidate",
+        "metric": "mean_iou",
+        "reasons": [],
+        "seed": 1731,
+        "speedup": 1.0042846777787207
+      },
+      {
+        "baseline_epochs": [
+          3.984026307007298,
+          3.3251961120404303,
+          3.2688087220303714
+        ],
+        "baseline_metric": 0.7349442839622498,
+        "candidate_epochs": [
+          4.226212882203981,
+          3.206865976098925,
+          3.234498245175928
+        ],
+        "candidate_metric": 0.7362420558929443,
+        "executions": 16128,
+        "failures": 0,
+        "first_arm": "baseline",
+        "metric": "mean_iou",
+        "reasons": [
+          "training_speed"
+        ],
+        "seed": 1732,
+        "speedup": 0.9916057825003644
+      }
+    ],
+    "summary": {
+      "all_ms": 26.659292877108477,
+      "candidate_ms": 26.659292877108477,
+      "default_ms": 28.07962221171086,
+      "default_won": false,
+      "eligible": 35,
+      "forks": 70,
+      "matched": 35,
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "step_speedup": 1.0532770820722697
+    },
+    "end": [
+      {
+        "n": 0,
+        "ms": 28.07962221171086,
+        "chosen": false
+      },
+      {
+        "n": 20,
+        "ms": 27.24106928023199,
+        "chosen": false
+      },
+      {
+        "n": 21,
+        "ms": 27.328913051557418,
+        "chosen": false
+      },
+      {
+        "n": 22,
+        "ms": 27.015850636720035,
+        "chosen": false
+      },
+      {
+        "n": 35,
+        "ms": 26.659292877108477,
+        "chosen": true
+      }
+    ]
+  },
+  "unet-recheck": {
+    "config": {
+      "batch_size": 32,
+      "cache_dir": null,
+      "cuda_step_timing": false,
+      "data_dir": "data",
+      "device": "cuda:0",
+      "download": false,
+      "engine_trace": false,
+      "epochs": 3,
+      "eval_limit": null,
+      "max_vram_fraction": 0.85,
+      "model": "unet",
+      "plugin": null,
+      "policy": "default",
+      "precision": "fp16",
+      "profile": true,
+      "seed": 1734,
+      "shape": [
+        96,
+        96
+      ],
+      "trace_dir": null,
+      "train_limit": null,
+      "trials": 4,
+      "workers": 2
+    },
+    "search": {
+      "pairs": 1,
+      "passes": 2,
+      "recheck": 2,
+      "steps": 6,
+      "warmup": 2,
+      "width": 3
+    },
+    "winner": "keep_default",
+    "pairs": [
+      {
+        "baseline_epochs": [
+          4.006289136130363,
+          3.4144697671290487,
+          3.385809615952894
+        ],
+        "baseline_metric": 0.735655665397644,
+        "candidate_epochs": [
+          4.185766719048843,
+          3.2629045229405165,
+          3.3009374260436743
+        ],
+        "candidate_metric": 0.7372961044311523,
+        "executions": 16128,
+        "failures": 0,
+        "first_arm": "baseline",
+        "metric": "mean_iou",
+        "reasons": [],
+        "seed": 1734,
+        "speedup": 1.0052987836988576
+      },
+      {
+        "baseline_epochs": [
+          3.9337336330208927,
+          3.242731543025002,
+          3.400211283005774
+        ],
+        "baseline_metric": 0.7465634346008301,
+        "candidate_epochs": [
+          4.247493256116286,
+          3.295601384015754,
+          3.2846908760257065
+        ],
+        "candidate_metric": 0.7280780673027039,
+        "executions": 16128,
+        "failures": 0,
+        "first_arm": "candidate",
+        "metric": "mean_iou",
+        "reasons": [
+          "training_speed",
+          "test_quality"
+        ],
+        "seed": 1735,
+        "speedup": 0.9768088260770071
+      },
+      {
+        "baseline_epochs": [
+          3.9593621781095862,
+          3.4069397281855345,
+          3.272883584955707
+        ],
+        "baseline_metric": 0.7634722590446472,
+        "candidate_epochs": [
+          4.2059920760802925,
+          3.2387549430131912,
+          3.2519952789880335
+        ],
+        "candidate_metric": 0.7423514127731323,
+        "executions": 16128,
+        "failures": 0,
+        "first_arm": "candidate",
+        "metric": "mean_iou",
+        "reasons": [
+          "training_speed",
+          "test_quality"
+        ],
+        "seed": 1736,
+        "speedup": 0.9946192209528117
+      },
+      {
+        "baseline_epochs": [
+          3.9920560428872705,
+          3.3352465049829334,
+          3.375162207055837
+        ],
+        "baseline_metric": 0.7588214874267578,
+        "candidate_epochs": [
+          4.215261362027377,
+          3.2405911239329726,
+          3.234781841048971
+        ],
+        "candidate_metric": 0.7753031253814697,
+        "executions": 16128,
+        "failures": 0,
+        "first_arm": "baseline",
+        "metric": "mean_iou",
+        "reasons": [],
+        "seed": 1737,
+        "speedup": 1.0011066160860849
+      }
+    ],
+    "summary": {
+      "all_ms": 26.698031879883878,
+      "candidate_ms": 26.698031879883878,
+      "default_ms": 28.353690868243575,
+      "default_won": false,
+      "disputed_forks": 65,
+      "eligible": 35,
+      "forks": 70,
+      "matched": 35,
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "step_speedup": 1.062014271157088
+    },
+    "end": [
+      {
+        "n": 0,
+        "ms": 28.353690868243575,
+        "chosen": false
+      },
+      {
+        "n": 17,
+        "ms": 27.21266363126536,
+        "chosen": false
+      },
+      {
+        "n": 18,
+        "ms": 27.09522529039532,
+        "chosen": false
+      },
+      {
+        "n": 19,
+        "ms": 26.744106037464615,
+        "chosen": false
+      },
+      {
+        "n": 35,
+        "ms": 26.698031879883878,
+        "chosen": true
+      }
+    ]
+  },
+  "unet19": {
+    "config": {
+      "batch_size": 32,
+      "cache_dir": null,
+      "cuda_step_timing": false,
+      "data_dir": "data",
+      "device": "cuda:0",
+      "download": false,
+      "engine_trace": false,
+      "epochs": 3,
+      "eval_limit": null,
+      "max_vram_fraction": 0.85,
+      "model": "unet",
+      "plugin": null,
+      "policy": "default",
+      "precision": "fp16",
+      "profile": true,
+      "seed": 1734,
+      "shape": [
+        96,
+        96
+      ],
+      "trace_dir": null,
+      "train_limit": null,
+      "trials": 4,
+      "workers": 2
+    },
+    "search": {
+      "pairs": 1,
+      "passes": 2,
+      "recheck": 2,
+      "steps": 6,
+      "warmup": 2,
+      "width": 3
+    },
+    "winner": "keep_default",
+    "pairs": [
+      {
+        "baseline_epochs": [
+          4.103755966061726,
+          3.417025954928249,
+          3.346578120952472
+        ],
+        "baseline_metric": 0.735655665397644,
+        "candidate_epochs": [
+          4.12702042190358,
+          3.239990363130346,
+          3.2582265611272305
+        ],
+        "candidate_metric": 0.731549859046936,
+        "executions": 8300,
+        "failures": 0,
+        "first_arm": "baseline",
+        "metric": "mean_iou",
+        "reasons": [],
+        "seed": 1734,
+        "speedup": 1.0227875093885568
+      },
+      {
+        "baseline_epochs": [
+          4.011711539002135,
+          3.347123004961759,
+          3.37883642106317
+        ],
+        "baseline_metric": 0.7465634346008301,
+        "candidate_epochs": [
+          4.140074569033459,
+          3.2257878528907895,
+          3.2397254600655288
+        ],
+        "candidate_metric": 0.7219641804695129,
+        "executions": 8300,
+        "failures": 0,
+        "first_arm": "candidate",
+        "metric": "mean_iou",
+        "reasons": [
+          "test_quality"
+        ],
+        "seed": 1735,
+        "speedup": 1.012454102922629
+      },
+      {
+        "baseline_epochs": [
+          3.7682142900303006,
+          3.184296184917912,
+          3.194183849962428
+        ],
+        "baseline_metric": 0.7634722590446472,
+        "candidate_epochs": [
+          4.011385222198442,
+          3.306730963056907,
+          3.3136196578852832
+        ],
+        "candidate_metric": 0.762476921081543,
+        "executions": 8300,
+        "failures": 0,
+        "first_arm": "candidate",
+        "metric": "mean_iou",
+        "reasons": [
+          "training_speed"
+        ],
+        "seed": 1736,
+        "speedup": 0.9543779562071296
+      },
+      {
+        "baseline_epochs": [
+          3.9785321899689734,
+          3.3723977690096945,
+          3.3639548090286553
+        ],
+        "baseline_metric": 0.7588214874267578,
+        "candidate_epochs": [
+          4.18633914203383,
+          3.2163650449365377,
+          3.243347233859822
+        ],
+        "candidate_metric": 0.7597064971923828,
+        "executions": 8300,
+        "failures": 0,
+        "first_arm": "baseline",
+        "metric": "mean_iou",
+        "reasons": [],
+        "seed": 1737,
+        "speedup": 1.0064656222721649
+      }
+    ],
+    "summary": {
+      "all_ms": 26.698031879883878,
+      "candidate_ms": 26.744106037464615,
+      "default_ms": 28.353690868243575,
+      "default_won": false,
+      "disputed_forks": 65,
+      "eligible": 35,
+      "finalist_rank": 2,
+      "forks": 70,
+      "matched": 35,
+      "selected": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        9,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19,
+        22,
+        26,
+        28,
+        30,
+        31,
+        33
+      ],
+      "step_speedup": 1.0601846563322836
+    },
+    "end": [
+      {
+        "n": 0,
+        "ms": 28.353690868243575,
+        "chosen": false
+      },
+      {
+        "n": 17,
+        "ms": 27.21266363126536,
+        "chosen": false
+      },
+      {
+        "n": 18,
+        "ms": 27.09522529039532,
+        "chosen": false
+      },
+      {
+        "n": 19,
+        "ms": 26.744106037464615,
+        "chosen": true
+      },
+      {
+        "n": 35,
+        "ms": 26.698031879883878,
+        "chosen": false
+      }
+    ]
+  },
+  "mobile-heldout": {
+    "config": {
+      "batch_size": 128,
+      "cache_dir": null,
+      "cuda_step_timing": false,
+      "data_dir": "data",
+      "device": "cuda:0",
+      "download": false,
+      "engine_trace": false,
+      "epochs": 3,
+      "eval_limit": null,
+      "max_vram_fraction": 0.85,
+      "model": "mobilenet_v3_small",
+      "plugin": null,
+      "policy": "default",
+      "precision": "fp16",
+      "profile": true,
+      "seed": 1739,
+      "shape": [
+        32,
+        32
+      ],
+      "trace_dir": null,
+      "train_limit": null,
+      "trials": 4,
+      "workers": 2
+    },
+    "search": {
+      "method": "post_ablation",
+      "selection": "faster in >= 4 of 5 mirrored comparisons on each of seeds 1733 and 1738"
+    },
+    "winner": "keep_default",
+    "pairs": [
+      {
+        "baseline_epochs": [
+          16.785472608869895,
+          15.18974870396778,
+          14.607866761973128
+        ],
+        "baseline_metric": 0.2582,
+        "candidate_epochs": [
+          16.318783988012,
+          15.906844508135691,
+          13.371124563040212
+        ],
+        "candidate_metric": 0.2612,
+        "executions": 2342,
+        "failures": 0,
+        "first_arm": "baseline",
+        "metric": "accuracy",
+        "reasons": [],
+        "seed": 1739,
+        "speedup": 1.0216316941327503
+      },
+      {
+        "baseline_epochs": [
+          15.47669553779997,
+          14.788218500092626,
+          15.163736650021747
+        ],
+        "baseline_metric": 0.2696,
+        "candidate_epochs": [
+          16.10348468204029,
+          14.863327506929636,
+          14.980756683042273
+        ],
+        "candidate_metric": 0.2498,
+        "executions": 2342,
+        "failures": 0,
+        "first_arm": "candidate",
+        "metric": "accuracy",
+        "reasons": [
+          "training_speed",
+          "test_quality"
+        ],
+        "seed": 1740,
+        "speedup": 0.9887062972680163
+      },
+      {
+        "baseline_epochs": [
+          16.25429857801646,
+          13.76198509405367,
+          13.357933834893629
+        ],
+        "baseline_metric": 0.2618,
+        "candidate_epochs": [
+          15.804004051024094,
+          15.04478730703704,
+          15.40523882303387
+        ],
+        "candidate_metric": 0.2633,
+        "executions": 2342,
+        "failures": 0,
+        "first_arm": "candidate",
+        "metric": "accuracy",
+        "reasons": [
+          "training_speed"
+        ],
+        "seed": 1741,
+        "speedup": 0.9377392053653244
+      },
+      {
+        "baseline_epochs": [
+          15.99327777698636,
+          14.059483173070475,
+          15.320347719825804
+        ],
+        "baseline_metric": 0.2738,
+        "candidate_epochs": [
+          15.922742041060701,
+          12.781785049010068,
+          14.134405498858541
+        ],
+        "candidate_metric": 0.2757,
+        "executions": 2342,
+        "failures": 0,
+        "first_arm": "baseline",
+        "metric": "accuracy",
+        "reasons": [],
+        "seed": 1742,
+        "speedup": 1.0591559109390187
+      }
+    ],
+    "summary": {
+      "operations": [
+        40,
+        41
+      ],
+      "selection": "faster in >= 4 of 5 mirrored comparisons on each of seeds 1733 and 1738",
+      "selected": [
+        40,
+        41
+      ]
+    },
+    "end": []
+  },
+  "unet-heldout": {
+    "config": {
+      "batch_size": 32,
+      "cache_dir": null,
+      "cuda_step_timing": false,
+      "data_dir": "data",
+      "device": "cuda:0",
+      "download": false,
+      "engine_trace": false,
+      "epochs": 3,
+      "eval_limit": null,
+      "max_vram_fraction": 0.85,
+      "model": "unet",
+      "plugin": null,
+      "policy": "default",
+      "precision": "fp16",
+      "profile": true,
+      "seed": 1739,
+      "shape": [
+        96,
+        96
+      ],
+      "trace_dir": null,
+      "train_limit": null,
+      "trials": 4,
+      "workers": 2
+    },
+    "search": {
+      "method": "post_ablation",
+      "selection": "faster in >= 4 of 5 mirrored comparisons on each of seeds 1733 and 1738"
+    },
+    "winner": "accepted",
+    "pairs": [
+      {
+        "baseline_epochs": [
+          3.9552031338680536,
+          3.335927471984178,
+          3.3484290989581496
+        ],
+        "baseline_metric": 0.7383959293365479,
+        "candidate_epochs": [
+          4.02342296205461,
+          3.1685305791907012,
+          3.3313413311261684
+        ],
+        "candidate_metric": 0.7383959293365479,
+        "executions": 1038,
+        "failures": 0,
+        "first_arm": "baseline",
+        "metric": "mean_iou",
+        "reasons": [],
+        "seed": 1739,
+        "speedup": 1.0110483298101007
+      },
+      {
+        "baseline_epochs": [
+          3.9434812259860337,
+          3.380062527023256,
+          3.3275064898189157
+        ],
+        "baseline_metric": 0.7567071914672852,
+        "candidate_epochs": [
+          3.9725632099434733,
+          3.302012840984389,
+          3.3467499199323356
+        ],
+        "candidate_metric": 0.7567071914672852,
+        "executions": 1038,
+        "failures": 0,
+        "first_arm": "candidate",
+        "metric": "mean_iou",
+        "reasons": [],
+        "seed": 1740,
+        "speedup": 1.0027985462502098
+      },
+      {
+        "baseline_epochs": [
+          3.9303442910313606,
+          3.27105899900198,
+          3.2291138449218124
+        ],
+        "baseline_metric": 0.7338277101516724,
+        "candidate_epochs": [
+          3.976949688978493,
+          3.2017570049501956,
+          3.220147956861183
+        ],
+        "candidate_metric": 0.7338277101516724,
+        "executions": 1038,
+        "failures": 0,
+        "first_arm": "candidate",
+        "metric": "mean_iou",
+        "reasons": [],
+        "seed": 1741,
+        "speedup": 1.00304480495483
+      },
+      {
+        "baseline_epochs": [
+          4.04059749096632,
+          3.3812042821664363,
+          3.358228337019682
+        ],
+        "baseline_metric": 0.7512710094451904,
+        "candidate_epochs": [
+          3.9952558770310134,
+          3.3382588492240757,
+          3.263631562003866
+        ],
+        "candidate_metric": 0.7512710094451904,
+        "executions": 1038,
+        "failures": 0,
+        "first_arm": "baseline",
+        "metric": "mean_iou",
+        "reasons": [],
+        "seed": 1742,
+        "speedup": 1.017257836866526
+      }
+    ],
+    "summary": {
+      "operations": [
+        22,
+        29
+      ],
+      "selection": "faster in >= 4 of 5 mirrored comparisons on each of seeds 1733 and 1738",
+      "selected": [
+        22,
+        29
+      ]
+    },
+    "end": []
+  }
+}

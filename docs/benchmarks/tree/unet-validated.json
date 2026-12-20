@@ -1,0 +1,504 @@
+{
+  "results": [
+    {
+      "baseline": {
+        "engineId": 30,
+        "knobChoices": {
+          "CUDNN_KNOB_TYPE_SPECFILT": 0,
+          "CUDNN_KNOB_TYPE_STAGES": 0,
+          "CUDNN_KNOB_TYPE_TILEK": 0,
+          "CUDNN_KNOB_TYPE_TILE_SIZE": 0
+        },
+        "smVersion": 750
+      },
+      "baseline_ms": 0.1756719946861267,
+      "graph": {
+        "finalizeMode": "CONV_BWD_DATA",
+        "nodes": [
+          {
+            "W": "119",
+            "alpha": 1.0,
+            "beta": 0.0,
+            "dX": "120",
+            "dY": "121",
+            "dilation": [
+              1,
+              1
+            ],
+            "mathPrec": "CUDNN_DATA_FLOAT",
+            "mode": "CUDNN_CROSS_CORRELATION",
+            "operation": "CUDNN_BACKEND_OPERATION_CONVOLUTION_BACKWARD_DATA_DESCRIPTOR",
+            "pad": [
+              1,
+              1
+            ],
+            "stride": [
+              1,
+              1
+            ]
+          }
+        ],
+        "tensors": [
+          {
+            "dataType": "CUDNN_DATA_HALF",
+            "dim": [
+              128,
+              128,
+              3,
+              3
+            ],
+            "isByValue": false,
+            "isVirtual": false,
+            "name": "119",
+            "ptrAlignment": 32,
+            "reordering": "CUDNN_TENSOR_REORDERING_NONE",
+            "stride": [
+              1152,
+              9,
+              3,
+              1
+            ],
+            "vectCount": 1,
+            "vectDim": -1
+          },
+          {
+            "dataType": "CUDNN_DATA_HALF",
+            "dim": [
+              32,
+              128,
+              24,
+              24
+            ],
+            "isByValue": false,
+            "isVirtual": false,
+            "name": "120",
+            "ptrAlignment": 32,
+            "reordering": "CUDNN_TENSOR_REORDERING_NONE",
+            "stride": [
+              73728,
+              576,
+              24,
+              1
+            ],
+            "vectCount": 1,
+            "vectDim": -1
+          },
+          {
+            "dataType": "CUDNN_DATA_HALF",
+            "dim": [
+              32,
+              128,
+              24,
+              24
+            ],
+            "isByValue": false,
+            "isVirtual": false,
+            "name": "121",
+            "ptrAlignment": 32,
+            "reordering": "CUDNN_TENSOR_REORDERING_NONE",
+            "stride": [
+              73728,
+              576,
+              24,
+              1
+            ],
+            "vectCount": 1,
+            "vectDim": -1
+          }
+        ]
+      },
+      "recipe": {
+        "engine_id": 39,
+        "frontend": "1.35.1",
+        "knobs": {
+          "STAGES": 0,
+          "TILEK": 0,
+          "TILE_SIZE": 7
+        },
+        "median_ms": 0.16053199768066406,
+        "name": "eng39_k2=7_k13=0_k14=0",
+        "schema_version": 1,
+        "signature": "1eb1c4411a350eae9323f99ba1a55b56e016f189e2f73e070b1184393c92cb26",
+        "stack": {
+          "arch": "x86_64",
+          "cuda": "12.6",
+          "cudnn": 92900,
+          "cudnn_build": "9.29.0.40",
+          "cudnn_compile": [
+            9,
+            10,
+            2
+          ],
+          "cudnn_runtime": [
+            9,
+            29,
+            0
+          ],
+          "device_type": "cuda",
+          "driver": "580.196.07",
+          "driver_api": 13000,
+          "gpu": {
+            "capability": [
+              7,
+              5
+            ],
+            "memory_bytes": 11346575360,
+            "name": "NVIDIA GeForce RTX 2080 Ti"
+          },
+          "platform": "linux",
+          "settings": {
+            "cudnn_allow_tf32": true,
+            "cudnn_benchmark": false,
+            "cudnn_benchmark_limit": 10,
+            "cudnn_depthwise_kernel": "auto",
+            "cudnn_deterministic": false,
+            "cudnn_enabled": true,
+            "cudnn_fp32_precision": "none",
+            "cudnn_v8_disabled": "",
+            "cudnn_v8_lru_limit": "",
+            "cudnn_workspace_limit": "",
+            "deterministic_algorithms": false,
+            "float32_matmul_precision": "highest",
+            "sdpa_cudnn": true,
+            "sdpa_efficient": true,
+            "sdpa_flash": true,
+            "sdpa_math": true
+          },
+          "torch": "2.14.1+cu126"
+        },
+        "workspace_bytes": 9732112
+      },
+      "signature": "1eb1c4411a350eae9323f99ba1a55b56e016f189e2f73e070b1184393c92cb26",
+      "speedup": 1.0943113972553913,
+      "status": "selected"
+    },
+    {
+      "baseline": {
+        "engineId": 30,
+        "knobChoices": {
+          "CUDNN_KNOB_TYPE_SPECFILT": 0,
+          "CUDNN_KNOB_TYPE_STAGES": 0,
+          "CUDNN_KNOB_TYPE_TILEK": 0,
+          "CUDNN_KNOB_TYPE_TILE_SIZE": 0
+        },
+        "smVersion": 750
+      },
+      "baseline_ms": 0.28142398595809937,
+      "graph": {
+        "finalizeMode": "CONV_BWD_DATA",
+        "nodes": [
+          {
+            "W": "119",
+            "alpha": 1.0,
+            "beta": 0.0,
+            "dX": "120",
+            "dY": "121",
+            "dilation": [
+              1,
+              1
+            ],
+            "mathPrec": "CUDNN_DATA_FLOAT",
+            "mode": "CUDNN_CROSS_CORRELATION",
+            "operation": "CUDNN_BACKEND_OPERATION_CONVOLUTION_BACKWARD_DATA_DESCRIPTOR",
+            "pad": [
+              1,
+              1
+            ],
+            "stride": [
+              1,
+              1
+            ]
+          }
+        ],
+        "tensors": [
+          {
+            "dataType": "CUDNN_DATA_HALF",
+            "dim": [
+              128,
+              256,
+              3,
+              3
+            ],
+            "isByValue": false,
+            "isVirtual": false,
+            "name": "119",
+            "ptrAlignment": 32,
+            "reordering": "CUDNN_TENSOR_REORDERING_NONE",
+            "stride": [
+              2304,
+              9,
+              3,
+              1
+            ],
+            "vectCount": 1,
+            "vectDim": -1
+          },
+          {
+            "dataType": "CUDNN_DATA_HALF",
+            "dim": [
+              32,
+              256,
+              24,
+              24
+            ],
+            "isByValue": false,
+            "isVirtual": false,
+            "name": "120",
+            "ptrAlignment": 32,
+            "reordering": "CUDNN_TENSOR_REORDERING_NONE",
+            "stride": [
+              147456,
+              576,
+              24,
+              1
+            ],
+            "vectCount": 1,
+            "vectDim": -1
+          },
+          {
+            "dataType": "CUDNN_DATA_HALF",
+            "dim": [
+              32,
+              128,
+              24,
+              24
+            ],
+            "isByValue": false,
+            "isVirtual": false,
+            "name": "121",
+            "ptrAlignment": 32,
+            "reordering": "CUDNN_TENSOR_REORDERING_NONE",
+            "stride": [
+              73728,
+              576,
+              24,
+              1
+            ],
+            "vectCount": 1,
+            "vectDim": -1
+          }
+        ]
+      },
+      "recipe": {
+        "engine_id": 39,
+        "frontend": "1.35.1",
+        "knobs": {
+          "STAGES": 0,
+          "TILEK": 0,
+          "TILE_SIZE": 7
+        },
+        "median_ms": 0.27663999795913696,
+        "name": "eng39_k2=7_k13=0_k14=0",
+        "schema_version": 1,
+        "signature": "e4128f7c6c6a09414ac25b6d904335587ec4cafef6fa6c1cae2a0345adb113fb",
+        "stack": {
+          "arch": "x86_64",
+          "cuda": "12.6",
+          "cudnn": 92900,
+          "cudnn_build": "9.29.0.40",
+          "cudnn_compile": [
+            9,
+            10,
+            2
+          ],
+          "cudnn_runtime": [
+            9,
+            29,
+            0
+          ],
+          "device_type": "cuda",
+          "driver": "580.196.07",
+          "driver_api": 13000,
+          "gpu": {
+            "capability": [
+              7,
+              5
+            ],
+            "memory_bytes": 11346575360,
+            "name": "NVIDIA GeForce RTX 2080 Ti"
+          },
+          "platform": "linux",
+          "settings": {
+            "cudnn_allow_tf32": true,
+            "cudnn_benchmark": false,
+            "cudnn_benchmark_limit": 10,
+            "cudnn_depthwise_kernel": "auto",
+            "cudnn_deterministic": false,
+            "cudnn_enabled": true,
+            "cudnn_fp32_precision": "none",
+            "cudnn_v8_disabled": "",
+            "cudnn_v8_lru_limit": "",
+            "cudnn_workspace_limit": "",
+            "deterministic_algorithms": false,
+            "float32_matmul_precision": "highest",
+            "sdpa_cudnn": true,
+            "sdpa_efficient": true,
+            "sdpa_flash": true,
+            "sdpa_math": true
+          },
+          "torch": "2.14.1+cu126"
+        },
+        "workspace_bytes": 14745616
+      },
+      "signature": "e4128f7c6c6a09414ac25b6d904335587ec4cafef6fa6c1cae2a0345adb113fb",
+      "speedup": 1.0172931898288586,
+      "status": "selected"
+    }
+  ],
+  "schema_version": 1,
+  "stack": {
+    "arch": "x86_64",
+    "cuda": "12.6",
+    "cudnn": 92900,
+    "cudnn_build": "9.29.0.40",
+    "cudnn_compile": [
+      9,
+      10,
+      2
+    ],
+    "cudnn_runtime": [
+      9,
+      29,
+      0
+    ],
+    "device_type": "cuda",
+    "driver": "580.196.07",
+    "driver_api": 13000,
+    "gpu": {
+      "capability": [
+        7,
+        5
+      ],
+      "memory_bytes": 11346575360,
+      "name": "NVIDIA GeForce RTX 2080 Ti"
+    },
+    "platform": "linux",
+    "settings": {
+      "cudnn_allow_tf32": true,
+      "cudnn_benchmark": false,
+      "cudnn_benchmark_limit": 10,
+      "cudnn_depthwise_kernel": "auto",
+      "cudnn_deterministic": false,
+      "cudnn_enabled": true,
+      "cudnn_fp32_precision": "none",
+      "cudnn_v8_disabled": "",
+      "cudnn_v8_lru_limit": "",
+      "cudnn_workspace_limit": "",
+      "deterministic_algorithms": false,
+      "float32_matmul_precision": "highest",
+      "sdpa_cudnn": true,
+      "sdpa_efficient": true,
+      "sdpa_flash": true,
+      "sdpa_math": true
+    },
+    "torch": "2.14.1+cu126"
+  },
+  "stage": "training",
+  "summary": {
+    "after_first_epoch": {
+      "baseline_seconds": 26.63153105089441,
+      "candidate_seconds": 26.172430044272915,
+      "time_change_pct": -1.72390016084365
+    },
+    "all_epochs": {
+      "baseline_seconds": 42.50115719274618,
+      "candidate_seconds": 42.140621782280505,
+      "time_change_pct": -0.8482955154152982
+    },
+    "operations": [
+      22,
+      29
+    ],
+    "screened": 2,
+    "selected": 2,
+    "selection": "faster in >= 4 of 5 mirrored comparisons on each of seeds 1733 and 1738",
+    "status": "accepted",
+    "training": [
+      {
+        "baseline_epochs": [
+          3.9552031338680536,
+          3.335927471984178,
+          3.3484290989581496
+        ],
+        "baseline_metric": 0.7383959293365479,
+        "candidate_epochs": [
+          4.02342296205461,
+          3.1685305791907012,
+          3.3313413311261684
+        ],
+        "candidate_metric": 0.7383959293365479,
+        "executions": 1038,
+        "failures": 0,
+        "first_arm": "baseline",
+        "metric": "mean_iou",
+        "reasons": [],
+        "seed": 1739,
+        "speedup": 1.0110483298101007
+      },
+      {
+        "baseline_epochs": [
+          3.9434812259860337,
+          3.380062527023256,
+          3.3275064898189157
+        ],
+        "baseline_metric": 0.7567071914672852,
+        "candidate_epochs": [
+          3.9725632099434733,
+          3.302012840984389,
+          3.3467499199323356
+        ],
+        "candidate_metric": 0.7567071914672852,
+        "executions": 1038,
+        "failures": 0,
+        "first_arm": "candidate",
+        "metric": "mean_iou",
+        "reasons": [],
+        "seed": 1740,
+        "speedup": 1.0027985462502098
+      },
+      {
+        "baseline_epochs": [
+          3.9303442910313606,
+          3.27105899900198,
+          3.2291138449218124
+        ],
+        "baseline_metric": 0.7338277101516724,
+        "candidate_epochs": [
+          3.976949688978493,
+          3.2017570049501956,
+          3.220147956861183
+        ],
+        "candidate_metric": 0.7338277101516724,
+        "executions": 1038,
+        "failures": 0,
+        "first_arm": "candidate",
+        "metric": "mean_iou",
+        "reasons": [],
+        "seed": 1741,
+        "speedup": 1.00304480495483
+      },
+      {
+        "baseline_epochs": [
+          4.04059749096632,
+          3.3812042821664363,
+          3.358228337019682
+        ],
+        "baseline_metric": 0.7512710094451904,
+        "candidate_epochs": [
+          3.9952558770310134,
+          3.3382588492240757,
+          3.263631562003866
+        ],
+        "candidate_metric": 0.7512710094451904,
+        "executions": 1038,
+        "failures": 0,
+        "first_arm": "baseline",
+        "metric": "mean_iou",
+        "reasons": [],
+        "seed": 1742,
+        "speedup": 1.017257836866526
+      }
+    ]
+  },
+  "timing_method": "cuda_graph_batch_v1"
+}

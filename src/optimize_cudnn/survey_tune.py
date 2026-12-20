@@ -20,15 +20,22 @@ from .runtime import get_stack, stack_key
 
 
 def register(commands):
+    from .cli import _positive
+
     cmd = commands.add_parser("survey-tune", help="Remeasure all matching survey proposals on this GPU")
     cmd.add_argument("--baseline", required=True, type=Path, help="Target's warmed default engine capture")
     cmd.add_argument("--database", required=True, type=Path, help="Read-only SQLite survey database")
+    cmd.add_argument("--require-runtimes", type=Path,
+                     help="Require successful captures for every build in this manifest on each target graph")
     cmd.add_argument("--output", required=True, type=Path, help="Export locally verified winners for engine-run")
     cmd.add_argument("--state", type=Path, help="Resumable SQLite timings, defaults to output with .sqlite3 suffix")
     cmd.add_argument("--signature", help="Restrict tuning to a unique graph hash prefix")
     cmd.add_argument("--device", default="cuda:0")
     cmd.add_argument("--repeats", type=int, default=24)
     cmd.add_argument("--min-speedup", type=float, default=1., help="Export filter, never a search budget")
+    cmd.add_argument("--rank", type=_positive, default=1, metavar="N",
+                     help="Export the Nth fastest eligible replay-verified chunk winner per graph (default 1). "
+                          "Graphs with fewer winners are omitted. Reuse --state with a separate --output.")
     cmd.add_argument("--workspace-mib", type=int, default=64)
     cmd.add_argument("--max-vram-fraction", type=float, default=.85)
     cmd.add_argument("--chunk-size", type=int, default=64, help="Candidates per paired baseline measurement")
@@ -284,22 +291,61 @@ def _export(db, jobs, ids, identity, args, summary):
     for signature, graph in ids.items():
         counts.update(dict(db.execute("SELECT status,count(*) FROM timings WHERE graph=? GROUP BY status",
                                       (graph,))))
-        best = db.execute("SELECT recipe,baseline_ms FROM timings WHERE graph=? AND recipe IS NOT NULL "
-                          "AND baseline_ms / median_ms >= ? ORDER BY median_ms LIMIT 1",
-                          (graph, args.min_speedup)).fetchone()
-        if best:
-            recipe = json.loads(best[0])
+        # Only per-chunk winners were rebuilt and tested with a second input.
+        # A fast raw timing, even with status 'ok', is insufficient for replay.
+        chosen = db.execute("SELECT recipe,baseline_ms FROM timings WHERE graph=? AND recipe IS NOT NULL "
+                            "AND status='ok' AND median_ms > 0 AND baseline_ms > median_ms "
+                            "AND baseline_ms / median_ms >= ? "
+                            "ORDER BY median_ms,engine_id,knobs LIMIT 1 OFFSET ?",
+                            (graph, args.min_speedup, args.rank - 1)).fetchone()
+        if chosen:
+            recipe = json.loads(chosen[0])
             results.append(dict(signature=signature, graph=jobs[signature]["graph"],
                                 baseline=jobs[signature]["engine"], status="selected", recipe=recipe,
-                                baseline_ms=best[1], speedup=best[1] / recipe["median_ms"]))
-    summary.update(statuses=counts, selected=len(results), min_speedup=args.min_speedup)
+                                calls=jobs[signature].get("calls", 1),
+                                baseline_ms=chosen[1], speedup=chosen[1] / recipe["median_ms"]))
+    summary.update(statuses=counts, selected=len(results), min_speedup=args.min_speedup,
+                   verified_recipe_rank=args.rank)
     write_json(args.output, dict(identity, results=results, summary=summary))
 
 
+def _required_coverage(survey, manifest, jobs):
+    """An unavailable build must not disappear when its overlay is removed."""
+    def unique(items):
+        data = dict(items)
+        if len(data) != len(items):
+            raise ValueError("Duplicate key in required runtime manifest")
+        return data
+
+    builds = json.loads(manifest.read_text(encoding="utf-8"), object_pairs_hook=unique)
+    if not isinstance(builds, dict) or not builds or any(not name for name in builds):
+        raise ValueError("Expected a nonempty runtime manifest keyed by build")
+    sources = {b for b, in survey.execute("SELECT build FROM sources WHERE kind='capture' AND status='ok'")}
+    missing = builds.keys() - sources
+    if missing:
+        raise ValueError(f"Missing or incomplete cuDNN builds: {sorted(missing)}")
+    for build in builds:
+        complete = {s for s, in survey.execute(
+            "SELECT signature FROM coverage WHERE build=? AND status='ok'", (build,))}
+        missing = jobs.keys() - complete
+        if missing:
+            raise ValueError(f"cuDNN {build} missing {len(missing)} target graphs, including {min(missing)}")
+    return dict(required_builds=sorted(builds), verified_build_graph_pairs=len(builds) * len(jobs))
+
+
 def _run_survey(args, stack, frontend):
+    if not 1 <= args.rank < 2**63:
+        raise ValueError("--rank must fit in a positive signed 64-bit integer")
     state = args.state or args.output.with_suffix(".sqlite3")
     if len({p.resolve() for p in (args.database, args.baseline, args.output, state)}) != 4:
         raise ValueError("Capture, survey, state and output paths must be distinct")
+    if args.output.exists() and args.output.stat().st_size:
+        previous = json.loads(args.output.read_text())
+        if not isinstance(previous, dict) or not isinstance(previous.get("summary"), dict):
+            raise ValueError("Choose a separate --output for this survey-tune report")
+        # Older survey-tune reports always contained the fastest eligible recipe.
+        if previous["summary"].get("verified_recipe_rank", 1) != args.rank:
+            raise ValueError("Choose a separate --output for each --rank and reuse --state")
     state.parent.mkdir(parents=True, exist_ok=True)
     identity = dict(schema_version=1, stack=stack, frontend=frontend, repeats=args.repeats,
                     timing_method=TIMING_METHOD,
@@ -308,6 +354,7 @@ def _run_survey(args, stack, frontend):
     with (closing(sqlite3.connect(args.database.resolve().as_uri() + "?mode=ro", uri=True)) as survey,
           closing(sqlite3.connect(state, timeout=120)) as db):
         jobs, tasks = _jobs(survey, args, stack)
+        coverage = _required_coverage(survey, args.require_runtimes, jobs) if args.require_runtimes else None
         ids = _initialize(db, _json(identity), jobs)
         history = dict(proposals=0, new_including_baseline=0, graphs_with_proposals=0)
         for i, (signature, row) in enumerate(jobs.items(), 1):
@@ -318,6 +365,8 @@ def _run_survey(args, stack, frontend):
             print(f"History {i}/{len(jobs)} {signature[:12]}, {count} proposals, {added} new with baseline",
                   file=sys.stderr, flush=True)
         summary = dict(history=history, cartesian=None, graphs=len(jobs), run_seconds=perf_counter() - start)
+        if coverage:
+            summary["coverage"] = coverage
         if args.probe_engines:
             _export(db, jobs, ids, identity, args, summary)
             summary["probe"] = _probe(db, jobs, ids, tasks, args, stack)

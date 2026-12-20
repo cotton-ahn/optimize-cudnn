@@ -6,6 +6,17 @@ Measure and apply PyTorch training policies on the GPU you actually use. The fir
 
 ## Per-operation engine replay
 
+To choose replacements by **whole-model training time**, try [sequential beam search](docs/tree.md)
+with `engine-validate --strategy tree`. Each decision keeps or changes one convolution plan.
+Use `--strategy forest --max-swaps 2` to run independent beams from multiple starts
+and measure every single replacement and pair. Use `--strategy sparse` for subsets alone.
+Check saved progress over SSH with `python examples/search_status.py runs/my-search`.
+Use `engine-rerank` to repeat the final comparison on a fresh batch.
+See [cross-model transfer](docs/transfer.md) to enforce a complete cuDNN version list,
+build a measurement database, compare predicted combinations and validate them on multiple GPUs.
+Use `engine-ablate` to check individual switches around the resulting combination.
+The default `screen` strategy still uses the operator and layer thresholds below.
+
 Version 0.5.0 times repeated GPU operations with CUDA Graphs. Run [`engine-validate`](docs/survey.md#validate-an-engine-set-in-training) to screen provisional results through paired PyTorch calls, layer profiles and held-out training comparisons. The command keeps the default if any paired run fails its speed, quality or replay checks. See the [9.29.0.40 measurements](docs/benchmarks/validation/README.md).
 
 The [46-build survey](docs/benchmarks/history/README.md) includes a downloadable SQLite index with 14,895 distinct candidate settings across 142 convolution graphs on an RTX 2080 Ti. You can [retest the suggestions on your own GPU](docs/survey.md), resume a search across knob ranges and inspect the origin of each winner.

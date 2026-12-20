@@ -41,6 +41,24 @@ class SurveyTuneTests(unittest.TestCase):
         survey.register(self.parser.add_subparsers())
         self.calls = []
 
+    def test_requires_entire_manifest_even_if_overlay_disappeared(self):
+        manifest = self.out.with_name("runtimes.json")
+        manifest.write_text(json.dumps({"9.20.0.48": {}, "9.29.0.40": {"overlay": "gone"}}))
+        with closing(sqlite3.connect(self.source)) as db:
+            db.executescript("CREATE TABLE sources(build,kind,status); CREATE TABLE coverage(build,signature,status);")
+        self.insert("sources", [("9.20.0.48", "capture", "ok"), ("9.29.0.40", "default", "ok")])
+        args = ("--require-runtimes", str(manifest))
+        with self.assertRaisesRegex(ValueError, "incomplete cuDNN builds"):
+            self.run_local(*args)
+        self.insert("sources", [("9.29.0.40", "capture", "ok")])
+        self.insert("coverage", [(b, s, "ok") for b in ["9.20.0.48", "9.29.0.40"]
+                                 for s in [self.sig, self.other] if (b, s) != ("9.29.0.40", self.other)])
+        with self.assertRaisesRegex(ValueError, "missing 1 target"):
+            self.run_local(*args)
+        self.assertFalse(self.out.exists())
+        self.insert("coverage", [("9.29.0.40", self.other, "ok")])
+        self.assertEqual(self.run_local(*args)["summary"]["coverage"]["verified_build_graph_pairs"], 4)
+
     def insert(self, table, values):
         with closing(sqlite3.connect(self.source)) as db, db:
             marks = ",".join("?" for _ in values[0])
@@ -84,6 +102,38 @@ class SurveyTuneTests(unittest.TestCase):
         result = self.run_local()
         self.assertEqual(len(self.calls), 132)
         self.assertEqual(result["results"][0]["speedup"], 133)
+
+    def test_rank_uses_only_verified_chunk_winners_and_preserves_first_report(self):
+        self.insert("proposals", [(self.sig, i, "{}") for i in range(1, 5)] + [(self.other, 5, "{}")])
+        # Engines 2 and 4 win their respective chunks. Engine 3 has a faster
+        # raw time than engine 2, but was never rebuilt on a second input.
+        primary = self.run_local("--chunk-size", "2")
+        self.assertEqual(primary["summary"]["verified_recipe_rank"], 1)
+        self.assertEqual(_entries([self.out], self.stack, 1, 64)[self.sig]["recipe"]["engine_id"], 4)
+        # Treat existing reports from before --rank as rank 1.
+        del primary["summary"]["verified_recipe_rank"]
+        self.out.write_text(json.dumps(primary))
+        with self.assertRaisesRegex(ValueError, "separate --output"):
+            self.run_local("--rank", "2")
+        self.assertEqual(json.loads(self.out.read_text()), primary)
+        self.out = self.out.with_name("second.json")
+        second = self.run_local("--rank", "2", tune=AssertionError("retimed"))
+        self.assertEqual(second["summary"]["verified_recipe_rank"], 2)
+        self.assertEqual(second["summary"]["selected"], 1)
+        records = _entries([self.out], self.stack, 1, 64)
+        self.assertEqual(set(records), {self.sig})
+        self.assertEqual(records[self.sig]["recipe"]["engine_id"], 2)
+        with self.assertRaisesRegex(ValueError, "separate --output"):
+            self.run_local()
+        filtered = self.run_local("--rank", "2", "--min-speedup", "4", tune=AssertionError("retimed"))
+        self.assertEqual(filtered["results"], [])
+
+    def test_verified_rank_ties_use_canonical_knobs(self):
+        self.insert("proposals", [(self.sig, 1, '{"K":2}'), (self.sig, 1, '{"K":1}')])
+        second = self.run_local("--chunk-size", "1", "--rank", "2")
+        self.assertEqual(second["results"][0]["recipe"]["knobs"], {"K": 2})
+        with self.assertRaises(SystemExit), redirect_stderr(StringIO()):
+            self.run_local("--rank", "0")
 
     def test_cartesian_global_order_resume_dedup_and_target_filter(self):
         self.base.write_text(json.dumps([self.x, self.y]))  # raw native capture

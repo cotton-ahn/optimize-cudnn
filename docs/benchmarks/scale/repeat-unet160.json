@@ -1,0 +1,184 @@
+{
+  "original": [
+    {
+      "baseline_epochs": [
+        8.400570576002792,
+        7.789320981999481,
+        7.795989289999852
+      ],
+      "baseline_metric": 0.730849027633667,
+      "candidate_epochs": [
+        8.62642366900036,
+        7.46696132299985,
+        7.475229001000116
+      ],
+      "candidate_metric": 0.744817316532135,
+      "executions": 8760,
+      "failures": 0,
+      "first_arm": "baseline",
+      "gpu": "6",
+      "metric": "mean_iou",
+      "reasons": [],
+      "seed": 1755,
+      "speedup": 1.0177043442234543
+    },
+    {
+      "baseline_epochs": [
+        8.558770529998583,
+        7.841163883000263,
+        7.855178169000283
+      ],
+      "baseline_metric": 0.7094911336898804,
+      "candidate_epochs": [
+        13.724330623997957,
+        7.526361437001469,
+        7.5218553979975695
+      ],
+      "candidate_metric": 0.7186758518218994,
+      "executions": 8760,
+      "failures": 0,
+      "first_arm": "candidate",
+      "gpu": "2",
+      "metric": "mean_iou",
+      "reasons": [
+        "training_speed"
+      ],
+      "seed": 1756,
+      "speedup": 0.8429949630481782
+    },
+    {
+      "baseline_epochs": [
+        8.480089055999997,
+        7.846601102999557,
+        7.857490323000093
+      ],
+      "baseline_metric": 0.7516190409660339,
+      "candidate_epochs": [
+        8.893287728998985,
+        7.557940454000345,
+        7.554938023000432
+      ],
+      "candidate_metric": 0.7743693590164185,
+      "executions": 8760,
+      "failures": 0,
+      "first_arm": "candidate",
+      "gpu": "1",
+      "metric": "mean_iou",
+      "reasons": [],
+      "seed": 1757,
+      "speedup": 1.0074153563077222
+    },
+    {
+      "baseline_epochs": [
+        8.550603104999027,
+        7.91101721999803,
+        7.9080240029979905
+      ],
+      "baseline_metric": 0.7392698526382446,
+      "candidate_epochs": [
+        8.730981251999765,
+        7.576883573001396,
+        7.572770671999024
+      ],
+      "candidate_metric": 0.7573269009590149,
+      "executions": 8760,
+      "failures": 0,
+      "first_arm": "baseline",
+      "gpu": "0",
+      "metric": "mean_iou",
+      "reasons": [],
+      "seed": 1758,
+      "speedup": 1.0204772118001755
+    }
+  ],
+  "repeat": [
+    {
+      "baseline_epochs": [
+        8.33542922199922,
+        7.7306270680019225,
+        7.745539601000928
+      ],
+      "baseline_metric": 0.730849027633667,
+      "candidate_epochs": [
+        8.670675135002966,
+        7.464100880002661,
+        7.478835785001138
+      ],
+      "candidate_metric": 0.744817316532135,
+      "executions": 8760,
+      "failures": 0,
+      "first_arm": "baseline",
+      "gpu": "6",
+      "metric": "mean_iou",
+      "reasons": [],
+      "seed": 1755,
+      "speedup": 1.0083843205635847
+    },
+    {
+      "baseline_epochs": [
+        8.454601968998759,
+        7.828785011999571,
+        7.838387238996802
+      ],
+      "baseline_metric": 0.7094911336898804,
+      "candidate_epochs": [
+        8.642574948000401,
+        7.491071874999761,
+        7.482111631998123
+      ],
+      "candidate_metric": 0.7186758518218994,
+      "executions": 8760,
+      "failures": 0,
+      "first_arm": "candidate",
+      "gpu": "2",
+      "metric": "mean_iou",
+      "reasons": [],
+      "seed": 1756,
+      "speedup": 1.0214270384735302
+    },
+    {
+      "baseline_epochs": [
+        8.374682849000237,
+        7.7994581520033535,
+        7.816083112000342
+      ],
+      "baseline_metric": 0.7516190409660339,
+      "candidate_epochs": [
+        8.543901344997721,
+        7.449374952000653,
+        7.46912895299829
+      ],
+      "candidate_metric": 0.7743693590164185,
+      "executions": 8760,
+      "failures": 0,
+      "first_arm": "candidate",
+      "gpu": "1",
+      "metric": "mean_iou",
+      "reasons": [],
+      "seed": 1757,
+      "speedup": 1.02249636630956
+    },
+    {
+      "baseline_epochs": [
+        8.417337738999777,
+        7.812104853001074,
+        7.835641931000282
+      ],
+      "baseline_metric": 0.7392698526382446,
+      "candidate_epochs": [
+        8.64932994999981,
+        7.525922444998287,
+        7.531906748001347
+      ],
+      "candidate_metric": 0.7573269009590149,
+      "executions": 8760,
+      "failures": 0,
+      "first_arm": "baseline",
+      "gpu": "0",
+      "metric": "mean_iou",
+      "reasons": [],
+      "seed": 1758,
+      "speedup": 1.0150977760702038
+    }
+  ]
+}

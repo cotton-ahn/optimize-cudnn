@@ -1,11 +1,11 @@
-from contextlib import redirect_stderr, redirect_stdout
+from contextlib import nullcontext, redirect_stderr, redirect_stdout
 from io import StringIO
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 from optimize_cudnn import engine_validation as validation
 from optimize_cudnn.cli import main
@@ -123,6 +123,131 @@ class ValidationCLITests(unittest.TestCase):
         self.assertEqual(result["stage"], "training")
         self.assertEqual(result["results"], self.selected)
         self.assertEqual(result["summary"]["status"], "accepted")
+        self.assertAlmostEqual(result["summary"]["all_epochs"]["time_change_pct"], -20)
+        self.assertAlmostEqual(result["summary"]["after_first_epoch"]["time_change_pct"], -100 / 3)
+
+    def test_tree_still_requires_independent_training(self):
+        self.args.extend(["--strategy", "tree", "--beam-width", "5", "--step-count", "42",
+                          "--passes", "3", "--step-warmup", "4", "--step-pairs", "1", "--recheck-pairs", "0"])
+        result = self.run_validation(lambda r: r["metrics"].update(accuracy=.65))
+        request = json.loads((self.out / "request.json").read_text())
+        self.assertEqual(request["strategy"], "tree")
+        self.assertEqual(request["search"], dict(width=5, steps=42, passes=3, warmup=4, pairs=1, recheck=0))
+        self.assertEqual(result["summary"]["status"], "keep_default")
+        self.assertEqual(result["results"], [])
+
+    def test_tree_search_only_does_not_publish_a_training_profile(self):
+        def screen(cmd):
+            self.assertIn("optimize_cudnn.engine_validation", cmd)
+            (self.out / "screened.json").write_text(json.dumps(dict(results=self.selected, summary={})))
+            return SimpleNamespace(returncode=0)
+
+        with patch.object(validation.subprocess, "run", side_effect=screen) as child, redirect_stdout(StringIO()):
+            self.assertEqual(main(self.args + ["--strategy", "tree", "--search-only"]), 0)
+            child.assert_called_once()
+        self.assertFalse((self.out / "validated.json").exists())
+
+    def test_forest_preserves_separate_training_and_search_seeds(self):
+        self.args.extend(["--strategy", "forest", "--search-seed", "987", "--roots", "default", "prior",
+                          "--prior", str(self.source), "--sparse-group", "9", "--max-swaps", "3"])
+        result = self.run_validation()
+        request = json.loads((self.out / "request.json").read_text())
+        self.assertEqual(request["search"]["forest"], dict(max_swaps=3, group_size=9, seed=987,
+                         names=["default", "prior"], prior_path=str(self.source)))
+        self.assertEqual(request["workload"]["seed"], 11)
+        self.assertEqual(result["summary"]["status"], "accepted")
+
+    def test_sparse_has_no_beams_and_defaults_to_two(self):
+        self.args.extend(["--strategy", "sparse"])
+        self.run_validation()
+        request = json.loads((self.out / "request.json").read_text())
+        self.assertEqual(request["search"]["forest"], dict(max_swaps=2, group_size=8, seed=11,
+                         names=[], prior_path=None))
+
+    def test_invalid_combinations_fail_before_launch(self):
+        for strategy, extra in (("tree", ["--max-swaps", "2"]), ("screen", ["--search-only"]),
+                                ("forest", ["--roots", "prior"]), ("forest", ["--search-seed", "-1"]),
+                                ("sparse", ["--max-swaps", "0"]), ("sparse", ["--roots", "all"])):
+            with self.subTest(strategy=strategy, extra=extra), redirect_stderr(StringIO()), patch.object(
+                    validation.subprocess, "run") as child:
+                with self.assertRaises(SystemExit) as error:
+                    main(self.args + ["--strategy", strategy, *extra])
+                self.assertEqual(error.exception.code, 2)
+                child.assert_not_called()
+
+    def test_ablation_checks_identity_and_uses_a_new_seed(self):
+        folder = self.out
+        folder.mkdir()
+        req = dict(workload=dict(model="test", shape=[16, 16], batch_size=8, data_dir="data", seed=11, trials=4),
+                   candidates=str(self.source), strategy="tree", workspace_mib=64)
+        row = dict(signature="sig", baseline={"engineId": 9}, recipe={"engine_id": 10, "knobs": {}})
+        op = dict(signature="sig", baseline=row["baseline"], **row["recipe"])
+        (folder / "request.json").write_text(json.dumps(req))
+        (folder / "screened.json").write_text(json.dumps(dict(stage="tree", stack=STACK, results=[row])))
+        (folder / "operations.json").write_text(json.dumps(dict(operations=[op])))
+        output = self.root / "swaps.json"
+        args = ["engine-ablate", "--validation-dir", str(folder), "--output", str(output)]
+        session = MagicMock(stack=STACK, records={"sig": row})
+        with (patch("optimize_cudnn.replay.enable", return_value=session),
+              patch("optimize_cudnn.search_timer.make_timer", return_value=lambda s: 10 - len(s)),
+              patch.object(validation, "_cuda_budget", return_value=nullcontext()), redirect_stdout(StringIO())):
+            self.assertEqual(main(args), 0)
+            self.assertEqual(json.loads(output.read_text())["seed"], 15)
+            session.close.assert_called_once()
+            race = dict(stage="final", ranked=[[], [0]], nodes=[dict(active=[]), dict(active=[0])])
+            (folder / "tree.jsonl").write_text(json.dumps(race) + "\n")
+            args[0] = "engine-rerank"
+            args[-1] = str(self.root / "rerank.json")
+            self.assertEqual(main(args + ["--seed", "33", "--step-pairs", "3"]), 0)
+            rerank = json.loads(Path(args[-1]).read_text())
+            self.assertEqual(rerank["previous_ranked"], [[], [0]])
+            self.assertEqual(rerank["ranked"], [[0], []])
+            self.assertEqual(rerank["seed"], 33)
+            self.assertEqual(len(rerank["nodes"][0]["blocks_ms"]), 6)
+            self.assertEqual(json.loads((folder / "tree.jsonl").read_text()), race)
+            session.records["sig"]["recipe"]["engine_id"] = 123
+            args[-1] = str(self.root / "new.json")
+            with self.assertRaisesRegex(ValueError, "has changed"):
+                validation._ablate(SimpleNamespace(validation_dir=folder, output=Path(args[-1]), seed=5))
+            self.assertFalse(Path(args[-1]).exists())
+
+    def test_finalist_excludes_default_and_preserves_the_initial_result(self):
+        folder = self.out
+        folder.mkdir()
+        req = dict(candidates=str(self.source), strategy="tree", workspace_mib=64)
+        ops = [dict(signature=k, baseline={"engineId": 9}, engine_id=10, knobs={}) for k in "ab"]
+        records = {op["signature"]: dict(signature=op["signature"], baseline=op["baseline"],
+                                         recipe=dict(engine_id=10, knobs={})) for op in ops}
+        original = dict(stage="tree", results=list(records.values()), stack=STACK, summary=dict(default_ms=9))
+        for name, obj in (("request", req), ("screened", original), ("operations", {"operations": ops})):
+            (folder / f"{name}.json").write_text(json.dumps(obj))
+        races = [dict(stage="branch", operation=i, nodes=[dict(active=[], step_ms=9),
+                                                         dict(active=[i], step_ms=10)]) for i in range(2)]
+        races.append(dict(stage="final", ranked=[[], [0, 1], [1]], nodes=[
+            dict(active=[], step_ms=9), dict(active=[0, 1], step_ms=10), dict(active=[1], step_ms=11)]))
+        (folder / "tree.jsonl").write_text("".join(json.dumps(r) + "\n" for r in races))
+        output = self.root / "second"
+        args = ["engine-finalist", "--validation-dir", str(folder), "--output-dir", str(output)]
+        with (patch("optimize_cudnn.replay._entries", return_value=records),
+              patch.object(validation, "_train", return_value=0) as train):
+            self.assertEqual(main(args), 0)
+            request, profile = train.call_args.args
+            self.assertEqual(request["finalist_rank"], 2)
+            self.assertEqual(profile["results"], [records["b"]])
+            self.assertEqual(profile["summary"]["selected"], [1])
+            self.assertEqual(profile["summary"]["step_speedup"], 9 / 11)
+            self.assertEqual(json.loads((folder / "screened.json").read_text()), original)
+            with self.assertRaisesRegex(ValueError, "Available"):
+                validation._finalist(SimpleNamespace(validation_dir=folder, output_dir=self.root / "none",
+                                                     rank=3, operations=None, from_ablation=None))
+            req["workload"] = dict(model="test", shape=[16, 16], batch_size=8, data_dir="data", seed=11, trials=4)
+            (folder / "request.json").write_text(json.dumps(req))
+            args[-1] = str(self.root / "manual")
+            self.assertEqual(main(args + ["--operations", "0", "--seed", "15"]), 0)
+            request, profile = train.call_args.args
+            self.assertEqual(request["workload"]["seed"], 15)
+            self.assertEqual(profile["results"], [records["a"]])
+            self.assertNotIn("step_speedup", profile["summary"])
 
     def test_default_four_seed_order(self):
         i = self.args.index("--trials")
